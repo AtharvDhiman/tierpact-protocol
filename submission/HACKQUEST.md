@@ -1,19 +1,19 @@
-# HackQuest entry draft
+# TierPact on HackQuest
 
-Solo registration confirmed on 18 December 2026. Project submission is still pending. These are proposed answers for the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon). The signed-in submission form requires a project listing, prize track and four URLs. The [Zama track](https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain) requires a functioning public testnet deployment and a live website. Both BSC testnet rounds have settled. The four submission links are listed below.
+HackQuest confirmed [TierPact](https://www.hackquest.io/projects/TierPact) for the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) on 18 December 2026 at 21:21 IST. The [submission record](READY.md) includes the confirmation, final links and gallery. Both public testnet rounds have settled. The [Zama track](https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain) focuses on confidential onchain finance.
 
-| Field | Draft response |
+| Field | Entry and supporting notes |
 | --- | --- |
 | Project | TierPact |
-| Slug | tierpact-protocol |
+| GitHub repository | AtharvDhiman/tierpact-protocol |
 | Tagline | Buy together. Keep budgets private. |
 | Prize track | Zama — Confidential Onchain Finance |
 | Custom Track | Zama |
 | Network | BNB Smart Chain testnet, chain 97. Local rehearsal on 31337. |
 | Test asset | TierPact Test USD (tpUSD), a capped ERC-7984 test token with six decimals and no monetary value |
-| Team and contact | Solo submission. Contact details belong in the signed-in form. |
+| Team | Atharv Dhiman, solo |
 | One-line description | Three competing startups pool compute orders at one rate without sharing their quantities or price ceilings with a coordinator. |
-| Project description | Use the [100-word](PITCH.md#100-words) or [250-word](PITCH.md#250-words) version according to the form limit. |
+| Project description | [100-word overview](PITCH.md#100-words) and [250-word overview](PITCH.md#250-words) |
 | Stack | Solidity, Zama FHEVM and SDK, OpenZeppelin ERC-7984, ethers, TypeScript, React, Vite, Hardhat, Playwright |
 
 ## What problem does it solve?
@@ -38,9 +38,9 @@ The original implementation includes a factory, round vaults, capped test token,
 4. Open [round 0](https://tierpact-protocol.vercel.app/verify/0) and [round 1](https://tierpact-protocol.vercel.app/verify/1). Compare the verified tiers of 10 and 8 tpUSD and inspect the 17 public events per round. The public proofs confirm the final prices. The authorized buyers checked the private refunds.
 5. Run the local contract tests to inspect authorization, funding, recovery and settlement. The local harness uses cleartext. Run `npm run verify:bsc` for an independent read-only check on chain 97.
 
-## What remains?
+## Prototype limitations
 
-Check the screenshots, video and public links before submitting the solo entry on HackQuest. The simulated credits do not provide real compute. Independent security review, commercial validation and delivery guarantees remain open.
+The simulated credits do not provide real compute. Independent security review, commercial validation and delivery guarantees remain open.
 
 ## Submission links
 
@@ -51,6 +51,6 @@ Check the screenshots, video and public links before submitting the solo entry o
 | URL of your X post introducing the product | [First post of the full thread](https://x.com/zordan_gam28004/status/2133920708283785502) |
 | Video pitch URL | [Watch the captioned video](https://atharvdhiman.github.io/tierpact-protocol/watch/) |
 
-**Separate network evidence.** The [deployment manifest](../deployments/97.json) identifies the contracts and the [testnet factory](https://testnet.bscscan.com/address/0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2). Reconcile this draft against the final evidence before submission.
+**Separate network evidence.** The [deployment manifest](../deployments/97.json) identifies the contracts and the [testnet factory](https://testnet.bscscan.com/address/0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2). The [verification report](../evidence/bsc-verified.json) records the public proofs for both rounds.
 
 The published deadline is 15 January 2027 at 23:59 UTC, equivalent to 16 January 2027 at 05:29 IST. Checked on 18 December 2026.

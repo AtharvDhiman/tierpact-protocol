@@ -1,6 +1,6 @@
-# Publication checklist
+# Publication and submission record
 
-HackQuest confirmed solo registration on 18 December 2026. Final project submission is pending. [Public evidence](../evidence/README.md) covers the two settled BSC Testnet rounds. The [link file](links.json) lists the URLs used by the submission check.
+HackQuest confirmed [TierPact](https://www.hackquest.io/projects/TierPact) as a solo submission to the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) on 18 December 2026 at 21:21 IST. [Public evidence](../evidence/README.md) covers the two settled BSC Testnet rounds. The [link file](links.json) lists the URLs used by the submission check.
 
 | Deliverable | Public link or status | Review |
 | --- | --- | --- |
@@ -11,11 +11,18 @@ HackQuest confirmed solo registration on 18 December 2026. Final project submiss
 
 ## Solo entry
 
-1. [HackQuest](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) confirmed registration on 18 December 2026. Open **Start Submit**, then **Select the Project to Submit**. Choose the existing [TierPact project](https://www.hackquest.io/projects/TierPact). Select **Zama — Confidential Onchain Finance** and **Zama** for Custom Track. The deadline is **15 January 2027, 23:59 UTC**.
-2. Use the four direct URLs from [links.json](links.json). The first post opens the full thread. All six posts were visible in a signed-out browser.
-3. Run `npm run check:submission` to check the public links and replay both proofs. A sign-in wall or blocked request needs manual review. No additional faucet request or wallet transaction is needed.
-4. Review the [HackQuest form draft](HACKQUEST.md) and [pitch](PITCH.md). Confirm the project gallery and walkthrough show the current UI, check the selected tracks and URLs, submit the authorized entry and save the confirmation.
+**Atharv Dhiman** submitted TierPact under **Zama — Confidential Onchain Finance** with **Zama** selected as the custom track. HackQuest displayed “Project Submitted” and “Successfully Submit Project”. The signed-in [My Hackathon dashboard](https://www.hackquest.io/my-hackathon) then listed TierPact under the BNB Privacy Hackathon with the selected prize track. This confirms receipt. Judging results are separate.
+
+The [project page](https://www.hackquest.io/projects/TierPact) was updated before submission. The four URLs above match the final form. The [logo](gallery/logo.png) and four 1280 × 720 gallery images are archived here in upload order.
+
+| [Home](gallery/01-home.png) | [100 credits](gallery/02-100.png) |
+| --- | --- |
+| ![Home with the interactive hand](gallery/01-home.png) | ![100 credits at 8 tpUSD](gallery/02-100.png) |
+| [3D view](gallery/03-3d.png) | [Testnet verification](gallery/04-testnet.png) |
+| ![Interactive 3D price tiers](gallery/03-3d.png) | ![Verified BSC Testnet round](gallery/04-testnet.png) |
+
+The [entry notes](HACKQUEST.md) and [pitch](PITCH.md) explain the demo. Run `npm run check:submission` to check anonymous access to the four links and replay the chain 97 proofs. This command only reads public data and updates the local evidence file.
 
 ## What can be shared for review
 
-The source archive includes the repository files, screenshots, silent MP4, evidence and drafts. The evidence identifies **public** disposable test addresses. No signing materials are included. The Pages zip is for static hosting only. The separate Solidity standard JSON zip supports independent compilation. Give reviewers the checksums. Never share .local, private keys, passwords, session signatures, raw browser profiles, personal documents or unpublished identity data. All known examples in this package are synthetic.
+The source archive includes the repository files, screenshots, silent MP4, evidence and submission record. The evidence identifies **public** disposable test addresses. No signing materials are included. The Pages zip is for static hosting only. The separate Solidity standard JSON zip supports independent compilation. Give reviewers the checksums. Never share .local, private keys, passwords, session signatures, raw browser profiles, personal documents or unpublished identity data. All known examples in this package are synthetic.

@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-18T15:36:55.439Z",
+  "checkedAt": "2026-12-18T15:52:07.007Z",
   "chainId": 97,
   "verified": true,
   "rounds": [
     {
       "id": 0,
-      "block": 149218664,
-      "timestamp": 1797608209,
+      "block": 149220685,
+      "timestamp": 1797609120,
       "seller": "0x30e9B90C34d34d8C2AE4B1a11568E284C3a31152",
       "product": "TierPact • synthetic compute credits • 99",
       "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
@@ -149,8 +149,8 @@
     },
     {
       "id": 1,
-      "block": 149218675,
-      "timestamp": 1797608214,
+      "block": 149220696,
+      "timestamp": 1797609125,
       "seller": "0x30e9B90C34d34d8C2AE4B1a11568E284C3a31152",
       "product": "TierPact • synthetic compute credits • 100",
       "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",

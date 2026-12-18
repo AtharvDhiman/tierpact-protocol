@@ -4,6 +4,8 @@
 
 [Try the 99 → 100 demo](https://tierpact-protocol.vercel.app/) · [GitHub Pages mirror](https://atharvdhiman.github.io/tierpact-protocol/) · [Watch the three-minute video](https://atharvdhiman.github.io/tierpact-protocol/watch/) · [Verify a round](https://tierpact-protocol.vercel.app/verify) · [Read the X thread](https://x.com/zordan_gam28004/status/2133920708283785502) · [Run locally](#try-the-99--100-demo) · [Inspect evidence](evidence/README.md) · [Public release status](submission/READY.md)
 
+[TierPact on HackQuest](https://www.hackquest.io/projects/TierPact) · Submitted solo to the BNB Privacy Hackathon on 18 December 2026 in **Zama — Confidential Onchain Finance**. [Submission details and gallery](submission/READY.md#solo-entry)
+
 **Deployed on BSC Testnet, 17 December 2026.** The [round factory](https://testnet.bscscan.com/address/0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2) uses [TierPact Test USD](https://testnet.bscscan.com/address/0x81F5c8Eb4A2cdE26047d54A465bf86fAD5eB32a7) (tpUSD), a six-decimal confidential test asset. On the live site, open the menu and choose **Verify** to check public activity without a wallet. The interactive lab uses disclosed example orders. Test tokens and vouchers have no monetary value.
 
 **Testnet results** · [99 requested, tier 10](https://testnet.bscscan.com/tx/0xa44c44952737e03e399b45f69dd382ea45e5bda75c4d2b37b55eacbefa2690e4) · [100 requested, tier 8](https://testnet.bscscan.com/tx/0x94c70440b649811f3e9f7bffddcefec48667ae646f1e12f10b1a349a4814b827) · [Receipt replay](evidence/bsc-verified.json) · [Gas and permissions](evidence/bsc-receipts.json)
