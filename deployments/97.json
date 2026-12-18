@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "chainId": 97,
+  "abi": "tierpact-v1",
+  "build": "tierpact-protocol 1.0.0 • solc 0.8.30 Cancun viaIR 200",
+  "token": {
+    "address": "0x81F5c8Eb4A2cdE26047d54A465bf86fAD5eB32a7",
+    "hash": "0xf1eeb47bf95e4ae81d51f858e6064ce2fde9b003fe4a541d1022bd3b6ef17a0a",
+    "block": 148954017,
+    "codeHash": "0xb5379b4a16d2507a5837759906d74489b8b723faf1ad528ad49d10c0e15b4ce9",
+    "url": "https://testnet.bscscan.com/address/0x81F5c8Eb4A2cdE26047d54A465bf86fAD5eB32a7"
+  },
+  "factory": {
+    "address": "0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2",
+    "hash": "0x2e34f2559722df891a820a32b698a8a45ea304789cb754c74ab73a22f39e65de",
+    "block": 148954031,
+    "codeHash": "0x308096399571ddd8e786b86bacaecd0c22632235f0848e1cf0b6ad03a45fa44a",
+    "url": "https://testnet.bscscan.com/address/0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2"
+  },
+  "provenance": "TierPact Test USD • tpUSD • 6 decimals • capped OpenZeppelin ERC-7984 • no value",
+  "rounds": [
+    {
+      "id": 0,
+      "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+      "product": "TierPact • synthetic compute credits • 99",
+      "seller": "0x30e9B90C34d34d8C2AE4B1a11568E284C3a31152",
+      "scenario": 99,
+      "deadline": 1797489917,
+      "block": 148954113,
+      "hash": "0xe6f38895ddbebc9b069eb3acb0b99067b22bab2d15f37f7c02ed5fcb02ee0dc1",
+      "codeHash": "0x05ca834ca5d6fb2d6bb06f4c1faa128fa3f27e00f37c263496ac07f37555a519",
+      "url": "https://testnet.bscscan.com/address/0x957C11638b8e642169Eabc163Cc923D6663bA949",
+      "txs": [
+        "0x1f6d1e5b030b677913c1b6b8266a38e0103e2458f5b5835afb75ca3768fe2674",
+        "0xf25902f11fc129cbe985e46f767b7dc5f76604fd51c2e038efc17b92f53d5fc6",
+        "0x411b44a02dbbf97148f4a92185a84a1a859041b7deff1806e872c08d9ce9da45",
+        "0x54fd51fb11ee91ea49fd2eecbff88f93044a762aa9da29f73dbbe4b6f1a41570",
+        "0x4f09fcaa51432cd4ac5a661eef2859fa31920bb429a8798533308e2ad299119f",
+        "0xfa2cd715549bb175a77326e9d7f9bd36816b3f00ac57a2cb1ed1a1b020446b9f",
+        "0x22ecb638b01db18131df7cb70ef161e8d9861914c9cbb839f333c57ace7973c1",
+        "0x8c5f62e8125ab23137562b9354dd7dfd5e465d335e8147b5115581320d3c3cff",
+        "0x184d82f43604433010f4c10a8f656757793940cad36f24c80a60010ea0c488ab",
+        "0x21cb9ce374f375adaea3b8755e82722a77be9972ebfe6374a8349fa7e55836f8",
+        "0xd7fa7d498fb14bfec23bb7c8969cc84d94163c3eaddcb4d28a53de2e91c76368",
+        "0xa2aed57e2833ccbbc6785818a75f19b1e4d3966499e51598daef35fd484b2ff4",
+        "0x0bbec48d69f9bb45aa4ca468ca3748566e1ed4f1ddacfd4473f7980f15af2b13",
+        "0xa44c44952737e03e399b45f69dd382ea45e5bda75c4d2b37b55eacbefa2690e4"
+      ]
+    },
+    {
+      "id": 1,
+      "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+      "product": "TierPact • synthetic compute credits • 100",
+      "seller": "0x30e9B90C34d34d8C2AE4B1a11568E284C3a31152",
+      "scenario": 100,
+      "deadline": 1797491258,
+      "block": 148957088,
+      "hash": "0x99840b66f532d8b84d7cead8951e8e03b072fea4fa4830c5992c227a673d45e3",
+      "codeHash": "0xf1d332972bb07b6d04739e7c099357b42a511c47fc9c0f85703db845eab1dda2",
+      "url": "https://testnet.bscscan.com/address/0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+      "txs": [
+        "0x7cd2eb4e18e831079e077e7ad7e1f59bb5959bef871b00a902883cf9875c015b",
+        "0x5993db719c53b5d4ccf25bc3a991544f56e4671c4879224b458e631f97b06dec",
+        "0x71839712a1831aa6864eb7de280ee751eac6b55019a85d731d6aee1051e7a131",
+        "0x8cdb2a427f3676e5d8d328521fbc26e20f98b3a035ee32bc8d24c4f24a722af7",
+        "0x61956c6a774c9368d5ea2c48c427b47c55d070d34f96671f1079091840d894da",
+        "0x9d846102aa8932b2faaddcb37157d0b989fb2442e9911cbe4cfcf3b9b40c680b",
+        "0x2ca687af3e4df56679fa9787bc43195ccb8f571f2b09dd73ada646091d7745f2",
+        "0x6b485b9b12b086291a0fc2c1b82e5661207fa5ebe2c7ae562497d27919a9eb90",
+        "0x88428ca2215e2863b5b30e35a297e274809dfbbc7e307b74e31759a423e9e3c5",
+        "0x70a0ba82905ee685a6d628171ce857ef71f28159e2274976f0d90b9958b28c20",
+        "0x63a28bd7a2708d6d81618785faf1dddfae3dcc6ce255e04193ce87156e6a4296",
+        "0x2ab6da8261c0ea2c1d56aed70b32f010070e0f3547314dfeba5bc3b7dfcba353",
+        "0x6b5748347bc0571e55db5bbebe0dc74b3c85dafd042157f598c44b3945b8a467",
+        "0x94c70440b649811f3e9f7bffddcefec48667ae646f1e12f10b1a349a4814b827"
+      ]
+    }
+  ]
+}

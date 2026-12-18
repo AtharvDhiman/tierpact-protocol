@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.000
+Three competing startups want a volume rate. None wants to share a budget spreadsheet.
+
+2
+00:00:08.000 --> 00:00:15.000
+TierPact checks three prices independently. Only fully funded orders willing to pay that price count.
+
+3
+00:00:15.000 --> 00:00:23.000
+At 99 requests, 75 fill at 10 each. C caps the price at 8 and gets all 192 back.
+
+4
+00:00:23.000 --> 00:00:30.000
+Raise C from 24 to 25. The group now qualifies for 8 per credit.
+
+5
+00:00:30.000 --> 00:00:38.000
+All 100 fill. A gets 80 back and B gets 70. The seller receives 800 test units.
+
+6
+00:00:38.000 --> 00:00:44.000
+The 150 refund comes from escrow. The difference from a 1,200 list price is 400.
+
+7
+00:00:44.000 --> 00:00:52.000
+On BSC testnet, Zama processed encrypted orders. The first vault proves a final price of 10 tpUSD.
+
+8
+00:00:52.000 --> 00:01:00.000
+Now a local rehearsal with no confidentiality. Each test buyer can claim 1,000 tpUSD once.
+
+9
+00:01:00.000 --> 00:01:08.000
+A requests 40 at a ceiling of 10. A short operator grant lets this vault pull the deposit.
+
+10
+00:01:08.000 --> 00:01:16.000
+B requests 35 at 10. C requests 25 at 8. A public confirmation alone cannot prove funding.
+
+11
+00:01:16.000 --> 00:01:24.000
+A visitor can freeze the price and process the next slot. The seller has no veto.
+
+12
+00:01:24.000 --> 00:01:30.000
+The vault can already pay. A separate proof reveals just the final tier, here using the local host.
+
+13
+00:01:30.000 --> 00:01:39.000
+On BSC testnet, the second vault proves 8 tpUSD. Anyone can check the order receipts without a wallet.
+
+14
+00:01:39.000 --> 00:01:48.000
+Back in the local rehearsal, A unlocks a receipt. A deposited 400 and owes 320 for 40 credits.
+
+15
+00:01:48.000 --> 00:01:56.000
+A withdraws 80. The balance now distinguishes a completed payment from a pending refund.
+
+16
+00:01:56.000 --> 00:02:04.000
+One redemption leaves 39 usable credits. A failed spend would debit zero.
+
+17
+00:02:04.000 --> 00:02:14.000
+The buyer view locks. The seller can read the final 800, withdraw it and check an attempt.
+
+18
+00:02:14.000 --> 00:02:24.000
+A successful check-in runs a browser sieve. It finds 9,592 primes through 100,000. This is a demo job.
+
+19
+00:02:24.000 --> 00:02:33.000
+A second local round stalls. B deposits 200 and the 24-hour grace period expires before settlement.
+
+20
+00:02:33.000 --> 00:02:42.000
+All 200 deposited go back to B. The seller gets zero. No credits survive recovery.
+
+21
+00:02:42.000 --> 00:02:51.000
+BscScan links show each testnet payout attempt, check-in and tier proof. Private amounts stay hidden.
+
+22
+00:02:51.000 --> 00:03:00.000
+A first pilot could test pricing with a compute vendor. Buy together. Keep budgets private.
