@@ -1,8 +1,25 @@
 # Static delivery
 
-## GitHub project site
+## Vercel
 
-[TierPact](https://atharvdhiman.github.io/tierpact-protocol/) is live on GitHub Pages. The [three-minute video](https://atharvdhiman.github.io/tierpact-protocol/watch/) and [public receipt viewer](https://atharvdhiman.github.io/tierpact-protocol/#/verify) work without a wallet.
+Production releases use a staged static build. The repository and the Pages mirror disable automatic Vercel builds in `vercel.json` so a documentation push or a GitHub Pages update leaves the verified deployment in place.
+
+The [primary app](https://tierpact-protocol.vercel.app/) serves the static build at the domain root. After installing the locked dependencies, prepare the public files from the repository root.
+
+```sh
+npm run build
+node scripts/vercel-site.mjs
+```
+
+The [staging script](../scripts/vercel-site.mjs) verifies each file against the [asset checksums](../evidence/assets.json) and writes the site to `.local/vercel-staging/tierpact-protocol/public`. It generates `vercel.json` with route rewrites, security headers and cache rules. An unexpected file stops staging. For a new build, move stale generated assets out of that staging directory and rerun the script.
+
+For an authorized production release, confirm the project and account in the Vercel CLI. Run `vercel deploy --prod` from `.local/vercel-staging/tierpact-protocol` only. Keep the repository, signing material and the rest of `.local` out of the upload.
+
+Open [round 0](https://tierpact-protocol.vercel.app/verify/0) and [round 1](https://tierpact-protocol.vercel.app/verify/1) in a fresh browser. Reload both pages and confirm prices of 10 and 8 tpUSD. Test `/rounds`, `/orders`, `/verify`, the wallet-free calculator and the encryption worker. Check that the deployment manifest matches `deployments/97.json` and that the browser receives the WASM file as `application/wasm`.
+
+## GitHub Pages mirror
+
+[GitHub Pages](https://atharvdhiman.github.io/tierpact-protocol/) hosts the app mirror and the video. The [three-minute video](https://atharvdhiman.github.io/tierpact-protocol/watch/) and [public receipt viewer](https://atharvdhiman.github.io/tierpact-protocol/#/verify) work without a wallet.
 
 Run `npm run build:github` and `npm run test:github` for the free [GitHub Pages project-site option](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). The [repository](https://github.com/AtharvDhiman/tierpact-protocol) publishes its `gh-pages` branch at the root. The output is in `release/github` with a separate `release/tierpact-github-pages.zip`. The project path is `/tierpact-protocol/`. The browser router uses hashes here to keep direct links working on static hosting. Check `#/verify` and `#/rounds`. The optional `watch/` page shows the silent walkthrough and its transcript. Set `TP_OMIT_VIDEO=1` before the GitHub build to omit the video page. This flag affects the Pages build only.
 
@@ -10,7 +27,7 @@ This build adds a document CSP and referrer policy through HTML. GitHub Pages do
 
 ## Cloudflare Pages
 
-Cloudflare Pages is an alternative host. The primary demo uses the GitHub project build above. The Cloudflare bundle is separate.
+Cloudflare Pages is an alternative host with a separate static bundle.
 
 1. Follow the [network guide](network.md) for independent replay. Check `npm run verify:bsc`. The build copies an existing public manifest into the site. Without a manifest the setup view remains visible.
 2. Run `npm run check`, then `npm run package:submission`. Only **release/tierpact-pages.zip** is for hosting. The deployable content in dist is also usable as a directory. Never upload the workspace, .local, source archive or environment files as a website.

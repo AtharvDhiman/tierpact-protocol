@@ -24,9 +24,10 @@ import {
   TrendingDown,
   X,
 } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { reference, showcase } from '../../../packages/core/index'
+import Landing from './Landing'
 import Flow, { Coin } from './Flow'
 import { ModelCanvas, useRotation } from './ModelCanvas'
 import { OrbitControls } from './Orbit'
@@ -566,7 +567,7 @@ function LabNotice() {
   )
 }
 
-export default function Explore() {
+export default function Explore({ theme }: { theme: ReactNode }) {
   const [rows, setRows] = useState(() => preset(99))
   const [paused, setPaused] = useState(false)
   const [receipt, setReceipt] = useState<number | null>(null)
@@ -593,181 +594,190 @@ export default function Explore() {
               ' tpUSD. Only orders that cover the price are filled.'
             : 'All orders qualify. Each buyer gets back the difference between their deposit and their charge.'
   return (
-    <div className="explore" data-paused={paused}>
-      <LabNotice />
-      <div className="tp-hero">
-        <section className="tp-intro" aria-label="Compute credit group purchase">
-          <h1>
-            One more credit <br />
-            changes the price <br />
-            <em>for everyone.</em>
-          </h1>
-          <p>Buy compute credits together. On testnet, your order size and price limit stay encrypted.</p>
-          <div className="tp-actions">
-            <button type="button" onClick={() => setRows(preset(at100 ? 99 : 100))}>
-              {at100 ? <RotateCcw size={17} aria-hidden="true" /> : <Sparkles size={17} aria-hidden="true" />}
-              {at100 ? 'Back to 99' : 'Try 99 → 100'}
-            </button>
-            <Link to="/verify">
-              Verify on testnet <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="tp-group">
-            <div className="tp-coins" role="group" aria-label="Quick receipts">
-              {buyers.map((name, i) => (
-                <button
-                  key={name}
-                  type="button"
-                  data-tone={i}
-                  disabled={!result}
-                  aria-label={'Open ' + name + ' receipt'}
-                  title={name + ' receipt'}
-                  onClick={() => setReceipt(i)}
-                >
-                  <Coin index={i} />
-                </button>
-              ))}
+    <>
+      <Landing paused={paused} pause={setPaused} select={(size) => setRows(preset(size))} />
+      <div id="lab" tabIndex={-1} className="explore" data-paused={paused}>
+        <LabNotice />
+        <div className="tp-hero">
+          <section className="tp-intro" aria-label="Compute credit group purchase">
+            <h2>
+              One more credit <br /> changes the price <br />
+              <em>for everyone.</em>
+            </h2>
+            <p>
+              Change Buyer C’s order from 24 to 25 credits to see who qualifies and how much each buyer pays.
+            </p>
+            <div className="tp-actions">
+              <button type="button" onClick={() => setRows(preset(at100 ? 99 : 100))}>
+                {at100 ? (
+                  <RotateCcw size={17} aria-hidden="true" />
+                ) : (
+                  <Sparkles size={17} aria-hidden="true" />
+                )}
+                {at100 ? 'Back to 99' : 'Try 99 → 100'}
+              </button>
+              <Link to="/verify">
+                Verify on testnet <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
             </div>
-            {result ? (
-              <>
-                <span>
-                  <b>{buyers.length - excluded.length} of 3</b> orders filled
-                </span>
-                <button
-                  type="button"
-                  className="tp-jump"
-                  onClick={() => {
-                    const title = document.getElementById('tp-split-heading')
-                    title?.focus({ preventScroll: true })
-                    title?.closest('section')?.scrollIntoView({
-                      block: 'center',
-                      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-                        ? 'instant'
-                        : 'smooth',
-                    })
-                  }}
-                >
-                  View split <ArrowDown size={14} aria-hidden="true" />
+            <div className="tp-group">
+              <div className="tp-coins" role="group" aria-label="Quick receipts">
+                {buyers.map((name, i) => (
+                  <button
+                    key={name}
+                    type="button"
+                    data-tone={i}
+                    disabled={!result}
+                    aria-label={'Open ' + name + ' receipt'}
+                    title={name + ' receipt'}
+                    onClick={() => setReceipt(i)}
+                  >
+                    <Coin index={i} />
+                  </button>
+                ))}
+              </div>
+              {result ? (
+                <>
+                  <span>
+                    <b>{buyers.length - excluded.length} of 3</b> orders filled
+                  </span>
+                  <button
+                    type="button"
+                    className="tp-jump"
+                    onClick={() => {
+                      const title = document.getElementById('tp-split-heading')
+                      title?.focus({ preventScroll: true })
+                      title?.closest('section')?.scrollIntoView({
+                        block: 'center',
+                        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                          ? 'instant'
+                          : 'smooth',
+                      })
+                    }}
+                  >
+                    View split <ArrowDown size={14} aria-hidden="true" />
+                  </button>
+                </>
+              ) : (
+                <span>Check buyer quantities</span>
+              )}
+              <button
+                type="button"
+                className="tp-pause"
+                aria-label={paused ? 'Play animations' : 'Pause animations'}
+                title={paused ? 'Play animations' : 'Pause animations'}
+                onClick={() => setPaused(!paused)}
+              >
+                {paused ? <Play size={13} fill="currentColor" /> : <Pause size={13} fill="currentColor" />}
+              </button>
+              {theme}
+            </div>
+          </section>
+          <Chart
+            pause={setPaused}
+            paused={paused}
+            price={result?.price}
+            requested={result?.d[0]}
+            demand={result?.d}
+            filled={filled}
+            at99={at99}
+            at100={at100}
+          />
+        </div>
+
+        <section className="tp-lab" aria-labelledby="tp-lab-heading">
+          <div className="tp-lab-head">
+            <div>
+              <h2 id="tp-lab-heading">
+                <SlidersHorizontal size={19} aria-hidden="true" />
+                Buyer breakdown
+              </h2>
+              <p>Edit any order. Prices and payments use tpUSD test tokens.</p>
+            </div>
+            <div className="tp-controls">
+              <div role="group" aria-label="Scenario presets">
+                <button type="button" onClick={() => setRows(preset(99))} aria-pressed={at99}>
+                  99 credits
                 </button>
-              </>
-            ) : (
-              <span>Check buyer quantities</span>
-            )}
-            <button
-              type="button"
-              className="tp-pause"
-              aria-label={paused ? 'Play animations' : 'Pause animations'}
-              title={paused ? 'Play animations' : 'Pause animations'}
-              onClick={() => setPaused(!paused)}
-            >
-              {paused ? <Play size={13} fill="currentColor" /> : <Pause size={13} fill="currentColor" />}
-            </button>
+                <button type="button" onClick={() => setRows(preset(100))} aria-pressed={at100}>
+                  100 credits
+                </button>
+              </div>
+              <button type="button" className="tp-reset" onClick={() => setRows(preset(99))}>
+                <RotateCcw size={15} aria-hidden="true" />
+                Reset
+              </button>
+            </div>
+          </div>
+          <table aria-label="Illustrative orders and payments in test tpUSD">
+            <thead>
+              <tr>
+                <th scope="col">Buyer</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Price ceiling</th>
+                <th scope="col">Deposit</th>
+                <th scope="col">Filled</th>
+                <th scope="col">Charge</th>
+                <th scope="col">Refund</th>
+                <th scope="col">
+                  <span className="tp-sr">Receipt</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, i) => (
+                <BuyerRow
+                  key={buyers[i]}
+                  row={row}
+                  i={i}
+                  receipt={result?.receipts[i]}
+                  update={(next) => setRows(rows.map((r, j) => (j === i ? next : r)))}
+                  open={() => setReceipt(i)}
+                />
+              ))}
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Group total</th>
+                <td>{money(result?.d[0])}</td>
+                <td>–</td>
+                <td data-label="Deposit">{money(result?.deposits)}</td>
+                <td data-label="Filled">{money(filled)}</td>
+                <td data-label="Seller" data-testid="seller">
+                  {money(result?.seller)}
+                </td>
+                <td data-label="Refund" data-testid="refunds">
+                  {result ? money(result.deposits - result.seller) : '–'}
+                </td>
+                <td />
+              </tr>
+            </tfoot>
+          </table>
+          <div className="tp-explain">
+            <CircleHelp size={18} aria-hidden="true" />
+            <div>
+              <p>{explanation}</p>
+              {at100 && (
+                <p>
+                  At the 12 tpUSD list price, 100 credits would cost 1,200. The group pays 800, a 400
+                  difference (33.33%). The 150 refund comes from deposits.
+                </p>
+              )}
+            </div>
           </div>
         </section>
-        <Chart
-          pause={setPaused}
-          paused={paused}
-          price={result?.price}
-          requested={result?.d[0]}
-          demand={result?.d}
-          filled={filled}
-          at99={at99}
-          at100={at100}
-        />
+        <Flow result={result} />
+        <HowItWorks price={result?.price} demand={result?.d.map(money)} />
+        {receipt !== null && result && (
+          <Receipt
+            i={receipt}
+            row={rows[receipt]!}
+            receipt={result.receipts[receipt]!}
+            price={result.price}
+            close={() => setReceipt(null)}
+          />
+        )}
       </div>
-
-      <section className="tp-lab" aria-labelledby="tp-lab-heading">
-        <div className="tp-lab-head">
-          <div>
-            <h2 id="tp-lab-heading">
-              <SlidersHorizontal size={19} aria-hidden="true" />
-              Buyer breakdown
-            </h2>
-            <p>Edit any order. Prices and payments use tpUSD test tokens.</p>
-          </div>
-          <div className="tp-controls">
-            <div role="group" aria-label="Scenario presets">
-              <button type="button" onClick={() => setRows(preset(99))} aria-pressed={at99}>
-                99 credits
-              </button>
-              <button type="button" onClick={() => setRows(preset(100))} aria-pressed={at100}>
-                100 credits
-              </button>
-            </div>
-            <button type="button" className="tp-reset" onClick={() => setRows(preset(99))}>
-              <RotateCcw size={15} aria-hidden="true" />
-              Reset
-            </button>
-          </div>
-        </div>
-        <table aria-label="Illustrative orders and payments in test tpUSD">
-          <thead>
-            <tr>
-              <th scope="col">Buyer</th>
-              <th scope="col">Quantity</th>
-              <th scope="col">Price ceiling</th>
-              <th scope="col">Deposit</th>
-              <th scope="col">Filled</th>
-              <th scope="col">Charge</th>
-              <th scope="col">Refund</th>
-              <th scope="col">
-                <span className="tp-sr">Receipt</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row, i) => (
-              <BuyerRow
-                key={buyers[i]}
-                row={row}
-                i={i}
-                receipt={result?.receipts[i]}
-                update={(next) => setRows(rows.map((r, j) => (j === i ? next : r)))}
-                open={() => setReceipt(i)}
-              />
-            ))}
-          </tbody>
-          <tfoot>
-            <tr>
-              <th scope="row">Group total</th>
-              <td>{money(result?.d[0])}</td>
-              <td>–</td>
-              <td data-label="Deposit">{money(result?.deposits)}</td>
-              <td data-label="Filled">{money(filled)}</td>
-              <td data-label="Seller" data-testid="seller">
-                {money(result?.seller)}
-              </td>
-              <td data-label="Refund" data-testid="refunds">
-                {result ? money(result.deposits - result.seller) : '–'}
-              </td>
-              <td />
-            </tr>
-          </tfoot>
-        </table>
-        <div className="tp-explain">
-          <CircleHelp size={18} aria-hidden="true" />
-          <div>
-            <p>{explanation}</p>
-            {at100 && (
-              <p>
-                At the 12 tpUSD list price, 100 credits would cost 1,200. The group pays 800, a 400 difference
-                (33.33%). The 150 refund comes from deposits.
-              </p>
-            )}
-          </div>
-        </div>
-      </section>
-      <Flow result={result} />
-      <HowItWorks price={result?.price} demand={result?.d.map(money)} />
-      {receipt !== null && result && (
-        <Receipt
-          i={receipt}
-          row={rows[receipt]!}
-          receipt={result.receipts[receipt]!}
-          price={result.price}
-          close={() => setReceipt(null)}
-        />
-      )}
-    </div>
+    </>
   )
 }

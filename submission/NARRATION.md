@@ -10,7 +10,7 @@ Round #1 · 8 tpUSD · [Order transaction](https://testnet.bscscan.com/tx/0x7cd2
 
 | Time | Screen action | Narration |
 | --- | --- | --- |
-| 00:00–00:08 | Explore the price curve | Three competing startups want a volume rate. None wants to share a budget spreadsheet. |
+| 00:00–00:08 | Open TierPact and try the demo | Three competing startups want a volume rate. None wants to share a budget spreadsheet. |
 | 00:08–00:15 | Focus on the tiers | TierPact checks three prices independently. Only fully funded orders willing to pay that price count. |
 | 00:15–00:23 | Read the synthetic buyer table | At 99 requests, 75 fill at 10 each. C caps the price at 8 and gets all 192 back. |
 | 00:23–00:30 | Increase C by one | Raise C from 24 to 25. The group now qualifies for 8 per credit. |

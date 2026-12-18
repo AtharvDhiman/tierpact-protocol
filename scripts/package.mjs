@@ -15,6 +15,7 @@ const required = [
   'biome.json',
   'hardhat.config.cjs',
   'vite.config.mts',
+  'vercel.json',
   '.gitignore',
   '.gitattributes',
   '.env.example',
@@ -46,7 +47,9 @@ const source = [
         !f.includes('/public/zama/') &&
         !f.includes('/public/deployments/') &&
         f !== 'packages/sdk/abi.ts' &&
-        /\.(ts|tsx|json|js|mjs|cjs|md|css|svg|sol|png|yml|ps1|srt|mp4|html)$|\/_(headers|redirects)$/.test(f),
+        /\.(ts|tsx|json|js|mjs|cjs|md|css|svg|sol|png|webp|woff2|yml|ps1|srt|mp4|html)$|\/_(headers|redirects)$|-OFL\.txt$/.test(
+          f,
+        ),
     ),
 ]
 for (const f of [
@@ -75,7 +78,7 @@ function archive(name, files, transform) {
       path,
     )
     const data = readFileSync(file)
-    if (!/\.(?:png|mp4|woff2|wasm)$/.test(file)) {
+    if (!/\.(?:png|webp|mp4|woff2|wasm)$/.test(file)) {
       const text = data.toString('utf8')
       assert(
         !/(?:-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----|Bearer [A-Za-z0-9_-]{28,}|(?:TP_KEYSTORE_PASSWORD|PRIVATE_KEY)\s*=\s*["']?[A-Za-z0-9+/]{16,}|(?:seed phrase|mnemonic)\s*[:=]\s*["']?([a-z]{3,9} ){11})/i.test(
@@ -110,7 +113,11 @@ if (existsSync('release/' + github)) {
   }
   assert.equal(!!entries['deployments/97.json'], existsSync('deployments/97.json'), 'Rebuild the GitHub site')
   if (entries['deployments/97.json']) {
-    assert.equal(sha(entries['deployments/97.json']), sha(readFileSync('deployments/97.json')), 'Stale manifest')
+    assert.equal(
+      sha(entries['deployments/97.json']),
+      sha(readFileSync('deployments/97.json')),
+      'Stale manifest',
+    )
   }
   hashes.push(sha(zip) + '  ' + github)
 }

@@ -12,6 +12,8 @@ const index = readFileSync(dir + 'index.html', 'utf8')
 if (!index.includes('/tierpact-protocol/assets/')) throw Error('Wrong site base path')
 writeFileSync(dir + 'index.html', index.replace('<head>', '<head>' + meta))
 writeFileSync(dir + '.nojekyll', '')
+// The mirror uses a different base path than the production Vercel site.
+copyFileSync('vercel.json', dir + 'vercel.json')
 if (process.env.TP_OMIT_VIDEO !== '1') {
   mkdirSync(dir + 'watch', { recursive: true })
   for (const name of ['TierPact-rehearsal.mp4', 'thumbnail.png'])
@@ -26,12 +28,12 @@ if (process.env.TP_OMIT_VIDEO !== '1') {
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <title>TierPact · Three-minute walkthrough</title><link rel="icon" href="../brand.svg">
  <style>
- *{box-sizing:border-box} body{font:16px/1.55 system-ui;margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 0,#241e49,transparent 62%),#080a12;color:#f5f6ff} main{max-width:1180px;margin:auto;padding:32px 5%}
- a{color:#b9acff;font-weight:650;text-underline-offset:4px}a:hover{color:#93faff}.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:24px;letter-spacing:-.06em;font-weight:700;color:#f5f6ff}
- h1{font-size:clamp(30px,5vw,50px);letter-spacing:-.055em;line-height:1.1;margin:30px 0 12px}p{color:#bcc3dc;max-width:780px;margin:10px 0 26px}
- video{display:block;width:100%;aspect-ratio:16/9;border:1px solid #433d62;border-radius:16px;box-shadow:0 22px 70px #0006;background:#111420}nav{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
+ *{box-sizing:border-box} @font-face{font-family:InterTight;src:url(../finance/intertight.woff2) format('woff2');font-weight:400 900;font-display:swap}body{font:16px/1.55 InterTight,sans-serif;margin:0;min-height:100vh;background:#2e1816;color:#efe6d8} main{max-width:1180px;margin:auto;padding:32px 5%}
+ a{color:#efbc8b;font-weight:650;text-underline-offset:4px}a:hover{color:#fff9ee}.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:24px;letter-spacing:-.06em;font-weight:500;color:#efe6d8}
+ h1{font-weight:400;font-size:clamp(30px,5vw,50px);letter-spacing:-.055em;line-height:1.1;margin:30px 0 12px}p{color:#c8b4a8;max-width:780px;margin:10px 0 26px}
+ video{display:block;width:100%;aspect-ratio:16/9;border:1px solid #5c3b36;border-radius:3px;box-shadow:0 22px 70px #0006;background:#351b1b}nav{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
  </style></head>
- <body><main><a class="brand" href="../"><img width="38" height="38" src="../brand.svg" alt="">TierPact</a>
+ <body><main><a class="brand" href="../"><img width="38" height="38" src="../brand.svg" alt="">tierpact.</a>
  <h1>One more credit changes the price.</h1>
  <p>3 minutes · Silent with captions. The interactive examples use synthetic orders. Private views are demonstrated on a cleartext Hardhat chain. ${vtt.includes('BscScan links show') ? 'The public receipt views show real BSC Testnet transactions.' : 'The local examples do not verify a public settlement.'}</p>
  <video aria-label="TierPact walkthrough" controls playsinline preload="metadata" poster="thumbnail.png" src="TierPact-rehearsal.mp4"><track src="captions.vtt" kind="captions" srclang="en" label="English"></video>

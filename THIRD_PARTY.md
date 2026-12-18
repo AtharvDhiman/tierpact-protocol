@@ -1,10 +1,13 @@
 # Attribution
 
+The hand interaction is adapted from [Saboor’s Finance Hand design for MotionSites](https://motionsites.ai/design/finance-hand) under the [MotionSites terms](https://motionsites.ai/terms). The implementation, interface copy and checkout examples were developed for TierPact.
+
 TierPact's original code is MIT licensed. Dependencies retain their own copyright notices and terms. The locked versions and integrity digests are in package-lock.json. The web build includes a third-party.txt assembled from installed licenses.
 
 - Zama FHEVM Solidity, SDKs and the Hardhat plugin use BSD-3-Clause-Clear. See [Zama](https://github.com/zama-ai/fhevm) and the installed LICENSE files. The Clear license does not grant patent rights. Review applicable terms independently before commercial deployment.
 - [OpenZeppelin Contracts](https://github.com/OpenZeppelin/openzeppelin-contracts) and [Confidential Contracts](https://github.com/OpenZeppelin/openzeppelin-confidential-contracts) use the [MIT license](docs/openzeppelin-license.md). The imported ERC-7984 code is OpenZeppelin's work.
 - React, React Router, ethers, viem, Vite and the Hardhat framework retain their upstream licenses. [Lucide](https://lucide.dev/license) icons use the bundled ISC and applicable upstream icon notices.
-- [Inter](https://github.com/rsms/inter), [Manrope](https://github.com/sharanda/manrope) and [Space Grotesk](https://github.com/floriankarsten/space-grotesk) are locally hosted through Fontsource under the SIL Open Font License 1.1. The monogram, charts, layout and captured screenshots are original to the project.
+- Inter Tight and JetBrains Mono use the locally hosted Latin subsets from the [Google Fonts stylesheet](https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap). Their SIL Open Font Licenses are bundled in [finance](apps/web/public/finance/).
+- The landing page uses the [hand rotation video](https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261201_070502_bacae70d-69f5-465a-a251-724e51cef5d2.mp4) and [still image](https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_070316_b451f241-844e-4014-9990-8d306472fdfd.png&w=900&q=90) from the supplied Finance Hand design brief. They are served locally. The project MIT license applies to original project code and does not confer redistribution rights to these media.
 - [Hardhat template](https://github.com/zama-ai/fhevm-hardhat-template) and [Foundry template](https://github.com/zama-ai/fhevm-foundry-template) were references only. No template repository, third-party presentation, competitor assets or customer data were imported. The pricing fixtures follow the project brief.
 - Browser footage uses Playwright and an external FFmpeg executable. Neither executable is redistributed with the submission.

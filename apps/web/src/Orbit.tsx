@@ -26,7 +26,7 @@ export function OrbitControls() {
 }
 
 // Fixed coordinates keep the illustration stable across edits and motion settings.
-const stars = Array.from({ length: 130 }, (_, i) => ({
+const stars = Array.from({ length: 49 }, (_, i) => ({
   x: ((i * 137) % 887) - 70,
   y: ((i * i * 33 + i * 17) % 347) - 29,
   r: i % 6 ? 0.82 : 1.5,
@@ -45,63 +45,63 @@ function Optics() {
         <rect x="-140" y="-80" width="1035" height="490" fill="url(#orb-fade)" />
       </mask>
       <radialGradient id="orb-glass" cx=".29" cy=".22" r=".84">
-        <stop stopColor="#c3c5ff" />
-        <stop offset=".18" stopColor="#9570ff" />
-        <stop offset=".38" stopColor="#6042c6" />
-        <stop offset=".67" stopColor="#231866" />
-        <stop offset=".84" stopColor="#131742" />
-        <stop offset=".95" stopColor="#293d97" />
-        <stop offset="1" stopColor="#79f4ff" />
+        <stop stopColor="#f0dbc0" />
+        <stop offset=".18" stopColor="#c39b77" />
+        <stop offset=".38" stopColor="#a36649" />
+        <stop offset=".67" stopColor="#5d2821" />
+        <stop offset=".84" stopColor="#3a1919" />
+        <stop offset=".95" stopColor="#89563e" />
+        <stop offset="1" stopColor="#ffd39c" />
       </radialGradient>
       <linearGradient id="orb-silk" x1="0" y1=".08" x2=".94" y2=".78">
-        <stop stopColor="#8b67ff" />
-        <stop offset=".28" stopColor="#e7d1ff" />
-        <stop offset=".48" stopColor="#9b6aff" />
-        <stop offset=".8" stopColor="#758bff" />
-        <stop offset="1" stopColor="#75fffb" />
+        <stop stopColor="#bd9979" />
+        <stop offset=".28" stopColor="#fff3da" />
+        <stop offset=".48" stopColor="#b98a55" />
+        <stop offset=".8" stopColor="#c4af94" />
+        <stop offset="1" stopColor="#ffd197" />
       </linearGradient>
       <linearGradient id="orb-prism" x1="0" y1=".12" x2=".73" y2="1">
-        <stop stopColor="#ffe8ff" />
-        <stop offset=".17" stopColor="#ad97ff" />
-        <stop offset=".54" stopColor="#6539f8" />
-        <stop offset=".86" stopColor="#332485" />
-        <stop offset="1" stopColor="#67e8ff" />
+        <stop stopColor="#fff5e7" />
+        <stop offset=".17" stopColor="#deb483" />
+        <stop offset=".54" stopColor="#ad6540" />
+        <stop offset=".86" stopColor="#693226" />
+        <stop offset="1" stopColor="#eac691" />
       </linearGradient>
-      <linearGradient id="orb-blue" x1="0" y1="0" x2=".66" y2=".95">
-        <stop stopColor="#69fcff" />
-        <stop offset=".35" stopColor="#587aff" />
-        <stop offset=".58" stopColor="#322077" />
-        <stop offset=".9" stopColor="#482fc8" />
-        <stop offset="1" stopColor="#c197ff" />
+      <linearGradient id="orb-bronze" x1="0" y1="0" x2=".66" y2=".95">
+        <stop stopColor="#ffdfb5" />
+        <stop offset=".35" stopColor="#b68560" />
+        <stop offset=".58" stopColor="#643420" />
+        <stop offset=".9" stopColor="#8c5041" />
+        <stop offset="1" stopColor="#f1d3a5" />
       </linearGradient>
-      <path id="orb-star" d="M0-11Q.85-1 8 0 1 1 0 11-1 1-8 0-.85-1 0-11Z" fill="#efffff" />
-      <g id="orb-cube" stroke="#c9cdff" strokeWidth=".85" strokeLinejoin="round">
-        <circle r="7" fill="#8bfcff" />
+      <path id="orb-star" d="M0-11Q.85-1 8 0 1 1 0 11-1 1-8 0-.85-1 0-11Z" fill="#fff8e9" />
+      <g id="orb-cube" stroke="#eedec7" strokeWidth=".85" strokeLinejoin="round">
+        <circle r="7" fill="#ffcf8d" />
         <use href="#orb-star" stroke="none" />
-        {['prism', 'silk', 'blue'].map((tone) => (
+        {['prism', 'silk', 'bronze'].map((tone) => (
           <g key={tone} className="tp-cube-face">
             <rect x="-16" y="-16" width="32" height="32" rx="1" fill={'url(#orb-' + tone + ')'} />
-            <path d="M-13-13H13V13H-13Z" stroke="#efffff" opacity=".65" fill="none" />
+            <path d="M-13-13H13V13H-13Z" stroke="#fff8e9" opacity=".65" fill="none" />
             <path d="M-16-16H16L-16-8Z" fill="white" opacity=".47" stroke="none" />
-            <path d="M-6-6H6V6H-6Z" fill="#382b98" stroke="white" />
-            <path d="M-3-3H3V3H-3Z" fill="#d8fdff" />
+            <path d="M-6-6H6V6H-6Z" fill="#642b20" stroke="white" />
+            <path d="M-3-3H3V3H-3Z" fill="#fff7db" />
           </g>
         ))}
       </g>
-      <g id="orb-crystal" stroke="#abd1ff" strokeWidth=".6" strokeLinejoin="round">
+      <g id="orb-crystal" stroke="#ebc799" strokeWidth=".6" strokeLinejoin="round">
         <g className="tp-gem-faces">
           {[
             'silk',
-            'blue',
+            'bronze',
             'prism',
             'silk',
-            'blue',
+            'bronze',
             'prism',
-            'blue',
+            'bronze',
             'prism',
-            'blue',
+            'bronze',
             'prism',
-            'blue',
+            'bronze',
             'prism',
           ].map((tone, i) => (
             <path key={i} fill={'url(#orb-' + tone + ')'} />
@@ -133,9 +133,9 @@ function Planet() {
           <ellipse rx="96" ry="22" strokeDasharray="1 6" opacity=".76" />
         </g>
         <circle r="43" fill="url(#orb-glass)" stroke="url(#orb-silk)" strokeWidth="1.6" />
-        <path className="tp-wire-globe" stroke="#d7ddff" opacity=".53" strokeWidth=".85" fill="none" />
-        <path d="M-39-15 A42 42 0 0 1 25-33 A48 48 0 0 0-39-15Z" fill="#f2e5ff" />
-        <path d="M-40-8Q-22 15 41-5L39 8Q-18 24-40-8" opacity=".25" fill="#080f3a" />
+        <path className="tp-wire-globe" stroke="#f5dbc1" opacity=".53" strokeWidth=".85" fill="none" />
+        <path d="M-39-15 A42 42 0 0 1 25-33 A48 48 0 0 0-39-15Z" fill="#fff6dd" />
+        <path d="M-40-8Q-22 15 41-5L39 8Q-18 24-40-8" opacity=".25" fill="#2e1816" />
         <g className="tp-ring" fill="none" stroke="url(#orb-silk)">
           <path d="M-85 0 A85 16 0 0 0 85 0" strokeWidth="1.2" />
           <path d="M-75 0 A75 12 0 0 0 75 0" strokeWidth="6" filter="url(#tier-bloom)" />
@@ -145,7 +145,7 @@ function Planet() {
         {[6, 3.6, 4.3, 3].map((r, i) => (
           <g className="tp-satellite" key={r}>
             <circle r={r * 3} fill="url(#ice-field)" />
-            <circle r={r} fill={i % 2 ? '#adfff4' : 'url(#orb-glass)'} stroke="#f5f6ff" />
+            <circle r={r} fill={i % 2 ? '#ffdfad' : 'url(#orb-glass)'} stroke="#f3ebe3" />
           </g>
         ))}
         <use href="#orb-star" x="-18" y="-38" />
@@ -155,25 +155,20 @@ function Planet() {
   )
 }
 
-// Light filaments extend out past the chart, behind the solid stack faces.
+// Amber pulses share the rounded wire geometry of the landing section.
 function Trails() {
   return (
-    <g fill="none" stroke="url(#orb-silk)">
-      {Array.from({ length: 16 }, (_, i) => (
-        <path
-          key={i}
-          opacity={i === 7 ? 0.62 : 0.22}
-          strokeWidth={i === 7 ? 1.8 : 0.74}
-          d={`M-300 ${327 + i * 4} C-117 ${370 - i * 4} -128 ${232 - i * 7} 23 ${237 - i * 3} S444 361 684 ${162 - i * 3} S853 ${42 + i * 9} 1028 ${96 + i * 13}`}
-        />
-      ))}
+    <g fill="none" stroke="#b98a55" strokeWidth="1.2">
+      <path d="M-140 182H80Q94 182 94 196V232Q94 246 108 246H860" opacity=".46" />
+      <path d="M-140 195H66Q80 195 80 209V245Q80 259 94 259H860" opacity=".23" />
+      <path d="M106 153H675Q689 153 689 139V91Q689 77 703 77H845" opacity=".45" />
       <path
-        d="M-299 355C-117 342 -128 183 23 216S444 361 684 141 S853 105 1028 187"
+        d="M-140 182H80Q94 182 94 196V232Q94 246 108 246H860"
         className="tp-comet"
         pathLength="100"
-        stroke="#dcdeff"
-        strokeDasharray="1.8 25"
-        strokeWidth="2"
+        strokeDasharray="5.6 94.4"
+        strokeWidth="2.2"
+        strokeLinecap="round"
       />
     </g>
   )

@@ -10,16 +10,16 @@ html:has(.tp-viewer[open]) {
   margin: auto;
   border: 1px solid color-mix(in srgb, var(--teal) 32%, var(--line));
   background: var(--surface);
-  border-radius: 24px;
+  border-radius: 3px;
   color: var(--ink);
-  box-shadow: 0 32px 96px #04041c8a;
+  box-shadow: 0 32px 96px #240d0b8a;
   overscroll-behavior: contain;
 }
 .explore .tp-viewer[data-lit="true"] {
-  --signal: var(--jade);
+  --signal: var(--highlight);
 }
 .tp-viewer::backdrop {
-  background: #060617c4;
+  background: #2b1010c4;
   backdrop-filter: blur(9px);
 }
 .tp-viewer header,
@@ -54,7 +54,7 @@ html:has(.tp-viewer[open]) {
   width: 36px;
   height: 36px;
   color: var(--sub);
-  border-radius: 50%;
+  border-radius: 2px;
 }
 .tp-viewer header button:hover,
 .tp-camera button:hover {
@@ -134,7 +134,7 @@ html:has(.tp-viewer[open]) {
   transform: translateX(-50%);
   padding: 3px;
   border: 1px solid var(--outline);
-  border-radius: 30px;
+  border-radius: 3px;
   gap: 3px;
   background: var(--surface);
 }
@@ -143,7 +143,7 @@ html:has(.tp-viewer[open]) {
   padding: 30px clamp(18px, 3vw, 36px);
 }
 .tp-lens-note {
-  font-weight: 570;
+  font-weight: 500;
   font-size: 13px;
   color: var(--sub);
 }
@@ -154,15 +154,15 @@ html:has(.tp-viewer[open]) {
   margin: 16px 0 30px;
 }
 .tp-lens .tp-tier-picks button {
-  font-weight: 630;
+  font-weight: 500;
   border: 1px solid var(--outline);
-  border-radius: 11px;
+  border-radius: 3px;
   height: 42px;
   white-space: nowrap;
 }
 .tp-tier-picks button small {
   font-size: 11px;
-  font-weight: 530;
+  font-weight: 500;
 }
 .tp-tier-picks button[aria-pressed="true"],
 .tp-tier-picks button:hover {
@@ -171,15 +171,13 @@ html:has(.tp-viewer[open]) {
   background: color-mix(in srgb, var(--signal) 9%, transparent);
 }
 .tp-lens h3 {
-  font: 650 48px / 1.1 var(--display);
+  font: 500 48px / 1.1 var(--display);
   margin: 0;
   letter-spacing: -0.05em;
 }
 .tp-lens h3 span {
   color: var(--sub);
-  font:
-    550 16px / 1.2 "Inter Variable",
-    sans-serif;
+  font: 500 16px / 1.2 var(--display);
   letter-spacing: -0.025em;
 }
 .tp-demand {
@@ -191,15 +189,15 @@ html:has(.tp-viewer[open]) {
 }
 .tp-demand b {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
 }
 .tp-meter {
   height: 7px;
   background: var(--line);
-  border-radius: 9px;
+  border-radius: 3px;
 }
 .tp-meter div {
-  background: linear-gradient(90deg, var(--beam), var(--signal));
+  background: var(--signal);
   border-radius: inherit;
   height: 100%;
   transition: width 0.35s;
@@ -210,22 +208,20 @@ html:has(.tp-viewer[open]) {
   font-size: 13px;
   margin: 9px 0 26px;
   gap: 6px;
-  font-weight: 560;
+  font-weight: 500;
 }
 .tp-viewer .tp-unstack {
   width: 100%;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   min-height: 45px;
-  border-radius: 12px;
-  color: white;
-  background: linear-gradient(115deg, #7a54e4, #5c3aca);
-  box-shadow:
-    0 6px 20px -6px #7150ff55,
-    inset 0 1px 0 #ddd3ff80;
+  border-radius: 3px;
+  color: var(--lab-on-fill);
+  background: var(--lab-fill);
 }
 .tp-viewer .tp-unstack:hover {
-  filter: brightness(1.13);
+  color: #fff7ed;
+  background: #8d3b41;
 }
 .tp-viewer #tp-stage-help {
   color: var(--sub);
@@ -235,7 +231,7 @@ html:has(.tp-viewer[open]) {
 @media (max-width: 720px) {
   .explore .tp-viewer {
     width: min(420px, calc(100% - 20px));
-    border-radius: 18px;
+    border-radius: 3px;
   }
   .tp-viewer header {
     padding: 9px 12px 9px 17px;

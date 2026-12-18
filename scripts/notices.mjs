@@ -15,5 +15,9 @@ for (const [dir, entry] of Object.entries(packages)) {
   notices.push(name + ' ' + entry.version + ' · ' + entry.license + '\n' + license.trim())
 }
 const root = process.argv[2] === 'github' ? 'release/github' : 'dist'
+for (const face of ['intertight', 'jetbrainsmono']) {
+  notices.push(readFileSync(root + '/finance/' + face + '-OFL.txt', 'utf8').trim())
+}
+notices.push('The hand video and still are supplied media. They are outside the project MIT license.')
 copyFileSync('LICENSE', root + '/LICENSE')
 writeFileSync(root + '/third-party.txt', notices.join('\n\n') + '\n')

@@ -1,11 +1,13 @@
 // Run with the loopback preview and a fresh rehearsal server. Never connects to a wallet.
 // After npm run verify:bsc and npm run build, use npm run capture -- --require-bsc.
-import { chromium } from '@playwright/test'
-import { mkdirSync, writeFileSync, copyFileSync, existsSync, readFileSync, readdirSync } from 'node:fs'
+
+import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import assert from 'node:assert/strict'
+import { chromium } from '@playwright/test'
+
 const dir = 'submission/screenshots'
 const encodeOnly = process.argv.includes('--encode-only')
 const raw = '.local/raw.webm'
@@ -15,6 +17,7 @@ const sha = (file) => createHash('sha256').update(readFileSync(file)).digest('he
 const manifest = 'deployments/97.json'
 const verified = 'evidence/bsc-verified.json'
 const state = encodeOnly && existsSync(stateFile) ? read(stateFile) : undefined
+let preRoll = state?.preRoll ?? 0
 // Re-encoding cannot upgrade a local recording into a testnet recording.
 const mode = encodeOnly
   ? (state?.mode ?? 'local')
@@ -41,7 +44,7 @@ const proofLinks = state?.links ?? []
 const cues = [
   [
     0,
-    'Explore the price curve',
+    'Open TierPact and try the demo',
     'Three competing startups want a volume rate. None wants to share a budget spreadsheet.',
   ],
   [
@@ -297,10 +300,40 @@ async function publicShots(browser) {
   }
   await page.close()
 }
+async function gallery(browser) {
+  const shot = await browser.newPage({ viewport: { width: 1440, height: 1080 }, reducedMotion: 'reduce' })
+  shot.setDefaultTimeout(90000)
+  const save = async (file) => {
+    await shot.evaluate(() => document.fonts.ready)
+    await shot.screenshot({ path: dir + '/' + file + '.png' })
+  }
+  if (publicCut) {
+    const entry = read(manifest).rounds.find((r) => r.scenario === 100)
+    await shot.goto(preview + '/verify')
+    await shot.getByText('Verified tier', { exact: true }).first().waitFor()
+    await shot.getByText('8 tpUSD', { exact: true }).first().waitFor()
+    await shot.getByText('10 tpUSD', { exact: true }).first().waitFor()
+    await save('verification')
+    await shot.goto(preview + '/verify/' + entry.id)
+    await shot.locator('.sync').waitFor()
+    await shot.getByRole('heading', { name: entry.product, exact: true }).waitFor()
+    await shot.locator('.history li').filter({ hasText: 'TierVerified' }).first().waitFor()
+    await save('public-dark')
+  }
+  await shot.setViewportSize({ width: 390, height: 844 })
+  await shot.goto(preview)
+  await shot.locator('.fh-hand canvas[data-pose="still"]').waitFor()
+  await save('mobile-landing')
+  await shot.setViewportSize({ width: 390, height: 920 })
+  await shot.getByRole('button', { name: 'Try the demo', exact: true }).click()
+  await save('mobile-explore')
+  await shot.close()
+}
 async function film() {
   const browser = await chromium.launch()
   try {
     if (publicCut) await publicShots(browser)
+    await gallery(browser)
     const shot = await browser.newPage({ viewport: { width: 1440, height: 1110 }, reducedMotion: 'reduce' })
     await shot.goto(local + '/rounds')
     await shot.getByText('Local simulation', { exact: false }).waitFor()
@@ -317,13 +350,18 @@ async function film() {
       await p.evaluate(() => document.fonts.ready)
       await p.screenshot({ path: dir + '/' + file + '.png' })
     }
+    await shot.setViewportSize({ width: 1440, height: 900 })
+    await shot.locator('.fh-hand canvas[data-pose="still"]').waitFor()
+    await save(shot, 'landing')
+    await shot.setViewportSize({ width: 1440, height: 1110 })
+    await shot.getByRole('button', { name: 'Try the demo', exact: true }).click()
     await save(shot, '99')
     await shot.getByRole('button', { name: '3D view', exact: true }).click()
     await shot.getByRole('button', { name: 'Separate layers', exact: true }).click()
     await shot.getByRole('dialog').screenshot({ path: dir + '/3d-view.png' })
     await shot.getByRole('button', { name: 'Close 3D view' }).click()
     await shot.locator('.tp-flow').screenshot({ path: dir + '/deposit-flow.png' })
-    await shot.evaluate(() => scrollTo(0, 0))
+    await shot.locator('#lab').evaluate((el) => el.scrollIntoView())
     await shot.getByRole('button', { name: 'Try 99 → 100', exact: true }).click()
     await save(shot, '100')
     await save(shot, 'dark')
@@ -339,21 +377,26 @@ async function film() {
     const p = await browser.newPage({
       viewport: { width: 1920, height: 960 },
       recordVideo: { dir: '.local/recordings', size: { width: 1920, height: 960 } },
-      reducedMotion: 'reduce',
+      reducedMotion: 'no-preference',
     })
     p.setDefaultTimeout(9500)
-    const begin = Date.now()
+    let begin = Date.now()
     const time = async (t) => {
       const offset = t * 1000 - (Date.now() - begin)
       if (offset > 0) await p.waitForTimeout(offset)
       console.log('Cue', t, 'elapsed', ((Date.now() - begin) / 1000).toFixed(1))
     }
-    const top = async () => p.evaluate(() => scrollTo(0, 0))
+    const top = async () =>
+      p.evaluate(() => {
+        const lab = document.getElementById('lab')
+        if (lab) lab.scrollIntoView()
+        else scrollTo(0, 0)
+      })
     const focus = async (locator) => locator.evaluate((el) => el.scrollIntoView({ block: 'center' }))
     const go = async (url) => {
       await p.goto(url)
       await p.evaluate(() => {
-        document.body.style.zoom = '1.24'
+        if (!document.getElementById('lab')) document.body.style.zoom = '1.24'
       })
     }
     const btn = (name) => p.getByRole('button', { name, exact: true })
@@ -393,6 +436,20 @@ async function film() {
       await btn('Unlock receipt').waitFor()
     }
     await go(preview)
+    // Exclude decoding from the final cut, then record an actual pointer-driven turn.
+    await p.waitForFunction(() => /^\d+$/.test(document.querySelector('.fh-hand canvas')?.dataset.pose))
+    await p.mouse.move(960, 510)
+    await p.waitForTimeout(550)
+    preRoll = (Date.now() - begin) / 1000
+    begin = Date.now()
+    await p.mouse.move(80, 410, { steps: 6 })
+    await time(1.3)
+    await p.mouse.move(1800, 585, { steps: 10 })
+    await time(3.1)
+    await p.mouse.move(960, 440, { steps: 6 })
+    await time(4.4)
+    await p.emulateMedia({ reducedMotion: 'reduce' })
+    await btn('Try the demo').click()
     await time(7)
     await btn('3D view').click()
     await time(9)
@@ -528,7 +585,17 @@ async function film() {
     const video = p.video()
     await p.close()
     await video.saveAs(raw)
-    writeFileSync(stateFile, JSON.stringify({ mode, hashes: fingerprints(), links: proofLinks }, null, 2))
+    // Match caption cues to recorded frames even when Chromium's encoder starts late.
+    const metadata = spawnSync(ffmpeg, ['-nostdin', '-hide_banner', '-i', raw], { encoding: 'utf8' })
+    const length = /Duration: (\d+):(\d+):(\d+\.\d+)/.exec(metadata.stderr ?? '')
+    if (length) {
+      const seconds = Number(length[1]) * 3600 + Number(length[2]) * 60 + Number(length[3])
+      preRoll = Math.max(0, seconds - 181)
+    }
+    writeFileSync(
+      stateFile,
+      JSON.stringify({ mode, preRoll, hashes: fingerprints(), links: proofLinks }, null, 2),
+    )
   } finally {
     await browser.close()
   }
@@ -567,8 +634,8 @@ writeFileSync(
     'WrapStyle: 2',
     '[V4+ Styles]',
     'Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding',
-    'Style: Text,Arial,39,&H00FFFFFF,&H00FFFFFF,&H00172613,&H00172613,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1',
-    'Style: Tag,Arial,26,&H0066F5C1,&H0066F5C1,&H00172613,&H00172613,-1,0,0,0,100,100,1,0,1,0,0,5,0,0,0,1',
+    'Style: Text,Arial,39,&H00E3EBF3,&H00E3EBF3,&H0016131B,&H0016131B,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1',
+    'Style: Tag,Arial,26,&H008BBCEF,&H008BBCEF,&H0016131B,&H0016131B,-1,0,0,0,100,100,1,0,1,0,0,5,0,0,0,1',
     '[Events]',
     'Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text',
     ...cues.map(
@@ -597,12 +664,30 @@ const filters = [
     ({ start, stop }, i) =>
       `[v${i}][${i + 1}:v]overlay=eof_action=repeat:enable='gte(t,${start})*lt(t,${stop})'[v${i + 1}]`,
   ),
-  `[v${inserts.length}]pad=1920:1080:0:0:0x102639,ass=.local/titles.ass,tpad=stop_mode=clone:stop_duration=3[out]`,
 ]
+// An optional retake is restricted to the same synthetic landing and calculator shots.
+// It cannot replace the order change, the local transactions or any chain evidence.
+const retake = state?.opening
+const openingInput = []
+let picture = 'v' + inserts.length
+if (retake) {
+  const file = '.local/fresh-opening.webm'
+  assert.equal(retake.sha, sha(file))
+  assert(Number.isFinite(retake.preRoll) && retake.preRoll >= 0)
+  openingInput.push('-ss', String(retake.preRoll), '-i', file)
+  filters.push(`[${picture}][${inserts.length + 1}:v]overlay=eof_action=repeat:enable='lt(t,21.5)'[edited]`)
+  picture = 'edited'
+}
+filters.push(
+  `[${picture}]pad=1920:1080:0:0:0x211210,ass=.local/titles.ass,tpad=stop_mode=clone:stop_duration=3[out]`,
+)
 ff([
+  '-ss',
+  String(preRoll),
   '-i',
   raw,
   ...inserts.flatMap(({ file }) => ['-i', file]),
+  ...openingInput,
   '-filter_complex',
   filters.join(';'),
   '-map',

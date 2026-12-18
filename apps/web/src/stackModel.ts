@@ -5,18 +5,34 @@ type Paint = string | CanvasGradient
 type Context = CanvasRenderingContext2D
 const tau = 2 * Math.PI
 const { sin, cos } = Math
-const violet = ['#a291ff', '#c9daff', '#7547fe', '#353179', '#111335', '#8599ff']
-const mint = ['#4cfdf4', '#d1fffa', '#01cbc5', '#105360', '#092438', '#41cce5']
+const oxblood = {
+  neon: '#e5cba6',
+  rim: '#fff3de',
+  beam: '#a85a38',
+  mid: '#7b3932',
+  dark: '#331718',
+  bronze: '#bf9372',
+  glass: '#542421',
+}
+const amber = {
+  neon: '#ffbf65',
+  rim: '#fff8e7',
+  beam: '#ff812a',
+  mid: '#b96b32',
+  dark: '#592912',
+  bronze: '#f1d7a4',
+  glass: '#80421e',
+}
 
 // A square with four quarter-circle corners in the horizontal XZ plane.
 const perimeter: XY[] = []
 for (let corner = 0; corner < 4; corner++) {
   const angle = (corner * tau) / 4
-  const x = 65 * (cos(angle) - sin(angle)),
-    z = 65 * (sin(angle) + cos(angle))
+  const x = 67 * (cos(angle) - sin(angle)),
+    z = 67 * (sin(angle) + cos(angle))
   for (let j = 0; j <= 6; j++) {
     const a = angle + (j * tau) / 24
-    perimeter.push([x + 13 * cos(a), z + 13 * sin(a)])
+    perimeter.push([x + 11 * cos(a), z + 11 * sin(a)])
   }
 }
 
@@ -68,7 +84,7 @@ export type StackView = {
 
 export function drawStack(c: Context, v: StackView) {
   const { tier, active, tilt, yaw, lift, spread, focus, time: t, large } = v
-  const [neon, rim, beam, mid, dark, cool] = active ? mint : violet
+  const { neon, rim, beam, mid, dark, bronze, glass } = active ? amber : oxblood
   const depth = sin(tilt),
     up = cos(tilt)
   const count = 5 - tier
@@ -79,32 +95,26 @@ export function drawStack(c: Context, v: StackView) {
   c.translate(0, baseY)
   c.lineJoin = 'round'
   c.lineCap = 'round'
-  aura(c, 0, -32, 140, beam + (active ? '87' : '45'), 0.7)
+  aura(c, 0, -top * up * 0.42, 135, beam + (active ? '56' : '19'), 1.12)
+  aura(c, 0, 5, 111, '#1a0d0aeb', depth)
+  aura(c, 0, 4, 115, beam + (active ? '9a' : '5a'), depth * 0.87)
   // Orbiting indicators sit on the ground plane. The raised fronts occlude the backs.
-  function ring(y: number, r: number, color: string, line: number, arc = tau, start = 0) {
+  function ring(y: number, r: number, color: Paint, line: number, arc = tau, start = 0) {
     c.beginPath()
     c.ellipse(0, y, r, r * depth, 0, start, start + arc)
     c.lineWidth = line
     c.strokeStyle = color
     c.stroke()
   }
-  ring(4, 111, neon + '68', 0.85)
-  c.setLineDash([1.2, 5.6])
-  ring(4, 116, neon + '88', 1.5)
+  ring(4, 106, neon + '55', 0.85)
+  c.setLineDash([0.5, 5.4])
+  ring(4, 111, neon + '91', 1.4)
   c.setLineDash([])
   if (active || focus > 0.05) {
     for (let i = 0; i < 3; i++) {
       const a = t * 0.58 + (i * tau) / 3 + yaw
-      ring(4, 111, neon, 1.8, 0.62, a)
-      dot(c, 111 * cos(a), 4 + 111 * depth * sin(a), 2, rim)
-    }
-  }
-  if (spread > 0.04) {
-    // Light columns inside the chassis show the separation between each pair of plates.
-    aura(c, 0, -top * up * 0.5, 49, neon + '77', 2.6)
-    for (const x of [-48, 0, 48]) {
-      c.fillStyle = gradient(c.createLinearGradient(x - 3, 0, x + 3, 0), beam + '55', rim, beam + '33')
-      c.fillRect(x - 3, -top * up, 6, top * up)
+      ring(4, 106, neon, 1.65, 0.55, a)
+      dot(c, 106 * cos(a), 4 + 106 * depth * sin(a), 2, rim)
     }
   }
   for (let layer = 0; layer < count; layer++) {
@@ -129,77 +139,111 @@ export function drawStack(c: Context, v: StackView) {
       right < left ? face.slice(right, left + 1) : face.slice(right).concat(face.slice(0, left + 1))
     const edge = (h: number): XY[] => near.map(([x, b]) => [x, b + h * up])
     const size = face[right][0]
-    const glass = gradient(
-      c.createLinearGradient(-size, y, size, y),
-      neon,
-      mid,
-      dark,
-      mid,
-      dark,
-      mid,
-      dark,
-      mid,
-      neon,
+    // A brushed metal sandwich. The windows on the four sides share the
+    // same corner posts. The reflection travels over them as the plate turns.
+    const across = (...colors: string[]) => gradient(c.createLinearGradient(-size, y, size, y), ...colors)
+    const brass = across(
+      '#ffefd9',
+      '#b79976',
+      '#674637',
+      '#b19572',
+      '#f8e5c2',
+      '#b99b76',
+      '#624335',
+      '#a58569',
+      '#775946',
+      '#9c8463',
+      '#d8c7a4',
+      '#8d7458',
+      '#f8e6c6',
     )
-    const wall = near.concat(edge(23).reverse())
-    ink(c, wall, glass, rim, 0.8)
-    c.save()
-    c.clip()
-    // Glass highlights follow the corner normals as the model turns.
+    const band = (start: number, end: number, fill: Paint) =>
+      ink(c, edge(start).concat(edge(end).reverse()), fill)
+    const polished = across(rim, mid, bronze, dark, mid, rim, mid, dark, bronze, mid, rim)
+    band(0, 24, dark)
+    band(0, 21, polished)
+    band(1, 4.8, brass)
+    band(17, 21.5, brass)
+    ink(c, edge(4.8), null, dark, 1.4)
+    ink(c, edge(16.6), null, rim + 'c7', 0.95)
+    ink(c, edge(21.5), null, '#261414', 1)
+    ink(c, edge(23), null, beam + 'aa', 3)
+    ink(c, edge(23), null, active ? rim : neon, active ? 1.7 : 0.9)
     for (let k = 0; k < 4; k++) {
-      const a = angle + Math.PI / 4 + (k * tau) / 4
-      if (sin(a) < 0) continue
-      const x = 92 * cos(a) + 13 * cos(a)
-      const glint = gradient(
-        c.createLinearGradient(x - 11, 0, x + 11, 0),
-        dark + '00',
-        neon + '55',
-        rim,
-        neon + '50',
-        dark + '00',
+      const a = (k * tau) / 4
+      const facing = sin(angle + a)
+      if (facing < 0.025) continue
+      const side = (u: number, h: number) => project(78 * cos(a) - u * sin(a), 78 * sin(a) + u * cos(a), -h)
+      const slot = [
+        side(-63, 7.8),
+        side(-60, 5),
+        side(60, 5),
+        side(63, 7.8),
+        side(63, 13.8),
+        side(60, 16.6),
+        side(-60, 16.6),
+        side(-63, 13.8),
+      ]
+      const enamel = gradient(
+        c.createLinearGradient(...side(-63, 10), ...side(63, 10)),
+        dark,
+        mid,
+        glass,
+        dark,
+        glass,
+        mid,
+        dark,
       )
-      c.fillStyle = glint
-      c.fillRect(x - 11, y - 108, 22, 236)
-    }
-    c.setLineDash([0.8, 3])
-    ink(c, edge(11), null, neon + '77', 7)
-    c.setLineDash([])
-    c.restore()
-    ink(c, edge(3), null, rim + 'bd', 1)
-    ink(c, edge(17), null, neon + 'a8', 1.15)
-    ink(c, edge(21), null, beam + '66', 5)
-    ink(c, edge(21), null, active ? rim : neon, 1.4)
-    // Small data lights sweep across each visible face.
-    for (let k = 0; k < 4; k++) {
-      const a = angle + (Math.PI * k) / 2
-      if (sin(a) < 0.02) continue
-      const detail = (u: number, h: number) =>
-        project(
-          78 * cos((k * tau) / 4) - u * sin((k * tau) / 4),
-          78 * sin((k * tau) / 4) + u * cos((k * tau) / 4),
-          -h,
+      ink(c, slot, enamel, '#371a16', 1.2)
+      // A recessed light strip, a bank of pins, and a travelling status pulse.
+      ink(c, [side(-59, 10.7), side(26, 10.7)], null, beam + (active ? '96' : '21'), 6.8)
+      ink(c, [side(-59, 10.7), side(26, 10.7)], null, active ? neon : bronze, active ? 2.6 : 1.6)
+      const pos = ((t * 26 + layer * 17) % 72) - 47
+      ink(c, [side(pos - 11, 10.7), side(pos, 10.7)], null, rim, 2)
+      for (let pin = 0; pin < 5; pin++) {
+        const u = 33 + pin * 5
+        ink(c, [side(u, 8.2), side(u, 13)], null, pin % 2 ? bronze : rim, 1.7 * facing)
+      }
+      ink(c, [side(-40, 21.8), side(-32, 21.8)], null, dark, 2.8)
+      ink(c, [side(32, 21.8), side(40, 21.8)], null, dark, 2.8)
+      // The radius at each corner catches a narrow, nearly white specular.
+      const corner = angle + a + Math.PI / 4
+      if (sin(corner) > 0) {
+        const x = (Math.SQRT2 * 67 + 11) * cos(corner)
+        const glint = gradient(
+          c.createLinearGradient(x - 8, 0, x + 8, 0),
+          bronze + '00',
+          neon + '51',
+          rim,
+          bronze + '54',
+          bronze + '00',
         )
-      ink(c, [detail(-61, 10), detail(-43, 10)], null, rim, 2.6)
-      const pos = ((t * 32 + layer * 31) % 88) - 29
-      ink(c, [detail(pos - 15, 10), detail(pos, 10)], null, neon, 1.5)
-      dot(c, ...detail(pos, 10), 1.55, '#fff')
-      ink(c, [detail(51, 6), detail(51, 15)], null, cool, 0.8)
-      ink(c, [detail(56, 6), detail(56, 15)], null, rim, 0.8)
+        band(0, 21, glint)
+      }
     }
     const panel = (scale: number, fill: Paint | null, stroke: Paint, width: number) => {
       const pts: XY[] = face.map(([x, b]) => [x * scale, y + (b - y) * scale])
       ink(c, [...pts, pts[0]], fill, stroke, width)
     }
-    const surface = gradient(c.createLinearGradient(-80, y - 28, 85, y + 36), cool, mid, dark, mid, cool)
-    panel(1, surface, rim, 1.6)
-    panel(0.956, dark + '88', neon, 1)
-    panel(0.89, null, rim + '9a', 0.8)
-    panel(0.82, null, neon + '70', 0.9)
+    // The shell has a narrow polished brass lip over a luminous glass lamination.
+    panel(1, brass, rim, 1.35)
+    panel(0.964, polished, dark, 1)
+    const surface = gradient(
+      c.createLinearGradient(-72, y - 25, 62, y + 35),
+      bronze,
+      mid,
+      glass,
+      dark,
+      mid,
+      bronze,
+    )
+    panel(0.924, surface, neon, 1.15)
     if (!cap) {
-      if (spread > 0.02) {
+      panel(0.83, dark + 'ce', neon + '93', 0.85)
+      if (spread > 0.02 || focus > 0.12) {
         c.save()
-        c.globalAlpha = spread
-        ring(y, 54, neon, 2)
+        c.globalAlpha = Math.min(1, spread + focus * 0.48)
+        ring(y, 54, neon, 1.7)
         for (let j = 0; j < 6; j++) {
           const a = (j * tau) / 6 + angle + t * 0.52
           const x = 54 * cos(a),
@@ -221,60 +265,58 @@ export function drawStack(c: Context, v: StackView) {
       }
       continue
     }
-    c.save()
-    c.clip()
-    c.strokeStyle = neon + '37'
-    c.lineWidth = 0.7
-    c.beginPath()
-    for (let i = -65; i <= 65; i += 10) {
-      c.moveTo(...project(i, -70))
-      c.lineTo(...project(i, 70))
-      c.moveTo(...project(-70, i))
-      c.lineTo(...project(70, i))
+    // A fine inset seam and fasteners form a square around the raised emblem.
+    panel(0.842, dark + '4d', rim + '87', 0.9)
+    for (const x of [-58, 58]) {
+      for (const z of [-58, 58]) {
+        const [u, w] = project(x, z)
+        dot(c, u, w, 2.5, dark)
+        dot(c, u, w - 0.6, 1.7, rim)
+      }
     }
-    c.stroke()
-    c.restore()
-    aura(c, 0, y, 103, neon + 'b2', depth)
-    panel(0.63, dark + 'cf', rim, 1.1)
-    panel(0.56, mid + 'dc', neon, 0.85)
-    ring(y, 36, neon + 'bb', 1)
-    for (let n = 0; n < 3; n++) ring(y, 40, rim, 1.9, 1.2, t * 1.3 + (tau * n) / 3)
-    const h = active ? 22 + sin(t * 2) * 3 : 10
-    // A luminous extruded TierPact mark floating over its reflection.
-    const plate = (a: number, b: number): XY[] => [
-      project(-a, -a, b),
-      project(a, -a, b),
-      project(a, a, b),
-      project(-a, a, b),
-      project(-a, -a, b),
+    const dial = gradient(c.createRadialGradient(0, y, 0, 0, y, 57), mid, glass, dark)
+    c.beginPath()
+    c.ellipse(0, y, 52, 52 * depth, 0, 0, tau)
+    c.fillStyle = dial
+    c.fill()
+    ring(y, 52, brass, 1.8)
+    ring(y, 47, bronze + '99', 0.8)
+    for (let n = 0; n < 4; n++) {
+      const a = angle + (n * tau) / 4 + (active ? t * 0.23 : 0)
+      ring(y, 56, active ? rim : bronze, 1.7, 0.62, a - 0.31)
+    }
+    // Three staggered layers, with an inset aperture in the top one.
+    const plate = (a: number, h: number): XY[] => [
+      project(-a, -a, h),
+      project(a, -a, h),
+      project(a, a, h),
+      project(-a, a, h),
     ]
-    const mark = plate(20, h)
-    aura(c, 0, y - h * up, 57, neon + 'cf', 0.84)
-    ink(c, plate(20, h - 9), mid + 'a6', neon, 2.7)
-    ink(c, plate(20, h - 3), beam, neon, 1.4)
-    ink(c, mark, mid, rim, 3.2)
-    ink(c, plate(8, h), '#ffffff', rim, 1.5)
+    const h = active ? 24 + sin(t * 1.8) * 2 : 18
+    const finish = gradient(
+      c.createLinearGradient(-24, y - h - 10, 23, y - h + 15),
+      rim,
+      '#f2debd',
+      active ? '#ffb04a' : '#b99673',
+    )
+    aura(c, 0, y, 54, beam + (active ? 'd9' : '59'), depth)
+    ink(c, plate(19, h - 17), dark, dark, 1.4)
+    ink(c, plate(19, h - 14), bronze, neon, 1.4)
+    ink(c, plate(24, h - 10), dark, dark, 1.2)
+    ink(c, plate(24, h - 7), brass, neon, 1.5)
+    ink(c, plate(24, h - 3), dark, dark, 1.5)
+    ink(c, plate(24, h), finish, rim, 1.6)
+    ink(c, plate(9.3, h), dark, rim, 1.2)
     if (active || focus > 0.05) {
-      const column = c.createLinearGradient(0, y - 77, 0, y + 6)
-      column.addColorStop(0, neon + '00')
-      column.addColorStop(1, neon + '38')
-      ink(
-        c,
-        [
-          [-47, y - 75],
-          [47, y - 75],
-          [39, y],
-          [0, y + 14],
-          [-39, y],
-        ],
-        column,
-      )
-      for (let i = 0; i < 22; i++) {
-        const f = (i * 0.43 + t * 0.29) % 1
-        const a = t * 0.6 + i * 2.4
-        const x = 45 * cos(a)
-        const py = y + depth * 45 * sin(a) - f * 67
-        dot(c, x, py, 1.55 * (1 - f) + 0.3, i % 3 ? rim : neon)
+      const [x, w] = project(0, 0, h)
+      aura(c, x, w, 41, neon + '63', 0.8)
+      ink(c, plate(5, h), neon)
+      for (let i = 0; i < 4; i++) {
+        const a = t * 0.3 + angle + (i * tau) / 4
+        const px = 56 * cos(a)
+        const py = y + depth * 56 * sin(a)
+        aura(c, px, py, 9, neon + 'bc')
+        dot(c, px, py, 1.7, rim)
       }
     }
   }

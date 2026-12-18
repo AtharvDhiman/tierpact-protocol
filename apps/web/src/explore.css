@@ -1,15 +1,20 @@
 .explore {
-  --muted: var(--sub);
-  --pale: var(--tint);
+  --highlight: #ffca85;
+  --lab-fill: #efe6d8;
+  --lab-on-fill: #2e1816;
   width: min(1240px, calc(100% - 80px));
   margin: 0 auto;
   color: var(--ink);
-  font:
-    400 15px / 1.5 "Inter Variable",
-    sans-serif;
+  font: 400 15px / 1.5 var(--display);
   font-variant-numeric: tabular-nums;
-  padding: 0 0 64px;
+  padding: clamp(26px, 5.1vw, 78px) 0 68px;
   text-align: left;
+}
+
+:root[data-theme="light"] .explore {
+  --highlight: #8a451f;
+  --lab-fill: #7b3237;
+  --lab-on-fill: #fff9ef;
 }
 
 .explore :where(p, h1, h2, dl, dd, dt, ul, li) {
@@ -52,7 +57,7 @@
   flex-shrink: 0;
 }
 .explore h2 {
-  font: 670 23px / 1.25 var(--display);
+  font: 500 23px / 1.25 var(--display);
   letter-spacing: -0.045em;
 }
 .explore .tp-sr {
@@ -81,8 +86,7 @@
   font-weight: 500;
   color: var(--sub);
   padding: 10px 0;
-  margin-top: 35px;
-  border-radius: 0 0 13px 13px;
+  border-radius: 0 0 3px 3px;
 }
 .explore .tp-lab-label[data-pinned="true"] {
   background: color-mix(in srgb, var(--paper) 93%, transparent);
@@ -93,13 +97,13 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: var(--teal);
-  font-weight: 600;
-  font-size: 12px;
-  background: color-mix(in srgb, var(--tint) 60%, transparent);
-  padding: 5px 10px;
-  border: 1px solid color-mix(in srgb, var(--teal) 21%, transparent);
-  border-radius: 99px;
+  color: var(--lab-on-fill);
+  font: 500 11px / 1.35 var(--mono);
+  background: var(--lab-fill);
+  padding: 6px 11px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
 }
 .explore .tp-lab-label span {
   padding-right: 10px;
@@ -107,38 +111,31 @@
 .explore .tp-hero {
   display: grid;
   grid-template-columns: minmax(0, 0.97fr) minmax(0, 1.08fr);
-  gap: 2.2%;
-  padding-bottom: 36px;
+  gap: 3.2%;
+  padding-bottom: clamp(38px, 5vw, 72px);
   position: relative;
 }
 .explore .tp-intro {
-  padding: 16px 0 18px;
+  padding: 25px 0 18px;
   position: relative;
   z-index: 1;
 }
-.explore .tp-intro h1 {
-  font: 640 clamp(30px, 4.83vw, 65px) / 1.065 var(--display);
-  letter-spacing: -0.054em;
+.explore .tp-intro h2 {
+  font: 400 clamp(32px, 4.55vw, 62px) / 1.015 var(--display);
+  letter-spacing: -0.055em;
+  text-wrap: balance;
   color: var(--ink);
 }
 .explore .tp-intro em {
-  display: inline-block;
-  background: linear-gradient(105deg, #a98aff 0%, #b6abff 45%, #78e7f3);
-  background-clip: text;
-  color: transparent;
+  color: var(--sub);
   font-style: normal;
-  padding: 0 0.05em 0.11em 0;
-  margin-bottom: -0.11em;
-}
-:root[data-theme="light"] .tp-intro em {
-  background-image: linear-gradient(110deg, #7140c7, #514bbe, #007487);
 }
 .explore .tp-intro p {
   max-width: 440px;
-  line-height: 1.6;
-  margin-top: 21px;
+  line-height: 1.44;
+  margin-top: 22px;
   color: var(--sub);
-  font-size: clamp(14px, 1.35vw, 17px);
+  font-size: clamp(15px, 1.37vw, 18px);
   letter-spacing: -0.01em;
 }
 .explore .tp-actions {
@@ -155,9 +152,9 @@
   padding: 0 22px;
   min-height: 50px;
   white-space: nowrap;
-  border-radius: 12px;
+  border-radius: 3px;
   font-size: 15px;
-  font-weight: 630;
+  font-weight: 500;
   letter-spacing: -0.015em;
   transition:
     background-color 0.2s,
@@ -167,31 +164,30 @@
 }
 .explore .tp-actions button {
   min-width: 164px;
-  color: white;
-  border: 1px solid #ac92ff96;
-  background: linear-gradient(115deg, #8459ec, #6142d8);
-  box-shadow:
-    0 5px 28px -7px #7656ff8a,
-    inset 0 1px 1px #ffffff40;
+  color: #fff7ed;
+  background: #7b3237;
 }
 .explore .tp-actions button:hover {
   transform: translateY(-2px);
-  box-shadow:
-    0 5px 32px -5px #7856ffbf,
-    inset 0 1px 2px #ffffff6b;
+  background: #8d3b41;
 }
 .explore .tp-actions a {
   border: 1px solid var(--outline);
-  color: var(--ink);
-  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  color: var(--lab-on-fill);
+  background: var(--lab-fill);
 }
 .explore .tp-actions a:hover {
-  background: var(--weak);
-  border-color: var(--teal);
+  background: var(--ink);
+  color: var(--paper);
   transform: translateY(-2px);
 }
-.explore .tp-actions a svg {
-  color: var(--teal);
+:root[data-theme="light"] .explore .tp-actions a {
+  color: #1b1613;
+  background: white;
+}
+:root[data-theme="light"] .explore .tp-actions a:hover {
+  color: white;
+  background: #1b1613;
 }
 .explore .tp-actions :active {
   transform: scale(0.98);
@@ -201,20 +197,11 @@
 .explore .tp-chart {
   position: relative;
   align-self: center;
-  margin-top: -41px;
+  margin-top: -10px;
   min-width: 0;
   isolation: isolate;
 }
-.explore .tp-chart::before {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  z-index: -1;
-  inset: -12% max(-5%, -15px) 11% -10%;
-  background:
-    radial-gradient(ellipse 50% 52% at 56% 47%, #5145ba24, transparent),
-    radial-gradient(ellipse 68% 46% at 50% 56%, #9c5eff19, transparent);
-}
+
 .explore .tp-curve {
   position: relative;
   aspect-ratio: 720 / 330;
@@ -225,13 +212,11 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  color: #8172d2;
+  color: #b98a55;
   pointer-events: none;
   user-select: none;
 }
-.explore .tp-scene .tp-arc {
-  color: #9583ff;
-}
+
 .explore .tp-model {
   position: absolute;
   inset: 0;
@@ -244,8 +229,9 @@
   animation: tp-pulse 3.7s linear infinite;
 }
 .explore .tp-trace {
-  stroke: var(--teal);
-  animation: tp-signal 6s linear infinite;
+  stroke: #b98a55;
+  stroke-linecap: round;
+  animation: tp-signal 7s linear infinite;
 }
 
 @keyframes tp-pulse {
@@ -286,15 +272,13 @@
   gap: 5px;
   color: var(--sub);
   font-size: 12px;
-  font-weight: 550;
+  font-weight: 500;
   padding: 1px 10px;
-  background: color-mix(in srgb, var(--paper) 83%, transparent);
-  border-radius: 9px;
+  background: var(--paper);
+  border-radius: 3px;
 }
 .explore .tp-tier-tag b {
-  font:
-    620 19px / 1.5 "Inter Variable",
-    sans-serif;
+  font: 500 19px / 1.5 var(--display);
   color: var(--ink);
   letter-spacing: -0.035em;
 }
@@ -302,13 +286,11 @@
   align-self: center;
 }
 .explore .tp-tier-hit[data-active="true"] .tp-tier-tag {
-  background: color-mix(in srgb, var(--paper) 86%, var(--jade));
-  color: var(--jade);
-  border: 1px solid color-mix(in srgb, var(--jade) 45%, transparent);
-  box-shadow: 0 4px 20px #3af9f018;
+  background: var(--lab-fill);
+  color: var(--lab-on-fill);
 }
 .explore .tp-tier-hit[data-active="true"] .tp-tier-tag b {
-  color: var(--jade);
+  color: inherit;
 }
 .explore .tp-threshold {
   position: absolute;
@@ -316,12 +298,12 @@
   left: 50%;
   transform: translateX(-50%);
   line-height: 1.6;
-  font-weight: 530;
+  font-weight: 500;
   font-size: 13px;
   white-space: nowrap;
 }
 .explore .tp-tier-hit[data-active="true"] .tp-threshold {
-  color: var(--jade);
+  color: var(--highlight);
 }
 .explore .tp-tier-hit:is(:hover, :focus-visible, [aria-pressed="true"]) .tp-threshold {
   text-decoration: underline;
@@ -332,15 +314,13 @@
   outline: 2px dashed var(--teal);
 }
 .explore .tp-chart-top {
-  border-radius: 16px;
+  border-radius: 3px;
   border: 1px solid color-mix(in srgb, var(--outline) 76%, transparent);
   display: grid;
   grid-template-columns: 1.18fr 2fr;
   align-items: center;
   padding: 16px 0;
-  background:
-    linear-gradient(115deg, #9578ff12, transparent), color-mix(in srgb, var(--surface) 78%, transparent);
-  box-shadow: inset 0 1px #ffffff08;
+  background: var(--surface);
 }
 .explore .tp-chart-top dl {
   display: grid;
@@ -357,9 +337,7 @@
   align-items: center;
   gap: 7px;
   color: var(--sub);
-  font:
-    500 13px / 1.48 "Inter Variable",
-    sans-serif;
+  font: 500 13px / 1.48 var(--display);
   letter-spacing: -0.012em;
   white-space: nowrap;
 }
@@ -368,19 +346,17 @@
 }
 .explore .tp-chart-top :is(dd, .tp-price) {
   margin-top: 4px;
-  font:
-    610 30px / 1.1 "Inter Variable",
-    sans-serif;
+  font: 500 30px / 1.1 var(--display);
   letter-spacing: -0.045em;
 }
 .explore .tp-chart-top .tp-price {
   display: flex;
   align-items: baseline;
   gap: 7px;
-  color: var(--jade);
+  color: var(--highlight);
 }
 .explore .tp-price strong {
-  font-weight: 650;
+  font-weight: 500;
   animation: tp-value 0.32s ease-out;
 }
 @keyframes tp-value {
@@ -394,9 +370,7 @@
   white-space: nowrap;
 }
 .explore .tp-price span {
-  font:
-    550 14px / 1.2 "Inter Variable",
-    sans-serif;
+  font: 500 14px / 1.2 var(--display);
   letter-spacing: 0;
 }
 .explore .tp-chart > p {
@@ -412,13 +386,13 @@
   min-height: 21px;
 }
 .explore .tp-chart > p > svg {
-  color: var(--jade);
+  color: var(--highlight);
 }
 .explore .tp-dismiss {
   padding: 6px;
   margin-block: -6px;
   color: var(--teal);
-  border-radius: 6px;
+  border-radius: 3px;
 }
 .explore .tp-dismiss:hover {
   background: var(--tint);
@@ -433,7 +407,7 @@
   .explore .tp-lab-label {
     gap: 8px;
     font-size: 11px;
-    margin-top: 22px;
+    margin-top: 0;
   }
   .explore .tp-lab-label strong {
     font-size: 11px;
@@ -441,7 +415,7 @@
     gap: 5px;
   }
   .explore .tp-chart {
-    margin-top: -30px;
+    margin-top: -6px;
   }
   .explore .tp-chart-top :is(dl > div, .tp-chart-top > div) {
     padding-inline: 16px;
@@ -530,7 +504,7 @@
     align-items: flex-start;
   }
   .explore .tp-chart {
-    margin-top: -54px;
+    margin-top: -25px;
   }
   .explore .tp-intro {
     padding-top: 7px;
@@ -543,7 +517,7 @@
   }
   .explore .tp-hero {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 42px;
   }
   .explore .tp-lab-label {
     flex-wrap: wrap;
@@ -557,8 +531,8 @@
   .explore .tp-intro {
     padding: 8px 0 0;
   }
-  .explore .tp-intro h1 {
-    font-size: clamp(30px, 10.3vw, 53px);
+  .explore .tp-intro h2 {
+    font-size: clamp(31px, 9.7vw, 52px);
     line-height: 1.035;
     letter-spacing: -0.05em;
   }
@@ -638,19 +612,19 @@
   color: var(--sub);
   margin: -11px auto 12px;
   font-size: 12px;
-  font-weight: 530;
+  font-weight: 500;
 }
 .explore .tp-3d-tools > button {
   min-height: 32px;
   min-width: 32px;
-  border-radius: 10px;
+  border-radius: 3px;
 }
 .explore .tp-3d-tools > button:last-child {
   border: 1px solid color-mix(in srgb, var(--teal) 37%, transparent);
   background: color-mix(in srgb, var(--teal) 10%, var(--paper));
   color: var(--teal);
   padding: 0 12px;
-  font-weight: 620;
+  font-weight: 500;
 }
 .explore .tp-3d-tools > button:hover {
   background: var(--tint);

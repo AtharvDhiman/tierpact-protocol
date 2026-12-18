@@ -2,9 +2,9 @@
 
 **Buy together. Keep budgets private.** Three competing AI startups can pool compute-credit orders without giving a coordinator a spreadsheet of quantities and spending limits.
 
-[Try the 99 → 100 demo](https://atharvdhiman.github.io/tierpact-protocol/) · [Watch the three-minute video](https://atharvdhiman.github.io/tierpact-protocol/watch/) · [Verify a round](https://atharvdhiman.github.io/tierpact-protocol/#/verify) · [Read the X thread](https://x.com/zordan_gam28004/status/2133920708283785502) · [Run locally](#try-the-99--100-demo) · [Inspect evidence](evidence/README.md) · [Public release status](submission/READY.md)
+[Try the 99 → 100 demo](https://tierpact-protocol.vercel.app/) · [GitHub Pages mirror](https://atharvdhiman.github.io/tierpact-protocol/) · [Watch the three-minute video](https://atharvdhiman.github.io/tierpact-protocol/watch/) · [Verify a round](https://tierpact-protocol.vercel.app/verify) · [Read the X thread](https://x.com/zordan_gam28004/status/2133920708283785502) · [Run locally](#try-the-99--100-demo) · [Inspect evidence](evidence/README.md) · [Public release status](submission/READY.md)
 
-**Deployed on BSC Testnet, 17 December 2026.** The [round factory](https://testnet.bscscan.com/address/0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2) uses [TierPact Test USD](https://testnet.bscscan.com/address/0x81F5c8Eb4A2cdE26047d54A465bf86fAD5eB32a7) (tpUSD), a six-decimal confidential test asset. On the live site, open **Verify** to check public activity without a wallet. The interactive lab uses disclosed example orders. Test tokens and vouchers have no monetary value.
+**Deployed on BSC Testnet, 17 December 2026.** The [round factory](https://testnet.bscscan.com/address/0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2) uses [TierPact Test USD](https://testnet.bscscan.com/address/0x81F5c8Eb4A2cdE26047d54A465bf86fAD5eB32a7) (tpUSD), a six-decimal confidential test asset. On the live site, open the menu and choose **Verify** to check public activity without a wallet. The interactive lab uses disclosed example orders. Test tokens and vouchers have no monetary value.
 
 **Testnet results** · [99 requested, tier 10](https://testnet.bscscan.com/tx/0xa44c44952737e03e399b45f69dd382ea45e5bda75c4d2b37b55eacbefa2690e4) · [100 requested, tier 8](https://testnet.bscscan.com/tx/0x94c70440b649811f3e9f7bffddcefec48667ae646f1e12f10b1a349a4814b827) · [Receipt replay](evidence/bsc-verified.json) · [Gas and permissions](evidence/bsc-receipts.json)
 
@@ -19,7 +19,9 @@ At 99 requested credits, only 75 are willing to pay 10. Buyer C will pay at most
 | 99 · Buyer C | 24 at 8 | 192 | 0 | 0 | 192 |
 | 100 · Buyer A | 40 at 10 | 400 | 40 | 320 | 80 |
 
-![Interactive synthetic 100-credit example](submission/screenshots/100.png)
+![TierPact landing page with 99- and 100-credit examples](submission/screenshots/landing.png)
+
+[Mobile home](submission/screenshots/mobile-landing.png) · [100-credit example](submission/screenshots/100.png)
 
 ## Try the 99 → 100 demo
 
@@ -30,13 +32,15 @@ npm ci
 npm run dev
 ```
 
-Open the loopback URL printed by Vite. No wallet is needed. Click **Try 99 → 100**. Tap a buyer coin to open the corresponding receipt. Choose **View split** and select Buyer A to follow the 400 tpUSD deposit through escrow. The seller gets 320 and A gets 80 back. **All buyers** restores the group totals.
+Open the loopback URL printed by Vite. Choose **Try the demo** to see the 99-credit example, then **Try 99 → 100**. Both examples work without a wallet. You can also open either example directly from its card on the home page.
+
+Tap a buyer coin to open the corresponding receipt. Choose **View split** and select Buyer A to follow the 400 tpUSD deposit through escrow. The seller gets 320 and A gets 80 back. **All buyers** restores the group totals.
 
 Select a price stack to inspect eligibility. Drag sideways to rotate the group. Open **3D view** to tilt a single stack, separate its layers and compare eligible volume against each threshold. The arrow keys rotate the focused model and Home centers it. The planet, crystal and cube each respond to a tap. Open the vault under **View split** to see the deposit equation. The 3D controls only change the view.
 
 For a no-sale example, reset to 99 and set every ceiling to 8. The lab uses synthetic orders, works offline after setup and never sends transactions.
 
-The app opens in dark mode and remembers your theme choice. Use the pause control beside the buyer coins to stop the animation. It stops automatically when your device requests reduced motion.
+Move the pointer to rotate the device on the home page. Choose **Pause page motion** on desktop or use the pause button beside the buyer coins to stop the animations. The app respects reduced motion and remembers the light or dark theme for the lab and account screens.
 
 For the interactive contract walkthrough run `npm run rehearsal` and open [the separate local app](http://127.0.0.1:4188/rounds). Choose **Launch a round** as Seller. Use the account selector to submit as A, B and C. A visitor can advance after the local deadline. Try withdrawals, a one-credit redemption and the merchant check-in. See [step-by-step testing](docs/testing.md). The rehearsal uses disposable accounts and synthetic plaintext data.
 
@@ -58,7 +62,7 @@ npx playwright install chromium
 npm run check
 ```
 
-The integrated command checks the environment, compiles with locked solc-js, generates ABIs, lints, typechecks, runs pricing and network tests, deploys the local protocol in memory, builds the SPA and tests it in Chromium. **58 local tests passed** on Windows, including 2,500 seeded pricing comparisons and two browser-to-contract paths. See [the full commands](docs/testing.md), [results](evidence/local.json) and [computation measurements](evidence/contracts.json).
+The integrated command checks the environment, compiles with locked solc-js, generates ABIs, lints, typechecks, runs pricing and network tests, deploys the local protocol in memory, builds the SPA and tests it in Chromium. **60 local tests passed** on Windows, including 2,500 seeded pricing comparisons and two browser-to-contract paths. See [the full commands](docs/testing.md), [results](evidence/local.json) and [computation measurements](evidence/contracts.json).
 
 | Component | Responsibility |
 | --- | --- |

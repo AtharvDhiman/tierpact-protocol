@@ -20,9 +20,9 @@ export function Coin({ index }: { index: number }) {
         <linearGradient id={id + 'rim'} x2=".8" y2="1">
           <stop stopColor="white" />
           <stop offset=".25" stopColor="currentColor" />
-          <stop offset=".53" stopColor="#242449" />
+          <stop offset=".53" stopColor="#4c2a20" />
           <stop offset=".82" stopColor="currentColor" />
-          <stop offset="1" stopColor="#fbfcff" />
+          <stop offset="1" stopColor="#fff7e8" />
         </linearGradient>
         <linearGradient id={id + 'face'} x2=".45" y2=".9">
           <stop stopColor="currentColor" stopOpacity=".76" />
@@ -31,7 +31,7 @@ export function Coin({ index }: { index: number }) {
         </linearGradient>
       </defs>
       <g transform="translate(34 33) rotate(-19) scale(.9 1)">
-        <circle cx="4" cy="6" r="28" fill="#11132a" stroke="currentColor" />
+        <circle cx="4" cy="6" r="28" fill="#2d1614" stroke="currentColor" />
         <circle
           cx="3"
           cy="5"
@@ -42,10 +42,10 @@ export function Coin({ index }: { index: number }) {
           strokeWidth="4"
           opacity=".65"
         />
-        <circle r="28" fill="#14132c" stroke={'url(#' + id + 'rim)'} strokeWidth="3.5" />
+        <circle r="28" fill="#361a18" stroke={'url(#' + id + 'rim)'} strokeWidth="3.5" />
         <circle r="26" fill={'url(#' + id + 'face)'} />
         <circle r="22.5" fill="none" stroke="currentColor" strokeDasharray="14 3 1 3 1 3 10.4" />
-        <path d={marks[index]} transform="translate(0 1.5)" fill="#0c1024" />
+        <path d={marks[index]} transform="translate(0 1.5)" fill="#1e1210" />
         <path d={marks[index]} fill="currentColor" stroke="white" strokeOpacity=".7" strokeWidth=".5" />
         <path d="M-23-15A27 27 0 0 1 2-27" stroke="white" strokeWidth="2.6" fill="none" />
       </g>
@@ -60,11 +60,11 @@ function Payout({ refund }: { refund: boolean }) {
       <defs>
         <linearGradient id={id + 'edge'}>
           <stop stopColor="currentColor" />
-          <stop offset=".07" stopColor="#151b38" />
+          <stop offset=".07" stopColor="#502a21" />
           <stop offset=".3" stopColor="currentColor" stopOpacity=".55" />
-          <stop offset=".67" stopColor="#141737" />
+          <stop offset=".67" stopColor="#321718" />
           <stop offset=".88" stopColor="currentColor" stopOpacity=".65" />
-          <stop offset="1" stopColor="#141737" />
+          <stop offset="1" stopColor="#321718" />
         </linearGradient>
       </defs>
       {[0, 1, 2].map((level) => (
@@ -77,7 +77,7 @@ function Payout({ refund }: { refund: boolean }) {
             opacity=".55"
             fill="none"
           />
-          <ellipse rx="27" ry="10" fill="#161b38" strokeWidth="1.6" />
+          <ellipse rx="27" ry="10" fill="#341a15" strokeWidth="1.6" />
           <ellipse rx="22" ry="7.5" fill="currentColor" fillOpacity=".36" />
         </g>
       ))}
@@ -105,19 +105,19 @@ function Vault() {
       <svg viewBox={frame}>
         <defs>
           <radialGradient id={id + 'aura'}>
-            <stop stopColor="#7350ff" stopOpacity=".7" />
-            <stop offset="1" stopColor="#825afe" stopOpacity="0" />
+            <stop stopColor="#cc924c" stopOpacity=".7" />
+            <stop offset="1" stopColor="#b98a55" stopOpacity="0" />
           </radialGradient>
           <linearGradient id={id + 'glass'} x1=".1" y1="0" x2=".9" y2="1">
-            <stop stopColor="#ecfcff" />
-            <stop offset=".25" stopColor="#8a70ff" />
-            <stop offset=".49" stopColor="#372291" />
-            <stop offset=".66" stopColor="#5341c3" />
-            <stop offset=".92" stopColor="#68c7ff" />
-            <stop offset="1" stopColor="#eeffff" />
+            <stop stopColor="#fff9e6" />
+            <stop offset=".25" stopColor="#bd9772" />
+            <stop offset=".49" stopColor="#673229" />
+            <stop offset=".66" stopColor="#96544a" />
+            <stop offset=".92" stopColor="#efc790" />
+            <stop offset="1" stopColor="#fff2dc" />
           </linearGradient>
           <linearGradient id={id + 'base'}>
-            {['#93d8ff', '#15183d', '#9073ff', '#22195f', '#160f3d', '#695af9', '#17204b', '#87e8ff'].map(
+            {['#f4d6b0', '#46251f', '#bc8564', '#6c3630', '#331913', '#9c705c', '#4c211b', '#ffcf96'].map(
               (color, i) => (
                 <stop key={color} offset={i / 7} stopColor={color} />
               ),
@@ -125,48 +125,48 @@ function Vault() {
           </linearGradient>
           <linearGradient id={id + 'metal'} x2=".86" y2=".56">
             <stop stopColor="white" />
-            <stop offset=".38" stopColor="#c4c8fc" />
-            <stop offset=".54" stopColor="#f2ffff" />
-            <stop offset="1" stopColor="#87f4fe" />
+            <stop offset=".38" stopColor="#d9c29f" />
+            <stop offset=".54" stopColor="#ffefdf" />
+            <stop offset="1" stopColor="#ffc785" />
           </linearGradient>
         </defs>
         <ellipse cx="150" cy="110" rx="150" ry="101" fill={paint('aura')} />
-        <g fill="none" stroke="#9687fd">
+        <g fill="none" stroke="#bd9567">
           <g className="flow-orbit">
             <circle cx="150" cy="93" r="92" opacity=".6" strokeDasharray="2 5" />
             <circle cx="150" cy="93" r="85" opacity=".8" strokeDasharray="34 8 1 5 1 22" />
-            <path d="M58 93A92 92 0 0 1 79 35M242 93A92 92 0 0 1 221 151" stroke="#87e8ff" strokeWidth="2" />
-            <circle cx="79" cy="35" r="3" fill="#ddfcff" />
-            <circle cx="221" cy="151" r="3" fill="#ddfcff" />
+            <path d="M58 93A92 92 0 0 1 79 35M242 93A92 92 0 0 1 221 151" stroke="#ffcf96" strokeWidth="2" />
+            <circle cx="79" cy="35" r="3" fill="#fff2d9" />
+            <circle cx="221" cy="151" r="3" fill="#fff2d9" />
           </g>
           <ellipse cx="150" cy="168" rx="133" ry="40" opacity=".5" strokeDasharray="3 6" />
         </g>
         {[175, 160].map((y) => (
-          <g key={y} transform={'translate(150 ' + y + ')'} stroke="#9e95ff">
+          <g key={y} transform={'translate(150 ' + y + ')'} stroke="#cfa175">
             <path d="M-94 0V12A94 22 0 0 0 94 12V0Z" fill={paint('base')} />
             <path
               d="M-94 6A94 22 0 0 0 94 6"
               fill="none"
-              stroke="#b8defd"
+              stroke="#ecd9bd"
               strokeDasharray="1 3"
               strokeWidth="5"
             />
-            <ellipse rx="94" ry="22" fill="#19143a" strokeWidth="1.7" />
-            <ellipse rx="82" ry="18" fill={paint('aura')} stroke="#69faff" strokeWidth="1.6" />
+            <ellipse rx="94" ry="22" fill="#462321" strokeWidth="1.7" />
+            <ellipse rx="82" ry="18" fill={paint('aura')} stroke="#ffba67" strokeWidth="1.6" />
           </g>
         ))}
-        <path d={shell} fill="#20164c" stroke="#8f75ff" strokeWidth="3" />
-        <path d={shell} fill={paint('aura')} stroke="#8eefff" strokeDasharray="6 3" />
+        <path d={shell} fill="#552820" stroke="#b98a55" strokeWidth="3" />
+        <path d={shell} fill={paint('aura')} stroke="#fbc792" strokeDasharray="6 3" />
         <defs>
           <g id={id + 'front'} strokeLinejoin="round">
-            <path d={shell} fill="#171538" stroke="#9ddfff" strokeWidth="2" />
+            <path d={shell} fill="#381a18" stroke="#e4c6a0" strokeWidth="2" />
             <path d={shell} fill={paint('glass')} stroke={paint('metal')} strokeWidth="1.2" />
             <path d="M150 16V170L84 54H216L84 132" fill="#ffffff" opacity=".16" />
-            <path d="M216 54 150 93 216 132 150 170V16" fill="#1a155c" opacity=".44" />
+            <path d="M216 54 150 93 216 132 150 170V16" fill="#451d1c" opacity=".44" />
             <path
               d={shell}
               transform="translate(18 11.16) scale(.88)"
-              fill="#18123c"
+              fill="#3f1e17"
               fillOpacity=".86"
               stroke={paint('metal')}
             />
@@ -174,12 +174,12 @@ function Vault() {
               d={shell}
               transform="translate(27 16.74) scale(.82)"
               fill={paint('aura')}
-              stroke="#998efe"
+              stroke="#ab8561"
               strokeDasharray="2 3"
             />
             <path d="M92 62V119M208 70V124M119 43 150 25 186 46" stroke="white" fill="none" opacity=".55" />
-            <path d="M150 25V162" stroke="#dacbff" opacity=".4" />
-            <path d="M90 79v27M210 79v27" stroke="#9af6ff" strokeWidth="3" strokeLinecap="round" />
+            <path d="M150 25V162" stroke="#f4ddc5" opacity=".4" />
+            <path d="M90 79v27M210 79v27" stroke="#ffda9a" strokeWidth="3" strokeLinecap="round" />
           </g>
         </defs>
       </svg>
@@ -191,7 +191,7 @@ function Vault() {
       <svg className="flow-latch" viewBox={frame}>
         <g className="flow-lock">
           <g className="flow-shackle" fill="none">
-            <path d={shackle} stroke="#6c62c6" strokeWidth="11" />
+            <path d={shackle} stroke="#a77952" strokeWidth="11" />
             <path d={shackle} stroke={paint('metal')} strokeWidth="7" />
           </g>
           <rect x="120" y="84" width="60" height="50" rx="10" fill={paint('glass')} />
@@ -202,10 +202,10 @@ function Vault() {
             height="47"
             rx="9"
             fill={paint('metal')}
-            stroke="#efffff"
+            stroke="#fff6e7"
             strokeWidth="2"
           />
-          <path d="M147 107a6 6 0 1 1 6 0l2 9h-10Z" fill="#33257d" />
+          <path d="M147 107a6 6 0 1 1 6 0l2 9h-10Z" fill="#4b231e" />
         </g>
       </svg>
     </span>

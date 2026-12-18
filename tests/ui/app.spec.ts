@@ -43,6 +43,56 @@ function monitor(p: Page) {
   p.on('requestfailed', (q) => issues.push(new URL(q.url()).pathname))
   return issues
 }
+test('landing menu and example cards work with reduced motion and no video', async ({ page: p }) => {
+  const clips: string[] = []
+  p.on('request', (request) => {
+    if (request.url().endsWith('.mp4')) clips.push(request.url())
+  })
+  await p.setViewportSize({ width: 390, height: 844 })
+  await p.goto('/')
+  const canvas = p.locator('.fh-hand canvas')
+  await expect(canvas).toHaveAttribute('data-pose', 'still')
+  await btn(p, 'Open menu').click()
+  await expect(p.locator('#fh-nav').getByRole('link', { name: 'My orders' })).toBeVisible()
+  await p.keyboard.press('Escape')
+  await expect(btn(p, 'Open menu')).toBeFocused()
+  await btn(p, 'How it works').click()
+  await expect(p.locator('#about')).toBeFocused()
+  await expect(p.locator('.fh-about-stats dd [aria-hidden]')).toHaveText(['3', '100', '20%'])
+  for (const [size, price] of [
+    [100, '8'],
+    [99, '10'],
+  ] as const) {
+    await btn(p, 'Explore the ' + size + '-credit scenario at ' + price + ' tpUSD per credit').click()
+    await expect(p.locator('#lab')).toBeFocused()
+    await expect(p.getByTestId('price')).toHaveText(price)
+    await expect(p.getByTestId('requested')).toHaveText(String(size))
+  }
+  await layout(p)
+  expect(clips).toEqual([])
+})
+test('hand turns toward the pointer, pauses and switches to the keyed still', async ({ page: p }) => {
+  await p.emulateMedia({ reducedMotion: 'no-preference' })
+  await p.setViewportSize({ width: 1432, height: 860 })
+  await p.goto('/')
+  const canvas = p.locator('.fh-hand canvas')
+  const pose = async () => Number(await canvas.getAttribute('data-pose'))
+  await expect(canvas).toHaveAttribute('data-pose', /^\d+$/)
+  await p.mouse.move(1, 440)
+  await expect.poll(pose).toBe(0)
+  const left = await canvas.evaluate((el) => (el as HTMLCanvasElement).toDataURL())
+  await p.mouse.move(1430, 440)
+  await expect.poll(pose).toBeGreaterThan(5)
+  expect(await canvas.evaluate((el) => (el as HTMLCanvasElement).toDataURL())).not.toEqual(left)
+  await btn(p, 'Pause page motion').click()
+  const paused = await pose()
+  await p.mouse.move(30, 600)
+  await p.waitForTimeout(250)
+  expect(await pose()).toBe(paused)
+  await btn(p, 'Resume page motion').click()
+  await p.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(canvas).toHaveAttribute('data-pose', 'still')
+})
 test('keyboard tier inspection, thresholds, theme preference and reset', async ({ page: p }) => {
   const issues = monitor(p)
   await p.goto('/')

@@ -11,7 +11,7 @@
   },
   "cleanInstall": "npm ci --no-audit --no-fund",
   "checks": {
-    "npm run check": "passed locally and after a clean npm ci in an isolated checkout",
+    "npm run check": "passed locally for the updated interactive landing page and application",
     "npm run doctor": "passed",
     "npm run compile": "passed",
     "npm run lint": "passed",
@@ -27,7 +27,7 @@
     },
     "npm run build": "passed",
     "npm run test:e2e": {
-      "passed": 17,
+      "passed": 19,
       "widths": [
         360,
         390,
@@ -35,12 +35,12 @@
         1440
       ]
     },
-    "additionalLayoutChecks": "Explore and the 3D viewer passed 31 viewport widths from 320 to 1920 pixels in Chromium for both reduced motion and full motion, including light and dark palettes.",
+    "additionalLayoutChecks": "Chromium checks cover the interactive hand, reduced-motion still, menu, both pricing cards, public routes, 3D tiers, and light and dark lab controls.",
     "npm run build:github": "passed, loopback project site",
     "npm run test:github": "passed separately, mobile calculator, worker and video playback"
   },
   "localTotals": {
-    "passed": 58,
+    "passed": 60,
     "failed": 0,
     "skipped": 0
   },
@@ -59,9 +59,10 @@
     "node scripts/browser-proof.mjs": "real input proof obtained without sending a transaction",
     "npm run verify:bsc": "passed, tiers 10 and 8, 17 public event records each",
     "npm run check:submission": "passed, repository, website, X thread, video and chain 97. All six posts were also checked in a signed-out browser.",
-    "githubActions": "https://github.com/AtharvDhiman/tierpact-protocol/actions/runs/50303552088",
-    "liveWebsite": "Anonymous mobile Chromium passed calculator, video playback, worker and WASM, rounds, orders and both public receipt views. 17 events per round, verified prices 10 and 8.",
-    "liveVideoSHA256": "bc4bf095044fc464ea857c5840a678c3f389ab035ea0ae7d074622d6b101578c",
+    "githubActions": "https://github.com/AtharvDhiman/tierpact-protocol/actions/workflows/check.yml",
+    "liveWebsite": "https://tierpact-protocol.vercel.app/",
+    "vercelChecks": "13 anonymous requests matched production files byte for byte, including the homepage, both verification routes, manifest, hand media and encryption worker.",
+    "liveVideoSHA256": "c18d8b3f9cb4a24c95727664841012866dc3ed81e338a4753ed565d5b45dd5f4",
     "npm run gas:bsc": "0.1 test BNB received by seller. Three separate 0.005 tBNB allocations confirmed on chain 97.",
     "npm run deploy:bsc -- --write": "tpUSD token and factory deployed",
     "npm run demo:bsc -- --write": "two encrypted showcases settled. Private receipt, payment, redemption and closing balance assertions passed in the Node SDK.",

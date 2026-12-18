@@ -1,6 +1,6 @@
 # HackQuest entry draft
 
-Solo registration confirmed on 18 December 2026. Project submission is still pending. These are proposed answers for the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon). The signed-in submission form requires a project listing, prize track and four URLs. The [Zama track](https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain) requires a functioning public testnet deployment and a live website. Both BSC testnet rounds have settled. The code, live app, video and six-post X thread are public.
+Solo registration confirmed on 18 December 2026. Project submission is still pending. These are proposed answers for the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon). The signed-in submission form requires a project listing, prize track and four URLs. The [Zama track](https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain) requires a functioning public testnet deployment and a live website. Both BSC testnet rounds have settled. The four submission links are listed below.
 
 | Field | Draft response |
 | --- | --- |
@@ -32,22 +32,22 @@ The original implementation includes a factory, round vaults, capped test token,
 
 ## How can a judge evaluate it?
 
-1. Open [Explore](https://atharvdhiman.github.io/tierpact-protocol/) on the live site. The lab uses synthetic orders and requires no wallet.
+1. Open [TierPact](https://tierpact-protocol.vercel.app/) or the [GitHub Pages mirror](https://atharvdhiman.github.io/tierpact-protocol/). Select **Try the demo** to see the 99-credit example. The lab uses synthetic orders and requires no wallet.
 2. Inspect C’s refund at 99. Select **Try 99 → 100**. Find the updated price, open A’s receipt and check the 80 tpUSD refund.
 3. Switch to **99 credits**. Set the ceilings of A and B to 8. Every deposit becomes refundable because the group cannot reach 100.
-4. Open [round 0](https://atharvdhiman.github.io/tierpact-protocol/#/verify/0) and [round 1](https://atharvdhiman.github.io/tierpact-protocol/#/verify/1). Compare the verified tiers of 10 and 8 tpUSD and inspect the 17 public events per round. Only controlled tests check the private refunds.
+4. Open [round 0](https://tierpact-protocol.vercel.app/verify/0) and [round 1](https://tierpact-protocol.vercel.app/verify/1). Compare the verified tiers of 10 and 8 tpUSD and inspect the 17 public events per round. The public proofs confirm the final prices. The authorized buyers checked the private refunds.
 5. Run the local contract tests to inspect authorization, funding, recovery and settlement. The local harness uses cleartext. Run `npm run verify:bsc` for an independent read-only check on chain 97.
 
 ## What remains?
 
-Review the project fields and submit the solo entry on HackQuest with owner approval. The simulated credits do not provide real compute. Independent security review, commercial validation and delivery guarantees remain open.
+Check the screenshots, video and public links before submitting the solo entry on HackQuest. The simulated credits do not provide real compute. Independent security review, commercial validation and delivery guarantees remain open.
 
 ## Submission links
 
 | Required link | Status |
 | --- | --- |
 | Codebase URL | [GitHub](https://github.com/AtharvDhiman/tierpact-protocol) |
-| App website URL | [TierPact](https://atharvdhiman.github.io/tierpact-protocol/) |
+| App website URL | [TierPact on Vercel](https://tierpact-protocol.vercel.app/) |
 | URL of your X post introducing the product | [First post of the full thread](https://x.com/zordan_gam28004/status/2133920708283785502) |
 | Video pitch URL | [Watch the captioned video](https://atharvdhiman.github.io/tierpact-protocol/watch/) |
 
