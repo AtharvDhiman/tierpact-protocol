@@ -1,0 +1,570 @@
+/* The synthetic calculator, the public tier explanation and the sample receipt. */
+.explore :is(.tp-lab, .tp-notes, .tp-receipt) {
+  --mint: var(--jade);
+  --rose: #ff9ca9;
+  --violet: #bdabff;
+  --blue: #87dfff;
+  --peach: #ffb68e;
+  --edge: color-mix(in srgb, var(--line), var(--sub) 29%);
+  --inset: color-mix(in srgb, var(--surface) 50%, var(--paper));
+  --gutter: clamp(16px, 2.15vw, 30px);
+  font-variant-numeric: tabular-nums;
+}
+:root[data-theme="light"] .explore :is(.tp-lab, .tp-notes, .tp-receipt) {
+  --rose: #ab2037;
+  --violet: #6041bf;
+  --blue: #007495;
+  --peach: #ac4d1f;
+}
+.explore :is(.tp-lab, .tp-notes, .tp-receipt) :focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+.explore :is(.tp-lab, .tp-notes, .tp-receipt) h2 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--display);
+  font-weight: 665;
+  font-size: clamp(20px, 1.65vw, 23px);
+  letter-spacing: -0.035em;
+}
+.explore :is(.tp-lab, .tp-notes) h2 svg {
+  color: var(--teal);
+}
+.explore .tp-lab {
+  container: buyers / inline-size;
+  overflow: clip;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 55% 140px at 5% 0, #916bff0d, transparent),
+    linear-gradient(175deg, #ffffff04, transparent 45%), var(--surface);
+  box-shadow:
+    inset 0 1px #ffffff0a,
+    0 20px 50px -34px #01031273;
+}
+.explore .tp-lab-head,
+.explore .tp-controls,
+.explore .tp-controls > div {
+  display: flex;
+  align-items: center;
+}
+.explore .tp-lab-head {
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px var(--gutter);
+}
+.explore .tp-lab-head p,
+.explore .tp-receipt p {
+  margin-top: 6px;
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.explore .tp-controls {
+  gap: 18px;
+  flex-shrink: 0;
+}
+.explore .tp-controls > div {
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--inset);
+  box-shadow: inset 0 2px 4px #0103120a;
+}
+.explore .tp-controls button,
+.explore .tp-view button,
+.explore .tp-receipt-head button,
+.explore .tp-adjust button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 8px;
+}
+.explore .tp-controls [aria-pressed] {
+  padding-inline: 15px;
+}
+.explore .tp-controls [aria-pressed="true"] {
+  background: linear-gradient(160deg, #7954eb, var(--action));
+  color: white;
+  box-shadow:
+    inset 0 1px #ffffff40,
+    0 2px 8px #4d2db53d;
+}
+.explore .tp-controls :is(.tp-reset, [aria-pressed="false"]):hover {
+  color: var(--teal);
+}
+@media (forced-colors: active) {
+  .explore .tp-controls [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+
+/* Fix the edit columns so recalculating totals never moves a control. */
+.explore .tp-lab table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.explore .tp-lab tr {
+  border-top: 1px solid var(--line);
+}
+.explore .tp-lab :is(th, td) {
+  padding: 14px 10px;
+  text-align: right;
+  vertical-align: middle;
+  font-size: 15px;
+  font-weight: 560;
+}
+.explore .tp-lab tr > :first-child {
+  text-align: left;
+  padding-left: var(--gutter);
+  width: 18%;
+  font-weight: 650;
+  letter-spacing: -0.016em;
+}
+.explore .tp-lab tr > :nth-child(2) {
+  width: max(130px, 17cqi);
+  text-align: center;
+}
+.explore .tp-lab tr > :nth-child(3) {
+  width: max(105px, 14cqi);
+  text-align: center;
+}
+.explore .tp-lab tr > :last-child {
+  width: calc(115px + var(--gutter));
+  padding-right: var(--gutter);
+}
+.explore .tp-lab thead {
+  color: var(--sub);
+  background: var(--inset);
+}
+.explore .tp-lab thead tr th {
+  padding-block: 12px;
+  font: 600 12px / 1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+}
+.explore .tp-lab tbody tr:is(:hover, :focus-within) {
+  background: color-mix(in srgb, var(--teal) 4%, transparent);
+}
+.explore .tp-lab tfoot {
+  background: linear-gradient(110deg, #8055ed0a 20%, transparent 90%), var(--weak);
+}
+.explore .tp-lab tfoot tr > * {
+  font-weight: 720;
+  padding-block: 17px;
+}
+.explore .tp-lab .tp-refund,
+.explore .tp-lab tfoot [data-label="Refund"] {
+  color: var(--mint);
+  font-weight: 690;
+}
+.explore .tp-buyer {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  vertical-align: middle;
+}
+.explore .tp-buyer-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  aspect-ratio: 1;
+  border-radius: 11px;
+  border: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, currentColor 22%, transparent),
+    color-mix(in srgb, currentColor 6%, transparent)
+  );
+  box-shadow: inset 0 1px #ffffff12;
+}
+.explore .tp-buyer-mark.mark-0 {
+  color: var(--violet);
+}
+.explore .tp-buyer-mark.mark-1 {
+  color: var(--blue);
+}
+.explore .tp-buyer-mark.mark-2 {
+  color: var(--peach);
+}
+.explore .tp-adjust,
+.explore .tp-ceiling select {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--inset);
+  box-shadow: inset 0 1px 3px #0103120f;
+}
+.explore .tp-adjust {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.explore .tp-adjust button {
+  color: var(--teal);
+}
+.explore .tp-adjust input {
+  width: 44px;
+  min-width: 0;
+  appearance: textfield;
+  height: 30px;
+  text-align: center;
+  font-weight: 630;
+  border-radius: 5px;
+}
+.explore .tp-adjust input::-webkit-inner-spin-button,
+.explore .tp-adjust input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.explore .tp-ceiling > span {
+  position: relative;
+  display: inline-block;
+}
+.explore .tp-ceiling select {
+  appearance: none;
+  min-width: 84px;
+  min-height: 38px;
+  padding: 0 36px 0 14px;
+  font-weight: 630;
+}
+.explore .tp-ceiling option {
+  color: var(--ink);
+  background: var(--surface);
+}
+.explore .tp-ceiling svg {
+  pointer-events: none;
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--teal);
+}
+.explore .tp-adjust:is(:hover, :focus-within),
+.explore .tp-ceiling select:hover {
+  border-color: var(--teal);
+}
+.explore .tp-adjust[data-invalid="true"] {
+  border-color: var(--rose);
+}
+.explore .tp-invalid {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--rose);
+}
+.explore .tp-view button,
+.explore .tp-receipt-head button {
+  border: 1px solid var(--line);
+  vertical-align: middle;
+  color: var(--teal);
+}
+.explore .tp-view button {
+  padding-inline: 11px;
+}
+.explore :is(.tp-view, .tp-receipt-head, .tp-adjust) button:enabled:hover {
+  color: var(--ink);
+  background: var(--tint);
+  border-color: var(--teal);
+}
+.explore .tp-explain {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  border-top: 1px solid var(--line);
+  padding: 17px var(--gutter);
+  color: color-mix(in srgb, var(--sub) 64%, var(--ink));
+}
+.explore .tp-explain p + p {
+  margin-top: 6px;
+}
+.explore .tp-explain svg {
+  color: var(--teal);
+  margin-top: 2px;
+}
+
+/* The eligibility comparison is synthetic. It never receives live demand. */
+.explore .tp-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(30px, 6vw, 84px);
+  margin-top: 42px;
+  padding-inline: var(--gutter);
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.explore .tp-notes h2 {
+  color: var(--ink);
+  font-size: 20px;
+}
+.explore .tp-notes p {
+  margin-top: 13px;
+}
+.explore .tp-notes ul {
+  list-style: none;
+  margin-top: 16px;
+}
+.explore .tp-notes li {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 62px;
+  gap: 5px;
+  align-items: center;
+  padding: 9px 0;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.explore .tp-notes li strong {
+  color: var(--ink);
+}
+.explore .tp-notes li:has(b) {
+  margin-left: -10px;
+  padding-left: 10px;
+  background: linear-gradient(95deg, color-mix(in srgb, var(--mint) 10%, transparent), transparent);
+}
+.explore .tp-notes li b,
+.explore .tp-notes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mint);
+  font-weight: 650;
+}
+.explore .tp-notes a {
+  color: var(--teal);
+  margin-top: 13px;
+  min-height: 38px;
+  gap: 8px;
+}
+.explore .tp-notes a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.explore .tp-receipt {
+  color: var(--ink);
+  background: radial-gradient(ellipse at 4% 0, #916bff18, transparent 42%), var(--surface);
+  width: min(446px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  padding: 18px var(--gutter) 26px;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  box-shadow:
+    0 30px 100px #01031275,
+    inset 0 1px #ffffff0f;
+  overscroll-behavior: contain;
+}
+.explore .tp-receipt::backdrop {
+  background: #040612a6;
+  backdrop-filter: blur(8px);
+}
+.explore .tp-receipt-head,
+.explore .tp-receipt dl > div,
+.explore .tp-receipt-qty,
+.explore .tp-receipt-head strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.explore .tp-receipt-head {
+  color: var(--teal);
+  border-bottom: 1px dashed var(--edge);
+  padding-bottom: 15px;
+  font: 600 12px / 1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.explore .tp-receipt h2 {
+  margin-block: 20px 10px;
+  font-size: 25px;
+}
+.explore .tp-receipt dl {
+  margin-block: 16px;
+  font-size: 14px;
+}
+.explore .tp-receipt dl > div {
+  padding-block: 9px;
+}
+.explore .tp-receipt dl > div + div {
+  border-top: 1px solid var(--line);
+}
+.explore .tp-receipt dt {
+  color: var(--sub);
+}
+.explore .tp-receipt dd {
+  white-space: nowrap;
+  font-weight: 660;
+}
+.explore .tp-receipt dl > div:last-child dd {
+  color: var(--mint);
+}
+.explore .tp-receipt-qty {
+  border: 1px solid color-mix(in srgb, var(--teal) 22%, transparent);
+  background:
+    linear-gradient(100deg, var(--tint), transparent),
+    radial-gradient(circle, #a688ff30 1px, transparent 1px) center / 7px 7px;
+  padding: 12px 17px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 620;
+  margin-bottom: 13px;
+}
+.explore .tp-receipt-qty strong {
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--teal);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .explore .tp-receipt[open] {
+    animation: tp-receipt-in 180ms ease-out;
+  }
+  @keyframes tp-receipt-in {
+    from {
+      opacity: 0.2;
+      transform: translateY(6px);
+    }
+  }
+}
+@container buyers (690px <= width < 960px) {
+  .explore .tp-lab tr > :is(th, td) {
+    padding-inline: 4px;
+  }
+  .explore .tp-lab tr > :first-child {
+    padding-left: 15px;
+  }
+  .explore .tp-lab tr > :last-child {
+    padding-right: 15px;
+    width: 63px;
+  }
+  .explore .tp-view button {
+    padding-inline: 0;
+  }
+  .explore .tp-view button span {
+    display: none;
+  }
+  .explore .tp-lab thead tr th {
+    font-size: 11.5px;
+    letter-spacing: 0.045em;
+  }
+  .explore .tp-buyer {
+    gap: 8px;
+  }
+}
+@container buyers (width < 690px) {
+  .explore .tp-lab-head {
+    flex-direction: column;
+    align-items: stretch;
+    padding-block: 18px;
+  }
+  .explore .tp-controls {
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .explore .tp-controls [aria-pressed] {
+    padding-inline: clamp(7px, 3cqw, 15px);
+  }
+  .explore .tp-lab table,
+  .explore .tp-lab tbody,
+  .explore .tp-lab tfoot {
+    display: block;
+  }
+  .explore .tp-lab thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .explore .tp-lab :is(tbody, tfoot) tr {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    row-gap: 14px;
+    padding: 16px var(--gutter) 20px;
+  }
+  .explore .tp-lab tr > :is(th, td):nth-child(n) {
+    text-align: left;
+    width: auto;
+    padding: 0;
+  }
+  .explore .tp-lab tbody th {
+    grid-column: 1 / 3;
+    align-self: center;
+  }
+  .explore .tp-lab .tp-view {
+    grid-area: 1 / 3 / 2 / 5;
+    justify-self: end;
+  }
+  .explore .tp-quantity,
+  .explore .tp-ceiling {
+    grid-column: span 2;
+  }
+  .explore .tp-adjust {
+    display: flex;
+    margin-right: 10px;
+  }
+  .explore .tp-adjust button,
+  .explore .tp-view button {
+    min-height: 42px;
+    min-width: 42px;
+  }
+  .explore .tp-adjust input {
+    font-size: 16px;
+  }
+  .explore .tp-ceiling > span,
+  .explore .tp-ceiling select {
+    width: 100%;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .explore .tp-lab td[data-label]::before {
+    display: block;
+    content: attr(data-label);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--sub);
+    margin-bottom: 5px;
+  }
+  .explore .tp-lab tfoot th {
+    grid-column: 1 / -1;
+  }
+  .explore .tp-lab tfoot td:not([data-label]) {
+    display: none;
+  }
+}
+@container buyers (width < 340px) {
+  .explore .tp-controls button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .explore .tp-adjust button {
+    min-width: 36px;
+  }
+}
+@media (max-width: 860px) {
+  .explore .tp-notes {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-inline: 6px;
+    margin-top: 30px;
+  }
+}
+@media (max-width: 390px) {
+  .explore .tp-notes li {
+    grid-template-columns: 0.9fr 1fr 1fr 58px;
+    gap: 2px;
+    font-size: 12px;
+  }
+}

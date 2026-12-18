@@ -1,0 +1,56 @@
+{
+  "files": {
+    "includes": [
+      "apps/web/src/**/*.ts",
+      "apps/web/src/**/*.tsx",
+      "scripts/**/*.ts",
+      "scripts/**/*.mjs",
+      "scripts/**/*.cjs",
+      "packages/**/*.ts",
+      "tests/**/*.ts",
+      "tests/**/*.cjs",
+      "!packages/sdk/abi.ts",
+      "*.mts",
+      "*.ts",
+      "apps/web/src/**/*.css"
+    ]
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": false,
+      "correctness": {
+        "noUnreachable": "error",
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error",
+        "noInvalidUseBeforeDeclaration": "error",
+        "useJsxKeyInIterable": "error"
+      },
+      "suspicious": {
+        "noDoubleEquals": "error",
+        "noDuplicateObjectKeys": "error",
+        "noFallthroughSwitchClause": "error",
+        "noExplicitAny": "warn"
+      },
+      "a11y": {
+        "useAltText": "error",
+        "useAnchorContent": "error",
+        "noAutofocus": "error",
+        "noPositiveTabindex": "error"
+      },
+      "security": {
+        "noDangerouslySetInnerHtml": "error"
+      }
+    }
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "lineWidth": 110
+  },
+  "javascript": {
+    "formatter": {
+      "semicolons": "asNeeded",
+      "quoteStyle": "single"
+    }
+  }
+}

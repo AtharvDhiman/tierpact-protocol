@@ -1,0 +1,296 @@
+{
+  "checkedAt": "2026-12-18T13:13:23.868Z",
+  "chainId": 97,
+  "verified": true,
+  "rounds": [
+    {
+      "id": 0,
+      "block": 149199565,
+      "timestamp": 1797599595,
+      "seller": "0x30e9B90C34d34d8C2AE4B1a11568E284C3a31152",
+      "product": "TierPact • synthetic compute credits • 99",
+      "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+      "token": "0x81F5c8Eb4A2cdE26047d54A465bf86fAD5eB32a7",
+      "symbol": "tpUSD",
+      "decimals": 6,
+      "buyers": [
+        "0xE5e85Bde6954cfd879F4e20ABe7e4152D7884b0b",
+        "0xAD670BFDF8c67264522a901C989965d297A51178",
+        "0xEdD30A2EB79E738709fA6CDF443B1aba7a97C61F"
+      ],
+      "deadline": 1797489917,
+      "recoveryAt": 1797576317,
+      "slots": 3,
+      "cursor": 3,
+      "refundCursor": 0,
+      "phase": "Ready",
+      "tier": 10,
+      "records": [
+        {
+          "action": "RoundCreated",
+          "address": "0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2",
+          "hash": "0xe6f38895ddbebc9b069eb3acb0b99067b22bab2d15f37f7c02ed5fcb02ee0dc1",
+          "block": 148954113,
+          "timestamp": 1797488720
+        },
+        {
+          "action": "OrderRecorded",
+          "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+          "hash": "0x1f6d1e5b030b677913c1b6b8266a38e0103e2458f5b5835afb75ca3768fe2674",
+          "block": 148954226,
+          "timestamp": 1797488771
+        },
+        {
+          "action": "OrderRecorded",
+          "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+          "hash": "0xf25902f11fc129cbe985e46f767b7dc5f76604fd51c2e038efc17b92f53d5fc6",
+          "block": 148954325,
+          "timestamp": 1797488815
+        },
+        {
+          "action": "OrderRecorded",
+          "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+          "hash": "0x411b44a02dbbf97148f4a92185a84a1a859041b7deff1806e872c08d9ce9da45",
+          "block": 148954420,
+          "timestamp": 1797488858
+        },
+        {
+          "action": "PriceFrozen",
+          "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+          "hash": "0x54fd51fb11ee91ea49fd2eecbff88f93044a762aa9da29f73dbbe4b6f1a41570",
+          "block": 148956784,
+          "timestamp": 1797489924
+        },
+        {
+          "action": "Allocated",
+          "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+          "hash": "0x4f09fcaa51432cd4ac5a661eef2859fa31920bb429a8798533308e2ad299119f",
+          "block": 148956802,
+          "timestamp": 1797489932
+        },
+        {
+          "action": "Allocated",
+          "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+          "hash": "0xfa2cd715549bb175a77326e9d7f9bd36816b3f00ac57a2cb1ed1a1b020446b9f",
+          "block": 148956819,
+          "timestamp": 1797489940
+        },
+        {
+          "action": "Allocated",
+          "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+          "hash": "0x22ecb638b01db18131df7cb70ef161e8d9861914c9cbb839f333c57ace7973c1",
+          "block": 148956840,
+          "timestamp": 1797489949
+        },
+        {
+          "action": "Ready",
+          "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+          "hash": "0x22ecb638b01db18131df7cb70ef161e8d9861914c9cbb839f333c57ace7973c1",
+          "block": 148956840,
+          "timestamp": 1797489949
+        },
+        {
+          "action": "RefundSent",
+          "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+          "hash": "0x8c5f62e8125ab23137562b9354dd7dfd5e465d335e8147b5115581320d3c3cff",
+          "block": 148956859,
+          "timestamp": 1797489958
+        },
+        {
+          "action": "RefundSent",
+          "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+          "hash": "0x184d82f43604433010f4c10a8f656757793940cad36f24c80a60010ea0c488ab",
+          "block": 148956897,
+          "timestamp": 1797489975
+        },
+        {
+          "action": "RefundSent",
+          "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+          "hash": "0x21cb9ce374f375adaea3b8755e82722a77be9972ebfe6374a8349fa7e55836f8",
+          "block": 148956931,
+          "timestamp": 1797489990
+        },
+        {
+          "action": "ProceedsSent",
+          "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+          "hash": "0xd7fa7d498fb14bfec23bb7c8969cc84d94163c3eaddcb4d28a53de2e91c76368",
+          "block": 148956961,
+          "timestamp": 1797490004
+        },
+        {
+          "action": "Redeemed",
+          "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+          "hash": "0xa2aed57e2833ccbbc6785818a75f19b1e4d3966499e51598daef35fd484b2ff4",
+          "block": 148956987,
+          "timestamp": 1797490016
+        },
+        {
+          "action": "CheckedIn",
+          "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+          "hash": "0x0bbec48d69f9bb45aa4ca468ca3748566e1ed4f1ddacfd4473f7980f15af2b13",
+          "block": 148957022,
+          "timestamp": 1797490031
+        },
+        {
+          "action": "PublicDecryptionVerified",
+          "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+          "hash": "0xa44c44952737e03e399b45f69dd382ea45e5bda75c4d2b37b55eacbefa2690e4",
+          "block": 148957074,
+          "timestamp": 1797490055
+        },
+        {
+          "action": "TierVerified",
+          "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+          "hash": "0xa44c44952737e03e399b45f69dd382ea45e5bda75c4d2b37b55eacbefa2690e4",
+          "block": 148957074,
+          "timestamp": 1797490055
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "block": 149199575,
+      "timestamp": 1797599600,
+      "seller": "0x30e9B90C34d34d8C2AE4B1a11568E284C3a31152",
+      "product": "TierPact • synthetic compute credits • 100",
+      "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+      "token": "0x81F5c8Eb4A2cdE26047d54A465bf86fAD5eB32a7",
+      "symbol": "tpUSD",
+      "decimals": 6,
+      "buyers": [
+        "0xE5e85Bde6954cfd879F4e20ABe7e4152D7884b0b",
+        "0xAD670BFDF8c67264522a901C989965d297A51178",
+        "0xEdD30A2EB79E738709fA6CDF443B1aba7a97C61F"
+      ],
+      "deadline": 1797491258,
+      "recoveryAt": 1797577658,
+      "slots": 3,
+      "cursor": 3,
+      "refundCursor": 0,
+      "phase": "Ready",
+      "tier": 8,
+      "records": [
+        {
+          "action": "RoundCreated",
+          "address": "0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2",
+          "hash": "0x99840b66f532d8b84d7cead8951e8e03b072fea4fa4830c5992c227a673d45e3",
+          "block": 148957088,
+          "timestamp": 1797490061
+        },
+        {
+          "action": "OrderRecorded",
+          "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+          "hash": "0x7cd2eb4e18e831079e077e7ad7e1f59bb5959bef871b00a902883cf9875c015b",
+          "block": 148957167,
+          "timestamp": 1797490097
+        },
+        {
+          "action": "OrderRecorded",
+          "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+          "hash": "0x5993db719c53b5d4ccf25bc3a991544f56e4671c4879224b458e631f97b06dec",
+          "block": 148957268,
+          "timestamp": 1797490142
+        },
+        {
+          "action": "OrderRecorded",
+          "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+          "hash": "0x71839712a1831aa6864eb7de280ee751eac6b55019a85d731d6aee1051e7a131",
+          "block": 148957359,
+          "timestamp": 1797490183
+        },
+        {
+          "action": "PriceFrozen",
+          "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+          "hash": "0x8cdb2a427f3676e5d8d328521fbc26e20f98b3a035ee32bc8d24c4f24a722af7",
+          "block": 148959755,
+          "timestamp": 1797491264
+        },
+        {
+          "action": "Allocated",
+          "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+          "hash": "0x61956c6a774c9368d5ea2c48c427b47c55d070d34f96671f1079091840d894da",
+          "block": 148959772,
+          "timestamp": 1797491272
+        },
+        {
+          "action": "Allocated",
+          "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+          "hash": "0x9d846102aa8932b2faaddcb37157d0b989fb2442e9911cbe4cfcf3b9b40c680b",
+          "block": 148959790,
+          "timestamp": 1797491280
+        },
+        {
+          "action": "Allocated",
+          "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+          "hash": "0x2ca687af3e4df56679fa9787bc43195ccb8f571f2b09dd73ada646091d7745f2",
+          "block": 148959808,
+          "timestamp": 1797491288
+        },
+        {
+          "action": "Ready",
+          "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+          "hash": "0x2ca687af3e4df56679fa9787bc43195ccb8f571f2b09dd73ada646091d7745f2",
+          "block": 148959808,
+          "timestamp": 1797491288
+        },
+        {
+          "action": "RefundSent",
+          "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+          "hash": "0x6b485b9b12b086291a0fc2c1b82e5661207fa5ebe2c7ae562497d27919a9eb90",
+          "block": 148959825,
+          "timestamp": 1797491296
+        },
+        {
+          "action": "RefundSent",
+          "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+          "hash": "0x88428ca2215e2863b5b30e35a297e274809dfbbc7e307b74e31759a423e9e3c5",
+          "block": 148959872,
+          "timestamp": 1797491317
+        },
+        {
+          "action": "RefundSent",
+          "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+          "hash": "0x70a0ba82905ee685a6d628171ce857ef71f28159e2274976f0d90b9958b28c20",
+          "block": 148959906,
+          "timestamp": 1797491332
+        },
+        {
+          "action": "ProceedsSent",
+          "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+          "hash": "0x63a28bd7a2708d6d81618785faf1dddfae3dcc6ce255e04193ce87156e6a4296",
+          "block": 148959937,
+          "timestamp": 1797491346
+        },
+        {
+          "action": "Redeemed",
+          "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+          "hash": "0x2ab6da8261c0ea2c1d56aed70b32f010070e0f3547314dfeba5bc3b7dfcba353",
+          "block": 148959962,
+          "timestamp": 1797491357
+        },
+        {
+          "action": "CheckedIn",
+          "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+          "hash": "0x6b5748347bc0571e55db5bbebe0dc74b3c85dafd042157f598c44b3945b8a467",
+          "block": 148959997,
+          "timestamp": 1797491373
+        },
+        {
+          "action": "PublicDecryptionVerified",
+          "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+          "hash": "0x94c70440b649811f3e9f7bffddcefec48667ae646f1e12f10b1a349a4814b827",
+          "block": 148960046,
+          "timestamp": 1797491395
+        },
+        {
+          "action": "TierVerified",
+          "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+          "hash": "0x94c70440b649811f3e9f7bffddcefec48667ae646f1e12f10b1a349a4814b827",
+          "block": 148960046,
+          "timestamp": 1797491395
+        }
+      ]
+    }
+  ],
+  "scope": "Public code, fixed terms, membership, event and transfer attempts, on-chain tier proofs. Synthetic inputs are declared independently. No private amounts or redemption outcomes are verified here."
+}

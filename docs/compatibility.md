@@ -1,0 +1,23 @@
+# Integration record
+
+Windows x64, Node 22.19.0 and npm 11.6.2 were used locally. The lockfile fixes transitive packages. The Linux workflow installs Chromium and uses the same commands.
+
+| Component | Tested configuration |
+| --- | --- |
+| Compiler | Local solc-js 0.8.30, Cancun, viaIR, optimizer enabled, 200 runs |
+| Hardhat | 2.29.2 with hardhat-ethers 3.1.3, @fhevm/hardhat-plugin and host-contracts-cleartext 0.13.0-1 |
+| Cryptography | @fhevm/solidity 0.14.9 and encrypted-types 0.0.4, @fhevm/sdk 0.13.9 and @zama-fhe/sdk 3.9.2 |
+| Payment | OpenZeppelin confidential-contracts 0.5.3, contracts and contracts-upgradeable 5.6.1 |
+| Client | ethers 6.17.0, viem 2.47.5, Vite 7.3.1, React 19.2.4, TypeScript 5.9.3 |
+| Browser tests | Playwright 1.58.2, Chromium |
+
+The published confidential-contracts peer pin targets @fhevm/solidity 0.11.1. The package override uses 0.14.9 for the official ZamaBscConfig missing from 0.13.4. This is a deliberate compatibility deviation with prerelease tooling. The probe tests real OpenZeppelin transfer semantics and a permitted handle across transactions. The complete vault compiles and runs on the Hardhat cleartext host. The same build deployed to BSC Testnet with confidential protocol ID 10001. No dependencies have been patched on disk.
+
+- Local 31337 expects the maximum uint256 protocol ID. Public scripts require chain 97 and protocol ID 10001. Constructors reject other chains including 56. The SDK and Solidity addresses agree for ACL and KMS.
+- The browser loads the SDK lazily. The browser check compiles the pinned TFHE WASM binary and waits for the encryption worker's startup handshake. Worker and WASM are served on the same origin. Separate [browser](../evidence/browser-proof.json) and [Node](../evidence/bsc-preflight.json) checks each produced a real Zama input proof for two synthetic values on the chain 97 preset. Neither submitted a transaction. A separate live run used the Node SDK with authorized test accounts to submit encrypted orders and read private escrow receipts. The injected browser-wallet path still needs an independent live signing session.
+- See [compiler output](../evidence/compiler.json) for runtime sizes and standard input hashes. `npm run compile` writes Solidity standard JSON to `.local/verification/` and regenerates the ABI and runtime references. Recompile with the recorded compiler, compare the deployed runtime after blanking only the compiler-listed immutable ranges, then validate those immutables against the creation transaction and getters. The SDK also compares exact code hashes in a verified manifest. The public explorer does not have a source verification submission from this project.
+- The actual registry matched cUSDCMock and USDCMock, both with six decimals, rate 1, ERC-7984 support and protocol 10001. The simulated mint did not revert. Faucet limits, effective balances and token source were not independently established. An upgradeable asset with administrative observer permissions would introduce additional disclosure assumptions. The non-upgradeable TierPact Test USD fallback issues 1,000 tpUSD once per address up to 10,000 claims and cannot be used on mainnet. See the deployed [tpUSD test token](https://testnet.bscscan.com/address/0x81F5c8Eb4A2cdE26047d54A465bf86fAD5eB32a7).
+
+## Browser build
+
+The browser uses the BSC network relayer. The Vite build excludes the SDK's optional cleartext Forge backend, including its public test signer fixtures. The in-memory rehearsal runs separately in Hardhat. Run `node scripts/browser-proof.mjs` after compilation to test a real encrypted input without a wallet or transaction.

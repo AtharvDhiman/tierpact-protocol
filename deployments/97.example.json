@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "abi": "tierpact-v1",
+  "chainId": 97,
+  "status": "not deployed",
+  "build": null,
+  "provenance": "TierPact Test USD (tpUSD), valueless confidential fallback",
+  "token": null,
+  "factory": null,
+  "rounds": []
+}

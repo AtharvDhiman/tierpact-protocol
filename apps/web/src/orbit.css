@@ -1,0 +1,295 @@
+main:has(.explore) {
+  overflow-x: clip;
+}
+
+:root[data-theme="light"] .tp-atmosphere {
+  opacity: 0.84;
+}
+.explore .tp-hero .tp-chart::before {
+  background:
+    radial-gradient(ellipse 49% 44% at 50% 45%, #6b57ff36, transparent),
+    radial-gradient(ellipse 38% 42% at 39% 55%, #835dff21, transparent);
+}
+.explore .tp-hero .tp-scene {
+  color: #9180ec;
+}
+.tp-parallax {
+  transition: transform 0.32s ease-out;
+  transform: translate(var(--orbit-x, 0), var(--orbit-y, 0));
+}
+.tp-drift {
+  animation: tp-drift 8s ease-in-out infinite alternate;
+}
+.tp-capsule {
+  animation-duration: 5.4s;
+  animation-delay: -4s;
+}
+.tp-shards {
+  animation-delay: -9s;
+  animation-duration: 6s;
+}
+.explore .tp-orbit-hit {
+  position: absolute;
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  touch-action: manipulation;
+  z-index: 2;
+  -webkit-tap-highlight-color: transparent;
+}
+.explore .tp-orbit-hit[data-object="planet"] {
+  left: 91.4%;
+  top: 4.5%;
+  width: 13.5%;
+}
+.explore .tp-orbit-hit[data-object="cube"] {
+  left: 34.03%;
+  top: 6%;
+}
+.explore .tp-orbit-hit[data-object="crystal"] {
+  left: 65.97%;
+  top: 26.36%;
+}
+.explore .tp-orbit-hit:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  background-color: #a2d8ff0c;
+  box-shadow:
+    inset 0 0 18px #9e8eff29,
+    0 0 22px #9d85ff45;
+}
+.tp-curve:has(.tp-orbit-hit[data-object="planet"]:is(:hover, :focus-visible)) .tp-planet,
+.tp-curve:has(.tp-orbit-hit[data-object="cube"]:is(:hover, :focus-visible)) .tp-cube-host,
+.tp-curve:has(.tp-orbit-hit[data-object="crystal"]:is(:hover, :focus-visible)) .tp-gem-host {
+  filter: brightness(1.24) saturate(1.2);
+}
+.tp-glint {
+  animation: tp-glint 5s ease-in-out infinite alternate;
+}
+.tp-comet {
+  animation: tp-comet 8s linear infinite;
+}
+@keyframes tp-comet {
+  to {
+    stroke-dashoffset: -26.8;
+  }
+}
+@keyframes tp-glint {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes tp-drift {
+  from {
+    transform: translateY(-5px);
+  }
+  to {
+    transform: translateY(6px);
+  }
+}
+@media (max-width: 740px) {
+  .explore .tp-hero {
+    row-gap: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp-parallax {
+    transform: none;
+    transition: none;
+  }
+  .tp-atmosphere * {
+    animation: none !important;
+  }
+}
+.explore[data-paused="true"] :is(.tp-scene *, .flow-pulse, .tp-price strong) {
+  animation: none !important;
+}
+.explore[data-paused="true"] .tp-parallax {
+  transform: none;
+  transition: none;
+}
+.explore .tp-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  color: var(--sub);
+  font-size: 13px;
+  letter-spacing: -0.018em;
+  font-weight: 500;
+}
+.explore .tp-group b {
+  color: var(--ink);
+  font-weight: 620;
+}
+.tp-coins {
+  display: flex;
+}
+.tp-coins button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--tone);
+  transition: transform 0.2s;
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+.tp-coins button + button {
+  margin-left: -10px;
+}
+.tp-coins button:is(:hover, :focus-visible):enabled {
+  z-index: 1;
+  transform: translateY(-4px) rotate(10deg);
+}
+.tp-coins .flow-object {
+  height: 100%;
+  width: 100%;
+  filter: drop-shadow(0 2px 5px #09052446);
+}
+.explore .tp-jump {
+  display: flex;
+  align-items: center;
+  color: var(--teal);
+  gap: 5px;
+  font-weight: 580;
+  min-height: 38px;
+}
+.explore .tp-jump:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.explore .tp-pause {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--sub);
+  border: 1px solid var(--line);
+  margin-left: 2px;
+}
+.explore .tp-pause:hover {
+  background: var(--surface);
+  color: var(--teal);
+}
+.explore .tp-fill-cell {
+  position: relative;
+}
+.explore .tp-gauge {
+  position: absolute;
+  width: min(28%, 54px);
+  top: 50%;
+  right: 13%;
+  transform: translateY(-50%);
+  font:
+    650 10px "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.6px;
+}
+.explore .tp-hero .tp-intro {
+  padding-bottom: 0;
+}
+.explore .tp-hero .tp-chart::before {
+  inset: -14% -18% 10% -21%;
+}
+@media (max-width: 1200px) {
+  .tp-outrigger {
+    transform: translate(-5px, 65px) rotate(-21deg) scale(0.87);
+  }
+  .tp-rim-cube {
+    transform: translate(727px, 185px) rotate(-18deg) scale(0.66);
+  }
+  .tp-planet {
+    transform: translate(656px, 14px) rotate(-23deg) scale(0.94);
+  }
+}
+@media (max-width: 440px) {
+  .tp-outrigger {
+    transform: translate(4px, 67px) rotate(-21deg) scale(0.75);
+  }
+  .tp-rim-cube {
+    transform: translate(719px, 200px) rotate(-18deg) scale(0.65);
+  }
+  .tp-planet {
+    transform: translate(659px, 5px) rotate(-23deg) scale(0.88);
+  }
+}
+/* Move the three hit areas clear of the tier labels when space gets tight. */
+@media (width <= 530px), (740px < width <= 1050px) {
+  .tp-cube-host {
+    transform: translate(274px, -28px) rotate(15deg);
+  }
+  .tp-gem-host {
+    transform: translate(507px, 7px) rotate(18deg) scale(0.89);
+  }
+  .tp-planet {
+    transform: translate(658px, -6px) rotate(-23deg) scale(0.89);
+  }
+  .explore .tp-orbit-hit[data-object="planet"] {
+    top: -1.82%;
+    width: max(13%, 40px);
+  }
+  .explore .tp-orbit-hit[data-object="cube"] {
+    left: 38.05%;
+    top: -8.48%;
+    width: max(9%, 28px);
+  }
+  .explore .tp-orbit-hit[data-object="crystal"] {
+    left: 70.42%;
+    top: 2.12%;
+    width: max(9%, 28px);
+  }
+}
+@media (max-width: 1200px) {
+  .explore .tp-gauge {
+    right: 7%;
+    width: 27%;
+  }
+}
+@media (max-width: 960px) {
+  .explore .tp-gauge {
+    display: none;
+  }
+  .explore .tp-group {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .tp-coins button {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-width: 740px) {
+  .explore .tp-group {
+    margin-top: 11px;
+    gap: 10px;
+  }
+  .explore .tp-pause {
+    margin-left: auto;
+  }
+}
+@media (max-width: 376px) {
+  .tp-coins button {
+    width: 32px;
+    height: 32px;
+  }
+  .explore .tp-group {
+    gap: 6px;
+    font-size: 11.5px;
+  }
+  .explore .tp-jump {
+    gap: 1px;
+  }
+  .explore .tp-pause {
+    height: 28px;
+    width: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .explore .tp-pause {
+    display: none;
+  }
+}

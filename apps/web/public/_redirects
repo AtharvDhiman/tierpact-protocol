@@ -1,0 +1,5 @@
+/rounds /index.html 200
+/rounds/* /index.html 200
+/orders /index.html 200
+/verify /index.html 200
+/verify/* /index.html 200

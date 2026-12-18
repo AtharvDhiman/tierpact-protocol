@@ -1,0 +1,46 @@
+{
+  "scope": "Local Hardhat FHEVM cleartext host. No confidentiality or BSC deployment is inferred from these runs.",
+  "date": "2026-12-17",
+  "chainId": 31337,
+  "token": "TierPact Test USD (tpUSD)",
+  "decimals": 6,
+  "versions": {
+    "node": "22.19.0",
+    "hardhat": "2.29.2",
+    "solc": "0.8.30",
+    "target": "cancun",
+    "@fhevm/hardhat-plugin": "0.13.0-1",
+    "@fhevm/host-contracts-cleartext": "0.13.0-1",
+    "@fhevm/solidity": "0.14.9",
+    "@fhevm/sdk": "0.13.9",
+    "@openzeppelin/confidential-contracts": "0.5.3"
+  },
+  "command": "npm run test:contracts",
+  "measurementEnvironment": { "TIERPACT_MEASURE": "1" },
+  "tests": { "passed": 21, "failed": 0, "skipped": 0 },
+  "measurementNotes": "Peak values per field among instrumented calls in this run, excluding the local ShortToken fixture. Gas includes the cleartext host's execution and varies with block data and calldata. HCU and depth are Hardhat plugin estimates. Showcase order HCU is also asserted against the local host meter. Empty-round finalization is included in freeze.",
+  "limits": { "maxPerTx": 20000000, "depthLimit": 5000000 },
+  "observed": {
+    "create": { "maxMeasuredGas": 2565090, "peakHcu": 0, "peakDepth": 0 },
+    "submitOrder": { "maxMeasuredGas": 3261511, "peakHcu": 2358224, "peakDepth": 1325032 },
+    "freeze": { "maxMeasuredGas": 1133571, "peakHcu": 635320, "peakDepth": 275032 },
+    "allocate": { "maxMeasuredGas": 1126062, "peakHcu": 1155096, "peakDepth": 938032 },
+    "finish": { "maxMeasuredGas": 2292241, "peakHcu": 1460160, "peakDepth": 1071032 },
+    "refund": { "maxMeasuredGas": 789507, "peakHcu": 748032, "peakDepth": 369000 },
+    "proceeds": { "maxMeasuredGas": 792072, "peakHcu": 748064, "peakDepth": 369000 },
+    "redeem": { "maxMeasuredGas": 451029, "peakHcu": 148032, "peakDepth": 148032 },
+    "verify": { "maxMeasuredGas": 268482, "peakHcu": 0, "peakDepth": 0 }
+  },
+  "separateBscLimitRead": {
+    "chainId": 97,
+    "rpc": "https://bsc-testnet-dataseed.bnbchain.org",
+    "writes": 0,
+    "block": 148941539,
+    "blockTimeUTC": "2026-12-17T04:50:47.000Z",
+    "executor": "0x24f6bBCd97E2FE90E43cb9C32B89A9828d8Ece08",
+    "getHCULimitAddress": "0x7bDfa66E82659de3e47C6bc69E97B82f7142441E",
+    "getMaxHCUPerTx": 20000000,
+    "getMaxHCUDepthPerTx": 5000000,
+    "getGlobalHCUCapPerBlock": 281474976710655
+  }
+}

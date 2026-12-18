@@ -1,0 +1,286 @@
+html:has(.tp-viewer[open]) {
+  overflow: hidden;
+}
+.explore .tp-viewer {
+  --signal: var(--teal);
+  width: min(900px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  margin: auto;
+  border: 1px solid color-mix(in srgb, var(--teal) 32%, var(--line));
+  background: var(--surface);
+  border-radius: 24px;
+  color: var(--ink);
+  box-shadow: 0 32px 96px #04041c8a;
+  overscroll-behavior: contain;
+}
+.explore .tp-viewer[data-lit="true"] {
+  --signal: var(--jade);
+}
+.tp-viewer::backdrop {
+  background: #060617c4;
+  backdrop-filter: blur(9px);
+}
+.tp-viewer header,
+.tp-viewer h2,
+.tp-viewer header button,
+.tp-lens p,
+.tp-viewer .tp-unstack,
+.tp-viewer .tp-camera,
+.tp-camera button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.tp-viewer header {
+  padding: 14px 18px 14px 25px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 2;
+}
+.tp-viewer header h2 {
+  margin-right: auto;
+  font-size: 21px;
+}
+.tp-viewer h2 svg {
+  color: var(--teal);
+}
+.tp-viewer header button,
+.tp-viewer .tp-camera button {
+  width: 36px;
+  height: 36px;
+  color: var(--sub);
+  border-radius: 50%;
+}
+.tp-viewer header button:hover,
+.tp-camera button:hover {
+  color: var(--teal);
+  background: var(--tint);
+}
+.tp-viewer-body {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+}
+.tp-viewer-stage {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse 53% 62% at 50% 46%,
+      color-mix(in srgb, var(--signal) 20%, transparent),
+      transparent
+    ),
+    radial-gradient(circle, color-mix(in srgb, var(--teal) 28%, transparent) 0.72px, transparent 1px) center
+    center / 20px 20px,
+    var(--paper);
+}
+.tp-viewer-stage::before {
+  content: "";
+  position: absolute;
+  inset: 42% -35% -33%;
+  transform: perspective(300px) rotateX(59deg);
+  z-index: -1;
+  background:
+    linear-gradient(90deg, var(--line) 1px, transparent 1px),
+    linear-gradient(0deg, var(--line) 1px, transparent 1px);
+  background-size: 41px 41px;
+  mask-image: radial-gradient(closest-side, black, transparent);
+}
+.tp-viewer-stage::after {
+  content: "";
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--signal) 19%, transparent);
+  outline: 1px dashed color-mix(in srgb, var(--signal) 24%, transparent);
+  outline-offset: 14px;
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+.explore .tp-stage-hit {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  min-height: 355px;
+  padding-bottom: 28px;
+  outline-offset: -4px;
+}
+.explore .tp-stage-hit:active {
+  cursor: grabbing;
+}
+.explore .tp-stage-hit .tp-model {
+  position: static;
+  aspect-ratio: 400 / 370;
+  width: min(100%, 443px);
+  height: auto;
+}
+.tp-viewer .tp-camera {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px;
+  border: 1px solid var(--outline);
+  border-radius: 30px;
+  gap: 3px;
+  background: var(--surface);
+}
+.tp-lens {
+  align-self: center;
+  padding: 30px clamp(18px, 3vw, 36px);
+}
+.tp-lens-note {
+  font-weight: 570;
+  font-size: 13px;
+  color: var(--sub);
+}
+.tp-lens .tp-tier-picks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 16px 0 30px;
+}
+.tp-lens .tp-tier-picks button {
+  font-weight: 630;
+  border: 1px solid var(--outline);
+  border-radius: 11px;
+  height: 42px;
+  white-space: nowrap;
+}
+.tp-tier-picks button small {
+  font-size: 11px;
+  font-weight: 530;
+}
+.tp-tier-picks button[aria-pressed="true"],
+.tp-tier-picks button:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 9%, transparent);
+}
+.tp-lens h3 {
+  font: 650 48px / 1.1 var(--display);
+  margin: 0;
+  letter-spacing: -0.05em;
+}
+.tp-lens h3 span {
+  color: var(--sub);
+  font:
+    550 16px / 1.2 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+.tp-demand {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 18px 0 8px;
+  color: var(--sub);
+}
+.tp-demand b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.tp-meter {
+  height: 7px;
+  background: var(--line);
+  border-radius: 9px;
+}
+.tp-meter div {
+  background: linear-gradient(90deg, var(--beam), var(--signal));
+  border-radius: inherit;
+  height: 100%;
+  transition: width 0.35s;
+}
+.tp-viewer .tp-lens-status p {
+  justify-content: flex-start;
+  color: var(--signal);
+  font-size: 13px;
+  margin: 9px 0 26px;
+  gap: 6px;
+  font-weight: 560;
+}
+.tp-viewer .tp-unstack {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 45px;
+  border-radius: 12px;
+  color: white;
+  background: linear-gradient(115deg, #7a54e4, #5c3aca);
+  box-shadow:
+    0 6px 20px -6px #7150ff55,
+    inset 0 1px 0 #ddd3ff80;
+}
+.tp-viewer .tp-unstack:hover {
+  filter: brightness(1.13);
+}
+.tp-viewer #tp-stage-help {
+  color: var(--sub);
+  font-size: 12px;
+  margin-top: 14px;
+}
+@media (max-width: 720px) {
+  .explore .tp-viewer {
+    width: min(420px, calc(100% - 20px));
+    border-radius: 18px;
+  }
+  .tp-viewer header {
+    padding: 9px 12px 9px 17px;
+  }
+  .tp-viewer header h2 {
+    font-size: 18px;
+  }
+  .tp-viewer-body {
+    grid-template-columns: 1fr;
+  }
+  .explore .tp-stage-hit {
+    min-height: 0;
+    height: clamp(190px, 36dvh, 320px);
+    padding-bottom: 20px;
+  }
+  .explore .tp-stage-hit .tp-model {
+    width: min(100%, clamp(184px, calc(38.92dvh - 22px), 324px));
+    height: auto;
+  }
+  .tp-viewer .tp-camera {
+    left: auto;
+    right: 7px;
+    bottom: 10px;
+    transform: none;
+    flex-direction: column;
+  }
+  .tp-lens {
+    padding: 14px 18px 18px;
+  }
+  .tp-lens .tp-tier-picks {
+    margin: 9px 0 12px;
+  }
+  .tp-lens h3 {
+    font-size: 33px;
+  }
+  .tp-demand {
+    padding-top: 8px;
+  }
+  .tp-viewer .tp-lens-status p {
+    margin: 8px 0 13px;
+  }
+  .tp-viewer #tp-stage-help {
+    margin-top: 10px;
+  }
+}
+.explore[data-paused="true"] .tp-meter div {
+  transition: none;
+}

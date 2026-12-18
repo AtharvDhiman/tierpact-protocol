@@ -1,0 +1,85 @@
+{
+  "checkedAt": "2026-12-17T06:24:21.818Z",
+  "chainId": 97,
+  "block": 148953920,
+  "timestamp": 1797488632,
+  "rpc": "https://bsc-testnet-dataseed.bnbchain.org",
+  "limit": "10,000 requests per 5 minutes per published BSC policy",
+  "mode": "read only",
+  "writes": 0,
+  "assetPolicy": "TierPact Test USD (tpUSD), unverified external faucet and administrative wrapper privileges",
+  "deploymentGas": "1749125",
+  "gasPriceWei": "100000000",
+  "deploymentBudgetTBNB": "0.000209895",
+  "capPerTransactionTBNB": "0.02",
+  "balances": [
+    {
+      "role": "seller",
+      "address": "0x30e9B90C34d34d8C2AE4B1a11568E284C3a31152",
+      "tBNB": "0.0849937"
+    },
+    {
+      "role": "A",
+      "address": "0xE5e85Bde6954cfd879F4e20ABe7e4152D7884b0b",
+      "tBNB": "0.005"
+    },
+    {
+      "role": "B",
+      "address": "0xAD670BFDF8c67264522a901C989965d297A51178",
+      "tBNB": "0.005"
+    },
+    {
+      "role": "C",
+      "address": "0xEdD30A2EB79E738709fA6CDF443B1aba7a97C61F",
+      "tBNB": "0.005"
+    }
+  ],
+  "codes": {
+    "registry": {
+      "address": "0x84c5B9669b1BA109D31096c64AFEF1473Ac4Db43",
+      "codeHash": "0xeaf4f83594315ed385f73c8af34a4946c9afc5eca1c74cac16ad29c6b64a2b48"
+    },
+    "underlying": {
+      "address": "0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc",
+      "codeHash": "0x30c5c5fee30da7c6725cffb2af65daaa880f21c0cb60d62ad7d8e34ad714ae45"
+    },
+    "wrapper": {
+      "address": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+      "codeHash": "0x4dd1ec8423d73471628d29a7581964d9133e1b2ba7922f242d2a7466fc61af83"
+    },
+    "acl": {
+      "address": "0x9Adac873Ae2f737AF011f0778305Cff0B220ac36",
+      "codeHash": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6"
+    },
+    "kms": {
+      "address": "0x1F7CAD0c05fDED5F988683AdfDB4F242b310cdcB",
+      "codeHash": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6"
+    },
+    "inputVerifier": {
+      "address": "0xDd378841F0125656b97818d9d371e1027Df4c424",
+      "codeHash": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6"
+    }
+  },
+  "candidate": {
+    "associated": true,
+    "symbol": "cUSDCMock",
+    "decimals": 6,
+    "rate": "1",
+    "protocolId": 10001,
+    "erc7984": true,
+    "underlyingSymbol": "USDCMock",
+    "underlyingDecimals": 6,
+    "paused": false,
+    "observerCount": 0,
+    "simulatedMintDidNotRevert": true,
+    "caveat": "Read-only simulation cannot confirm the resulting balance or faucet limits. The wrapper has administrative observer and upgrade controls."
+  },
+  "relayer": "https://relayer.testnet.zama.org",
+  "encryption": {
+    "success": true,
+    "handles": 2,
+    "proofBytes": 262,
+    "ms": 30826
+  },
+  "blockers": []
+}

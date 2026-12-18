@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-17",
+  "platform": "Windows x64",
+  "node": "22.19.0",
+  "npm": "11.6.2",
+  "environment": "Hardhat cleartext 31337, Vite loopback and Chromium",
+  "token": {
+    "name": "TierPact Test USD",
+    "symbol": "tpUSD",
+    "decimals": 6
+  },
+  "cleanInstall": "npm ci --no-audit --no-fund",
+  "checks": {
+    "npm run check": "passed locally and after a clean npm ci in an isolated checkout",
+    "npm run doctor": "passed",
+    "npm run compile": "passed",
+    "npm run lint": "passed",
+    "npm run typecheck": "passed",
+    "npm test": {
+      "passed": 20,
+      "seed": "0x1570aacc",
+      "randomCases": 2500,
+      "gasAllocationChecks": 5
+    },
+    "npm run test:contracts": {
+      "passed": 21
+    },
+    "npm run build": "passed",
+    "npm run test:e2e": {
+      "passed": 17,
+      "widths": [
+        360,
+        390,
+        768,
+        1440
+      ]
+    },
+    "additionalLayoutChecks": "Explore and the 3D viewer passed 31 viewport widths from 320 to 1920 pixels in Chromium for both reduced motion and full motion, including light and dark palettes.",
+    "npm run build:github": "passed, loopback project site",
+    "npm run test:github": "passed separately, mobile calculator, worker and video playback"
+  },
+  "localTotals": {
+    "passed": 58,
+    "failed": 0,
+    "skipped": 0
+  },
+  "recording": {
+    "seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "format": "H.264",
+    "audio": false,
+    "captions": "burned in, SRT supplied",
+    "scope": "Chromium footage of the scenario and local Hardhat lifecycle intercut with three read-only BSC Testnet receipt stills. No injected-wallet signing or live private views shown."
+  },
+  "online": {
+    "npm run preflight:bsc": "passed after funding, includes synthetic Zama encryption check",
+    "node scripts/browser-proof.mjs": "real input proof obtained without sending a transaction",
+    "npm run verify:bsc": "passed, tiers 10 and 8, 17 public event records each",
+    "npm run check:submission": "exit 1, chain evidence replay passed, four public URLs absent",
+    "npm run gas:bsc": "0.1 test BNB received by seller. Three separate 0.005 tBNB allocations confirmed on chain 97.",
+    "npm run deploy:bsc -- --write": "tpUSD token and factory deployed",
+    "npm run demo:bsc -- --write": "two encrypted showcases settled. Private receipt, payment, redemption and closing balance assertions passed in the Node SDK.",
+    "npm run report:bsc": "passed via https://bsc-testnet.bnbchain.org, 434 current permission checks, 44 project receipts"
+  },
+  "spendINR": 0,
+  "publicTransactions": 44,
+  "publicDeployments": [
+    "0x81F5c8Eb4A2cdE26047d54A465bf86fAD5eB32a7",
+    "0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2",
+    "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+    "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E"
+  ],
+  "feesTBNB": "0.0030827264"
+}
