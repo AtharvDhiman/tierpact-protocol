@@ -1,6 +1,6 @@
 # HackQuest entry draft
 
-Unsubmitted. These are proposed answers for the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon). Confirm any additional fields in the signed-in form. The [Zama track](https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain) requires a functioning public testnet deployment and a live website. Both BSC testnet rounds have settled. The code, live app and video are public. The X thread is pending.
+Unsubmitted. These are proposed answers for the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon). Confirm any additional fields in the signed-in form. The [Zama track](https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain) requires a functioning public testnet deployment and a live website. Both BSC testnet rounds have settled. The code, live app, video and six-post X thread are public.
 
 | Field | Draft response |
 | --- | --- |
@@ -39,7 +39,7 @@ The original implementation includes a factory, round vaults, capped test token,
 
 ## What remains?
 
-Publish the X thread, confirm solo registration and submit on HackQuest with owner approval. The simulated credits do not provide real compute. Independent security review, commercial validation and delivery guarantees remain open.
+Review the project fields and submit the solo entry on HackQuest with owner approval. The simulated credits do not provide real compute. Independent security review, commercial validation and delivery guarantees remain open.
 
 ## Submission links
 
@@ -47,7 +47,7 @@ Publish the X thread, confirm solo registration and submit on HackQuest with own
 | --- | --- |
 | Public code repository with contracts, frontend and docs | [GitHub](https://github.com/AtharvDhiman/tierpact-protocol) |
 | Live app website | [TierPact](https://atharvdhiman.github.io/tierpact-protocol/) |
-| X thread or article | [Draft](THREAD.md) only |
+| X thread or article | [First post of the full thread](https://x.com/zordan_gam28004/status/2133920708283785502) |
 | Three-minute video pitch | [Watch the captioned video](https://atharvdhiman.github.io/tierpact-protocol/watch/) |
 
 **Separate network evidence.** The [deployment manifest](../deployments/97.json) identifies the contracts and the [testnet factory](https://testnet.bscscan.com/address/0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2). Reconcile this draft against the final evidence before submission.

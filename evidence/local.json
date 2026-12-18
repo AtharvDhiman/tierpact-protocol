@@ -58,7 +58,7 @@
     "npm run preflight:bsc": "passed after funding, includes synthetic Zama encryption check",
     "node scripts/browser-proof.mjs": "real input proof obtained without sending a transaction",
     "npm run verify:bsc": "passed, tiers 10 and 8, 17 public event records each",
-    "npm run check:submission": "exit 1, repository, website, video and chain 97 passed. X thread URL missing.",
+    "npm run check:submission": "passed, repository, website, X thread, video and chain 97. All six posts were also checked in a signed-out browser.",
     "githubActions": "https://github.com/AtharvDhiman/tierpact-protocol/actions/runs/50303552088",
     "liveWebsite": "Anonymous mobile Chromium passed calculator, video playback, worker and WASM, rounds, orders and both public receipt views. 17 events per round, verified prices 10 and 8.",
     "liveVideoSHA256": "bc4bf095044fc464ea857c5840a678c3f389ab035ea0ae7d074622d6b101578c",

@@ -1,6 +1,6 @@
 # TierPact on X
 
-Unpublished draft. Post these six entries as one public thread. Use the first post’s direct URL in the HackQuest form. The optional [image for post 3](screenshots/100.png) shows the synthetic 100-credit example.
+[Read the published thread on X](https://x.com/zordan_gam28004/status/2133920708283785502). All six posts were visible in a signed-out browser on 18 December 2026. Use the first post’s direct link for HackQuest.
 
 1/6 Would you tell a competitor how much compute you need and the most you can pay? TierPact lets three startups pool their orders without handing anyone a shared budget sheet. Try 99 → 100 without a wallet. https://atharvdhiman.github.io/tierpact-protocol/
 
@@ -17,6 +17,6 @@ Unpublished draft. Post these six entries as one public thread. Use the first po
 3-minute demo https://atharvdhiman.github.io/tierpact-protocol/watch/
 Code https://github.com/AtharvDhiman/tierpact-protocol
 
-## Suggested image description
+## Related scenario image
 
-The synthetic TierPact scenario shows 100 credits requested and filled at 8 tpUSD each. A receives 40 credits and an 80 refund. B receives 35 credits and a 70 refund. C receives 25 credits and no refund.
+The [synthetic TierPact scenario](screenshots/100.png) shows 100 credits requested and filled at 8 tpUSD each. A receives 40 credits and an 80 refund. B receives 35 credits and a 70 refund. C receives 25 credits and no refund.
