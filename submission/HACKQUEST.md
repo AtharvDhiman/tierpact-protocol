@@ -1,6 +1,6 @@
 # HackQuest entry draft
 
-Unsubmitted. These are proposed answers for the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon). Confirm any additional fields in the signed-in form. The [Zama track](https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain) requires a functioning public testnet deployment and a live website. Both BSC testnet rounds have settled. The release checklist tracks the website, code, video and X thread.
+Unsubmitted. These are proposed answers for the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon). Confirm any additional fields in the signed-in form. The [Zama track](https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain) requires a functioning public testnet deployment and a live website. Both BSC testnet rounds have settled. The code, live app and video are public. The X thread is pending.
 
 | Field | Draft response |
 | --- | --- |
@@ -31,23 +31,24 @@ The original implementation includes a factory, round vaults, capped test token,
 
 ## How can a judge evaluate it?
 
-1. Follow the [local quickstart](../README.md) and open Explore. The lab uses synthetic orders and requires no wallet.
+1. Open [Explore](https://atharvdhiman.github.io/tierpact-protocol/) on the live site. The lab uses synthetic orders and requires no wallet.
 2. Inspect C’s refund at 99. Select **Try 99 → 100**. Find the updated price, open A’s receipt and check the 80 tpUSD refund.
 3. Switch to **99 credits**. Set the ceilings of A and B to 8. Every deposit becomes refundable because the group cannot reach 100.
-4. Run the local contract tests to inspect authorization, funding, recovery and settlement. The local harness uses cleartext. Run `npm run verify:bsc` for an independent read-only check on chain 97.
+4. Open [round 0](https://atharvdhiman.github.io/tierpact-protocol/#/verify/0) and [round 1](https://atharvdhiman.github.io/tierpact-protocol/#/verify/1). Compare the verified tiers of 10 and 8 tpUSD and inspect the 17 public events per round. Only controlled tests check the private refunds.
+5. Run the local contract tests to inspect authorization, funding, recovery and settlement. The local harness uses cleartext. Run `npm run verify:bsc` for an independent read-only check on chain 97.
 
 ## What remains?
 
-Test the hosted app and publish the four deliverables with owner approval. The simulated credits do not provide real compute. Independent security review, commercial validation and delivery guarantees remain open.
+Publish the X thread, confirm solo registration and submit on HackQuest with owner approval. The simulated credits do not provide real compute. Independent security review, commercial validation and delivery guarantees remain open.
 
-## Submission fields awaiting publication
+## Submission links
 
 | Required link | Status |
 | --- | --- |
-| Public code repository with contracts, frontend and docs | Pending publication |
-| Live app website | Pending authorized hosting |
+| Public code repository with contracts, frontend and docs | [GitHub](https://github.com/AtharvDhiman/tierpact-protocol) |
+| Live app website | [TierPact](https://atharvdhiman.github.io/tierpact-protocol/) |
 | X thread or article | [Draft](THREAD.md) only |
-| Three-minute video pitch | Pending public video URL |
+| Three-minute video pitch | [Watch the captioned video](https://atharvdhiman.github.io/tierpact-protocol/watch/) |
 
 **Separate network evidence.** The [deployment manifest](../deployments/97.json) identifies the contracts and the [testnet factory](https://testnet.bscscan.com/address/0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2). Reconcile this draft against the final evidence before submission.
 

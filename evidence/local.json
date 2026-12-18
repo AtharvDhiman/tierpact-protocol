@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "platform": "Windows x64",
   "node": "22.19.0",
   "npm": "11.6.2",
@@ -58,7 +58,10 @@
     "npm run preflight:bsc": "passed after funding, includes synthetic Zama encryption check",
     "node scripts/browser-proof.mjs": "real input proof obtained without sending a transaction",
     "npm run verify:bsc": "passed, tiers 10 and 8, 17 public event records each",
-    "npm run check:submission": "exit 1, chain evidence replay passed, four public URLs absent",
+    "npm run check:submission": "exit 1, repository, website, video and chain 97 passed. X thread URL missing.",
+    "githubActions": "https://github.com/AtharvDhiman/tierpact-protocol/actions/runs/50303552088",
+    "liveWebsite": "Anonymous mobile Chromium passed calculator, video playback, worker and WASM, rounds, orders and both public receipt views. 17 events per round, verified prices 10 and 8.",
+    "liveVideoSHA256": "bc4bf095044fc464ea857c5840a678c3f389ab035ea0ae7d074622d6b101578c",
     "npm run gas:bsc": "0.1 test BNB received by seller. Three separate 0.005 tBNB allocations confirmed on chain 97.",
     "npm run deploy:bsc -- --write": "tpUSD token and factory deployed",
     "npm run demo:bsc -- --write": "two encrypted showcases settled. Private receipt, payment, redemption and closing balance assertions passed in the Node SDK.",

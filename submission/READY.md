@@ -1,22 +1,20 @@
 # Publication checklist
 
-**Both BSC Testnet rounds verified.** The public tier proofs show 10 and 8 tpUSD. See the [evidence summary](../evidence/README.md). Check [links.json](links.json) for verified public links. The HackQuest entry is pending.
+Three of the four links are live. The X thread and final HackQuest entry are pending. [Public evidence](../evidence/README.md) covers the two settled BSC Testnet rounds. The [link file](links.json) lists the URLs used by the submission check.
 
-| Required public link | Current status | Material available |
+| Deliverable | Public link or status | Review |
 | --- | --- | --- |
-| Code repository | [GitHub](https://github.com/AtharvDhiman/tierpact-protocol) | [Source and instructions](../README.md) |
-| Live website | Pending authorized hosting | [Static upload guide](../docs/hosting.md) |
-| X thread or article | Draft only | [Six posts](THREAD.md) |
-| Three-minute video | Captioned walkthrough, no upload | [Captioned MP4](TierPact-rehearsal.mp4), [voice script](NARRATION.md), [thumbnail](thumbnail.png) |
+| Code | [GitHub](https://github.com/AtharvDhiman/tierpact-protocol) | [Source and instructions](../README.md) |
+| Live app | [TierPact](https://atharvdhiman.github.io/tierpact-protocol/) | [99-credit proof](https://atharvdhiman.github.io/tierpact-protocol/#/verify/0) · [100-credit proof](https://atharvdhiman.github.io/tierpact-protocol/#/verify/1) |
+| X thread or article | Unpublished | [Six posts](THREAD.md) |
+| Three-minute video | [Watch online](https://atharvdhiman.github.io/tierpact-protocol/watch/) | Silent, captioned, 1080p · [Script](NARRATION.md) |
 
-## Owner sequence
+## Solo entry
 
-1. Confirm eligibility, team details and [HackQuest registration](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon). Review terms personally. The advertised cutoff is 15 January 2027, 23:59 UTC.
-2. Review the [deployment manifest](../deployments/97.json) and [public receipts](../evidence/bsc-receipts.json). Run `npm run verify:bsc`. No additional faucet request is needed.
-3. Review the [source verification instructions](../docs/network.md) and the built SPA with its chain 97 manifest. Publish only with authorization. Review the [website](../docs/hosting.md) and repository in fresh anonymous sessions.
-4. Review the [three-minute script](NARRATION.md). The silent cut separates public testnet evidence from local private views. Consider adding human narration and an approved wallet demonstration. Check the final runtime and publish only with approval.
-5. Refresh the [pitch](PITCH.md), [form draft](HACKQUEST.md) and [X draft](THREAD.md) to reflect observed results. Publish the thread or article with real links. Put the four final HTTPS URLs in [links.json](links.json).
-6. Run `npm run check:submission`. It checks anonymous reachability and reruns the chain verifier. A sign-in wall, rerouted URL or blocked request needs manual review. Verify the content and team details personally before submitting the form.
+1. Open [HackQuest](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon), check the registration status, review eligibility and terms, then register if needed. Choose **Zama — Confidential Onchain Finance**. The deadline is **15 January 2027, 23:59 UTC**.
+2. Publish the [six posts](THREAD.md) as one public X thread on the intended account. Copy the link to the first post, check it in a signed-out window and set `x` in [links.json](links.json) to its direct URL.
+3. Run `npm run check:submission` to check the public links and replay both proofs. A sign-in wall or blocked request needs manual review. No additional faucet request or wallet transaction is needed.
+4. Use the [HackQuest form draft](HACKQUEST.md) and [pitch](PITCH.md). Check the four URLs and any account-specific fields, submit the entry with owner approval and save the confirmation.
 
 ## What can be shared for review
 

@@ -18,7 +18,7 @@ Three competing AI startups want a volume rate on compute credits. Their quantit
 
 A startup can negotiate a better compute rate with two rivals. Would it send them a spreadsheet showing how many credits it needs and how much it can afford? TierPact lets each buyer commit both numbers privately.
 
-A seller posts three prices. One eligible credit costs 12 tpUSD, 60 unlock 10, and 100 unlock 8. Buyers encrypt orders with Zama. A Solidity vault checks what the confidential token actually transferred. Only valid, fully funded orders count.
+The vault fixes three prices. One eligible credit costs 12 tpUSD, 60 unlock 10, and 100 unlock 8. Buyers encrypt orders with Zama. A Solidity vault checks what the confidential token actually transferred. Only valid, fully funded orders count.
 
 The vault counts demand three times. A buyer who caps spending at 8 cannot help unlock 10 but can still help unlock 8. In the first example, 99 credits are requested. Two startups buy 75 at 10, while the third gets its 192 deposit back. In a separate example the third buyer requests one more credit. All 100 now qualify at 8. The first two buyers receive refunds totaling 150, and the seller earns 50 more.
 

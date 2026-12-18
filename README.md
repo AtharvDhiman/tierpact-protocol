@@ -2,9 +2,9 @@
 
 **Buy together. Keep budgets private.** Three competing AI startups can pool compute-credit orders without giving a coordinator a spreadsheet of quantities and spending limits.
 
-[Try the 99 → 100 demo locally](#try-the-99--100-demo) · [Watch the captioned walkthrough](submission/TierPact-rehearsal.mp4) · [Inspect evidence](evidence/README.md) · [Public release status](submission/READY.md)
+[Try the 99 → 100 demo](https://atharvdhiman.github.io/tierpact-protocol/) · [Watch the three-minute video](https://atharvdhiman.github.io/tierpact-protocol/watch/) · [Verify a round](https://atharvdhiman.github.io/tierpact-protocol/#/verify) · [Run locally](#try-the-99--100-demo) · [Inspect evidence](evidence/README.md) · [Public release status](submission/READY.md)
 
-**Deployed on BSC Testnet, 17 December 2026.** The [round factory](https://testnet.bscscan.com/address/0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2) uses [TierPact Test USD](https://testnet.bscscan.com/address/0x81F5c8Eb4A2cdE26047d54A465bf86fAD5eB32a7) (tpUSD), a six-decimal confidential test asset. The site runs locally. Open **Verify** to check public activity without a wallet. The interactive lab uses disclosed example orders. Test tokens and vouchers have no monetary value.
+**Deployed on BSC Testnet, 17 December 2026.** The [round factory](https://testnet.bscscan.com/address/0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2) uses [TierPact Test USD](https://testnet.bscscan.com/address/0x81F5c8Eb4A2cdE26047d54A465bf86fAD5eB32a7) (tpUSD), a six-decimal confidential test asset. On the live site, open **Verify** to check public activity without a wallet. The interactive lab uses disclosed example orders. Test tokens and vouchers have no monetary value.
 
 **Testnet results** · [99 requested, tier 10](https://testnet.bscscan.com/tx/0xa44c44952737e03e399b45f69dd382ea45e5bda75c4d2b37b55eacbefa2690e4) · [100 requested, tier 8](https://testnet.bscscan.com/tx/0x94c70440b649811f3e9f7bffddcefec48667ae646f1e12f10b1a349a4814b827) · [Receipt replay](evidence/bsc-verified.json) · [Gas and permissions](evidence/bsc-receipts.json)
 
