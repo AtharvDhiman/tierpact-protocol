@@ -1,4 +1,5 @@
 import { useCallback, useContext, createContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useMatch } from 'react-router-dom'
 import type { TierPact, Provider } from '../../../packages/sdk'
 export const local = import.meta.env.MODE === 'rehearsal'
 export type Client = Pick<TierPact, keyof TierPact> & { skip?: (id: number, until: string) => Promise<void> }
@@ -39,6 +40,7 @@ export function useSession() {
   return value
 }
 export function SessionProvider({ children }: { children: ReactNode }) {
+  const guide = !!useMatch('/verify/guide')
   const [state, set] = useState(initial)
   const key = useRef(0)
   const chosen = useRef(0)
@@ -109,6 +111,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [],
   )
   useEffect(() => {
+    // A fresh guide visit needs no provider. Keep listening for changes to an existing session.
+    if (local || (guide && !attached.current && !authorizing.current)) return
     const w = wallet()
     // An extension can fire accountsChanged synchronously inside eth_requestAccounts.
     // The pending authorization already cleared the previous view and will reread both fields.
@@ -116,7 +120,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       if (!authorizing.current) void open('refresh')
     }
     const disconnect = () => void open('forget')
-    if (local) return
     w?.on?.('accountsChanged', changed)
     w?.on?.('chainChanged', changed)
     w?.on?.('disconnect', disconnect)
@@ -125,6 +128,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       w?.removeListener?.('chainChanged', changed)
       w?.removeListener?.('disconnect', disconnect)
     }
-  }, [open])
+  }, [open, guide])
   return <Context.Provider value={{ ...state, open, isCurrent: current }}>{children}</Context.Provider>
 }

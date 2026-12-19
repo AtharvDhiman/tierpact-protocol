@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { existsSync, readFileSync } from 'node:fs'
-import { parseManifest } from '../../packages/sdk/evidence'
+import { parseManifest, type Round } from '../../packages/sdk/evidence'
 const local = 'http://127.0.0.1:4197'
 const btn = (p: Page, name: string) => p.getByRole('button', { name, exact: true })
 
@@ -105,6 +105,132 @@ test('landing menu and example cards work with reduced motion and no video', asy
   }
   await layout(p)
   expect(clips).toEqual([])
+})
+test('mobile proof guide opens without a wallet or RPC and preserves public receipt links', async ({
+  page: p,
+}) => {
+  const manifests: string[] = []
+  p.on('request', (r) => {
+    if (r.url().endsWith('/deployments/97.json')) manifests.push(r.url())
+  })
+  await p.addInitScript(() => {
+    Object.assign(window, {
+      ethereum: {
+        request: async ({ method }: { method: string }) => {
+          sessionStorage.setItem('wallet-request', method)
+          throw Error('The proof guide should not request a wallet')
+        },
+      },
+    })
+  })
+  await p.setViewportSize({ width: 360, height: 800 })
+  await p.goto('/')
+  await p.getByRole('link', { name: 'Explore the proof', exact: true }).click()
+  await expect(p).toHaveURL('/verify/guide')
+  const evidence = p.getByRole('region', { name: 'Public testnet evidence' })
+  await expect(evidence).toBeVisible()
+  await expect(evidence.locator('a[href="/testing.html"]')).toBeVisible()
+  const report = 'evidence/bsc-verified.json'
+  if (existsSync('deployments/97.json') && existsSync(report)) {
+    const { rounds } = parseManifest(JSON.parse(readFileSync('deployments/97.json', 'utf8')))
+    const verified: { rounds: Round[] } = JSON.parse(readFileSync(report, 'utf8'))
+    for (const id of [0, 1]) {
+      await expect(evidence.locator('a[href="/verify/' + id + '"]')).toBeVisible()
+      const round = verified.rounds.find((r) => r.id === id)
+      const hash = round?.records.find((r) => r.action === 'TierVerified')?.hash
+      expect(rounds.find((r) => r.id === id)?.txs).toContain(hash)
+      await expect(evidence.locator('a[href="https://testnet.bscscan.com/tx/' + hash + '"]')).toBeVisible()
+    }
+  } else {
+    await expect(evidence.locator('a[href^="https://testnet.bscscan.com/tx/"]')).toHaveCount(0)
+  }
+  await layout(p)
+  await p.reload()
+  await expect(evidence).toBeVisible()
+  await btn(p, 'Buyer C').click()
+  await btn(p, '100 credits').click()
+  await layout(p)
+  expect(manifests).toEqual([])
+  expect(await p.evaluate(() => sessionStorage.getItem('wallet-request'))).toBeNull()
+})
+test('guide renders only the selected role’s fields across settlement outcomes', async ({ page: p }) => {
+  const issues = monitor(p)
+  await p.goto('/verify/guide')
+  const fields = p.getByRole('region', { name: 'Visible fields' })
+  const view = (name: string) =>
+    p.getByRole('group', { name: 'View as' }).getByRole('button', { name, exact: true })
+  const example = (name: string) =>
+    p.getByRole('group', { name: 'Example round' }).getByRole('button', { name, exact: true })
+  const refund = fields.getByText('Refund', { exact: true })
+  const proceeds = fields.getByText('Proceeds', { exact: true })
+  await expect(view('Public')).toHaveAttribute('aria-pressed', 'true')
+  await expect(example('99 credits')).toHaveAttribute('aria-pressed', 'true')
+  await expect(fields).toContainText('10 tpUSD')
+  await expect(refund).toHaveCount(0)
+  await expect(proceeds).toHaveCount(0)
+  await view('Buyer C').press('Enter')
+  await expect(refund).toBeVisible()
+  await expect(fields).toContainText('192 tpUSD')
+  await expect(proceeds).toHaveCount(0)
+  await example('100 credits').click()
+  await expect(view('Buyer C')).toHaveAttribute('aria-pressed', 'true')
+  await expect(fields).toContainText('8 tpUSD')
+  await expect(fields).not.toContainText('192 tpUSD')
+  await view('Buyer B').click()
+  await expect(fields).toContainText('70 tpUSD')
+  await view('Buyer A').click()
+  await expect(fields).toContainText('80 tpUSD')
+  await expect(fields).not.toContainText('70 tpUSD')
+  await view('Seller').click()
+  await expect(proceeds).toBeVisible()
+  await expect(fields).toContainText('800 tpUSD')
+  await expect(refund).toHaveCount(0)
+  await expect(fields).not.toContainText('80 tpUSD')
+  await example('No sale').click()
+  await view('Buyer A').click()
+  await expect(fields).toContainText('No sale')
+  await expect(fields).toContainText('400 tpUSD')
+  await expect(proceeds).toHaveCount(0)
+  await view('Public').click()
+  await expect(refund).toHaveCount(0)
+  await expect(fields).not.toContainText('400 tpUSD')
+  expect(issues).toEqual([])
+})
+test('seller comparison separates a volume gain from a loss after delivery costs', async ({ page: p }) => {
+  await p.goto('/verify/guide')
+  await btn(p, 'See testnet proof').click()
+  await expect(p.getByRole('heading', { name: 'Check the public record' })).toBeFocused()
+  const comparison = p.getByRole('region', { name: 'Buyer and seller comparison' })
+  await expect(comparison.locator('dd')).toHaveText(['75 → 100', '−150 tpUSD', '+200 tpUSD', '+50 tpUSD'])
+  await comparison.locator('summary').press('Enter')
+  const cost = comparison.getByRole('slider')
+  const margin = comparison.locator('output')
+  await expect(margin).toContainText('+25 tpUSD')
+  for (let step = 0; step < 5; step++) await cost.press('ArrowRight')
+  await expect(margin).toContainText('overhead 0 tpUSD')
+  await cost.press('End')
+  await expect(margin).toContainText('-50 tpUSD')
+  await cost.press('Home')
+  await expect(margin).toContainText('+50 tpUSD')
+})
+test('no-sale preset returns every deposit until the 60-credit tier is reached', async ({ page: p }) => {
+  await p.setViewportSize({ width: 360, height: 800 })
+  await p.goto('/')
+  const noSale = p.getByRole('group', { name: 'Scenario presets' }).getByRole('button', { name: 'No sale' })
+  await noSale.click()
+  await expect(noSale).toHaveAttribute('aria-pressed', 'true')
+  await expect(p.getByTestId('price')).toHaveText('No deal')
+  await expect(p.getByTestId('requested')).toHaveText('83')
+  await expect(p.getByTestId('seller')).toHaveText('0')
+  await expect(p.getByTestId('refunds')).toHaveText('782')
+  await expect(p.locator('.tp-lab tbody td[data-label="Refund"]')).toHaveText(['400', '190', '192'])
+  await layout(p)
+  await btn(p, 'Increase Buyer B quantity').click()
+  await expect(noSale).toHaveAttribute('aria-pressed', 'false')
+  await expect(p.getByTestId('price')).toHaveText('10')
+  await expect(p.getByTestId('filled')).toHaveText('60')
+  await expect(p.getByTestId('seller')).toHaveText('600')
+  await expect(p.getByTestId('refunds')).toHaveText('192')
 })
 test('hand turns toward the pointer, pauses and switches to the keyed still', async ({ page: p }) => {
   await p.emulateMedia({ reducedMotion: 'no-preference' })

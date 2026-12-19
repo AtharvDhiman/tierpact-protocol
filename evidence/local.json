@@ -11,13 +11,13 @@
   },
   "cleanInstall": "npm ci --no-audit --no-fund",
   "checks": {
-    "npm run check": "Passed in a fresh Windows checkout using the locked dependencies. Includes archived receipt replay, RPC fallback, wallet pause and static report.",
+    "npm run check": "Fresh Windows checkout with the locked dependencies. After one loopback page load failed, all 24 browser tests passed in a full rerun of npm run test:e2e. Other stages passed on the first run. Includes archived receipt replay, RPC fallback, wallet pause and static report.",
     "npm run doctor": "passed",
     "npm run compile": "passed",
     "npm run lint": "passed",
     "npm run typecheck": "passed",
     "npm test": {
-      "passed": 23,
+      "passed": 24,
       "seed": "0x1570aacc",
       "randomCases": 2500,
       "gasAllocationChecks": 5
@@ -27,7 +27,7 @@
     },
     "npm run build": "passed",
     "npm run test:e2e": {
-      "passed": 20,
+      "passed": 24,
       "widths": [
         360,
         390,
@@ -35,12 +35,12 @@
         1440
       ]
     },
-    "additionalLayoutChecks": "Chromium checks cover the interactive hand, reduced-motion still, menu, both pricing cards, public routes, 3D tiers, and light and dark lab controls.",
+    "additionalLayoutChecks": "Additional walkthrough and lab layout checks at widths of 320, 360, 390, 768, 900, 1024, 1280 and 1440 pixels. Chromium checks cover the interactive hand, reduced-motion still, menu, both pricing cards, public routes, 3D tiers, and light and dark lab controls.",
     "npm run build:github": "passed, loopback project site",
-    "npm run test:github": "passed separately, mobile calculator, worker, all 11 receipt links and video playback"
+    "npm run test:github": "passed separately, mobile calculator, hash-routed guide, worker, all 11 receipt links and video playback"
   },
   "localTotals": {
-    "passed": 64,
+    "passed": 69,
     "failed": 0,
     "skipped": 0
   },
@@ -71,7 +71,7 @@
       "links": "submission/links.json"
     },
     "liveWebsite": "https://tierpact-protocol.vercel.app/",
-    "vercelChecks": "19 December 2026. All 38 published files and 8 app routes matched the staged bytes and 5 response security headers. The static test report has 11 transaction links and no scripts. The production hostname pauses wallet access while the URL warning remains unresolved.",
+    "previousVercelChecks": "19 December 2026, before the guide release. All 38 published files and 8 app routes matched the staged bytes and 5 response security headers. The static test report has 11 transaction links and no scripts. The production hostname pauses wallet access while the URL warning remains unresolved.",
     "metaMaskRound2": {
       "network": "BNB Smart Chain Testnet 97",
       "client": "Locally served production build with two test accounts",
@@ -88,8 +88,8 @@
     "npm run deploy:bsc -- --write": "tpUSD token and factory deployed",
     "npm run demo:bsc -- --write": "two encrypted showcases settled. Private receipt, payment, redemption and closing balance assertions passed in the Node SDK.",
     "npm run report:bsc": "passed via https://bsc-testnet.bnbchain.org, 434 current permission checks, 44 project receipts",
-    "previousPublishedBuildChecks": "passed for aae1a855ba958bda784a42b6c45eb67b06f2533c",
-    "previousGitHubActions": "https://github.com/AtharvDhiman/tierpact-protocol/actions/runs/50328664348"
+    "previousPublishedBuildChecks": "passed for 6b83adb48afa3d936f3c2fc69e21dca1ab042daf",
+    "previousGitHubActions": "https://github.com/AtharvDhiman/tierpact-protocol/actions/runs/50460664182"
   },
   "spendINR": 0,
   "publicTransactions": 44,

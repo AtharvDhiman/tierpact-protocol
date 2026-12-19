@@ -26,7 +26,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { reference, showcase } from '../../../packages/core/index'
+import { reference, showcase, type Example } from '../../../packages/core/index'
 import Landing from './Landing'
 import Flow, { Coin } from './Flow'
 import { ModelCanvas, useRotation } from './ModelCanvas'
@@ -41,14 +41,14 @@ const prices = [12n, 10n, 8n] as const
 const thresholds = [1n, 60n, 100n] as const
 const amounts = new Intl.NumberFormat('en-US')
 const money = (value?: bigint) => (value === undefined ? '–' : amounts.format(value))
-const preset = (size: 99 | 100) => showcase(size).map(({ q, m }) => ({ q: String(q), m }))
+const preset = (size: Example) => showcase(size).map(({ q, m }) => ({ q: String(q), m }))
 type Row = ReturnType<typeof preset>[number]
 type Outcome = ReturnType<typeof reference>
 const isValid = (value: string) => /^(?:[1-9]\d?|100)$/.test(value)
 const disclosure = 'Illustrative orders · no blockchain writes'
 const countFilled = (result?: Outcome) => result?.receipts.reduce((total, r) => total + r.qty, 0n)
 
-function matches(rows: Row[], size: 99 | 100) {
+function matches(rows: Row[], size: Example) {
   return preset(size).every(({ q, m }, i) => q === rows[i]?.q && m === rows[i]?.m)
 }
 
@@ -701,6 +701,9 @@ export default function Explore({ theme }: { theme: ReactNode }) {
                 </button>
                 <button type="button" onClick={() => setRows(preset(100))} aria-pressed={at100}>
                   100 credits
+                </button>
+                <button type="button" onClick={() => setRows(preset('no-sale'))} aria-pressed={matches(rows, 'no-sale')}>
+                  No sale
                 </button>
               </div>
               <button type="button" className="tp-reset" onClick={() => setRows(preset(99))}>

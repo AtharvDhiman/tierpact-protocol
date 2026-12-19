@@ -2,6 +2,12 @@
 
 **Buy together. Keep budgets private.** Three competing AI startups can pool compute-credit orders without giving a coordinator a spreadsheet of quantities and spending limits.
 
+**[Explore the proof without a wallet](https://atharvdhiman.github.io/tierpact-protocol/#/verify/guide)** · [Vercel walkthrough](https://tierpact-protocol.vercel.app/verify/guide) · [Screenshot](submission/screenshots/guide.png)
+
+1. Select **Buyer C**. At 99 credits the 8 tpUSD tier falls one credit short. C can reclaim all 192 tpUSD.
+2. Select **100 credits**. C buys 25, the price falls from 10 to 8 and A and B spend 150 less together. Switch to **Seller** to see why the seller receives 50 more. Try **No sale** for a full refund.
+3. Select **See testnet proof**. Open either BscScan transaction or replay its public history. The two vaults prove their prices. The orders and role views in this walkthrough are disclosed examples.
+
 [Try the 99 → 100 demo](https://tierpact-protocol.vercel.app/) · [GitHub Pages mirror](https://atharvdhiman.github.io/tierpact-protocol/) · [Watch the three-minute video](https://atharvdhiman.github.io/tierpact-protocol/watch/) · [Verify a round](https://tierpact-protocol.vercel.app/verify) · [Read the X thread](https://x.com/zordan_gam28004/status/2133920708283785502) · [Run locally](#try-the-99--100-demo) · [Inspect evidence](evidence/README.md) · [Public release status](submission/READY.md)
 
 [TierPact on HackQuest](https://www.hackquest.io/projects/TierPact) · Submitted solo to the BNB Privacy Hackathon on 18 December 2026 in **Zama — Confidential Onchain Finance**. [Submission details and gallery](submission/READY.md#solo-entry)
@@ -24,6 +30,8 @@ At 99 requested credits, only 75 are willing to pay 10. Buyer C will pay at most
 | --- | --- | ---: | ---: | ---: | ---: |
 | 99 · Buyer C | 24 at 8 | 192 | 0 | 0 | 192 |
 | 100 · Buyer A | 40 at 10 | 400 | 40 | 320 | 80 |
+
+The seller delivers 25 extra credits for 50 extra tpUSD. At a delivery cost of 2 per credit the extra revenue just covers that cost. Use the seller calculator in the walkthrough to change the assumption. The [proposed pilot](docs/pilot.md) tests willingness to share orders and the seller's break-even point. The [production plan](docs/production.md) covers release criteria and what to do if settlement stalls. No customer study has been run.
 
 ![TierPact landing page with 99- and 100-credit examples](submission/screenshots/landing.png)
 
@@ -68,7 +76,7 @@ npx playwright install chromium
 npm run check
 ```
 
-The integrated command checks the environment, compiles with locked solc-js, generates ABIs, lints, typechecks, runs pricing and network tests, deploys the local protocol in memory, builds the SPA and tests it in Chromium. **64 local tests passed** on Windows, including 2,500 seeded pricing comparisons and two browser-to-contract paths. See [the full commands](docs/testing.md), [results](evidence/local.json) and [computation measurements](evidence/contracts.json).
+The integrated command checks the environment, compiles with locked solc-js, generates ABIs, lints, typechecks, runs pricing and network tests, deploys the local protocol in memory, builds the SPA and tests it in Chromium. **69 local tests passed** on Windows, including 2,500 seeded pricing comparisons and two browser-to-contract paths. See [the full commands](docs/testing.md), [results](evidence/local.json) and [computation measurements](evidence/contracts.json).
 
 | Component | Responsibility |
 | --- | --- |

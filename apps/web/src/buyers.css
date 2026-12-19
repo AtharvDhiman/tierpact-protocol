@@ -59,6 +59,7 @@
 }
 .explore .tp-controls {
   gap: 18px;
+  flex-wrap: wrap;
   flex-shrink: 0;
 }
 .explore .tp-controls > div {
@@ -531,6 +532,9 @@
   }
 }
 @container buyers (width < 340px) {
+  .explore .tp-controls [aria-pressed] {
+    padding-inline: 6px;
+  }
   .explore .tp-controls button {
     font-size: 12px;
     gap: 4px;

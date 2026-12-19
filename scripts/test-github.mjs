@@ -47,6 +47,18 @@ try {
     if (r.status() >= 400) errors.push(new URL(r.url()).pathname)
   })
   await p.goto(url)
+  await p.getByRole('link', { name: 'Explore the proof' }).click()
+  assert.equal(p.url(), url + '#/verify/guide')
+  await p.reload()
+  await p.getByRole('button', { name: 'Buyer C', exact: true }).click()
+  await p.getByRole('region', { name: 'Visible fields' }).getByText('192 tpUSD').waitFor()
+  assert.equal(requestedManifest, false, 'Guide must not fetch a deployment')
+  assert.equal(await p.locator('.guide-report a').getAttribute('href'), base + 'testing.html')
+  if (deployed && existsSync('evidence/bsc-verified.json')) {
+    assert.equal(await p.locator('.guide-record a[href="#/verify/1"]').count(), 1)
+  }
+  assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await p.goto(url)
   await p.getByText('Try 99 → 100').click()
   assert.equal(await p.getByTestId('price').textContent(), '8')
   assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))

@@ -19,9 +19,9 @@ On a minimal Linux runner use `npx playwright install --with-deps chromium` for 
 | `npm run build` | Static web app, bundled notices, content scanning, asset hashes and per-file size checks |
 | `npm run preview -- --port 4189` | Serve the production app locally |
 | `npm run lint` and `npm run typecheck` | Biome and strict TypeScript. Compile first on a fresh checkout. |
-| `npm test` | Pricing and SDK tests. Compile first. |
+| `npm test` | Pricing, SDK and public proof indexing tests. Compile first. |
 | `npm run test:contracts` | Actual vault bytecode under the Zama cleartext test host |
-| `npm run test:e2e` | Playwright against a built preview and separate temporary rehearsal, using ports 4196 and 4197 |
+| `npm run test:e2e` | Playwright against a built preview and separate temporary rehearsal, using ports 4196 and 4197. Includes wallet-free guide navigation, role visibility, seller costs, no-sale refunds and recovery. |
 | `npm run check` | All local gates in order. Network writes are absent. |
 | `npm run build:github` and `npm run test:github` | Optional static project site, replay page, mobile and browser checks on port 4296. No publication. |
 | `npm run gas:bsc` | [Read-only seller quote](gas.md) including top-ups for the three dedicated test buyers on chain 97 |

@@ -271,9 +271,9 @@ export default function Landing({ paused, pause, select }: Props) {
             <button className="fh-button fh-primary" type="button" onClick={() => jumpTo('lab')}>
               Try the demo
             </button>
-            <button className="fh-button" type="button" onClick={() => jumpTo('about')}>
-              How it works
-            </button>
+            <Link className="fh-button" to="/verify/guide">
+              Explore the proof <ArrowUpRight size="1.1em" aria-hidden="true" />
+            </Link>
           </div>
         </div>
         <div className="fh-hand">
@@ -286,14 +286,13 @@ export default function Landing({ paused, pause, select }: Props) {
           />
         </div>
         <div className="fh-info">
-          <span>
-            <Asterisk /> /Info/
-          </span>
+          <button type="button" onClick={() => jumpTo('about')}>
+            <Asterisk /> How it works
+          </button>
           <p>
-            TierPact combines private orders into one group purchase.{' '}
+            Three AI startups want a volume discount.{' '}
             <span>
-              Each buyer sets a limit. If the group unlocks a lower rate, the difference goes back to the
-              buyer.
+              TierPact pools their orders without asking rivals to share budgets in a spreadsheet.
             </span>
           </p>
         </div>

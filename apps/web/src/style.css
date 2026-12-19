@@ -84,13 +84,14 @@ input {
 .skip {
   position: fixed;
   left: 1rem;
-  top: -20rem;
+  top: 1rem;
+  clip-path: inset(50%);
   z-index: 20;
   background: var(--surface);
   padding: 10px;
 }
 .skip:focus {
-  top: 1rem;
+  clip-path: none;
 }
 .wrap {
   width: min(1240px, calc(100% - 80px));

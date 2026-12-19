@@ -1,5 +1,7 @@
 # Publication and submission record
 
+The live website now includes a [wallet-free walkthrough](https://atharvdhiman.github.io/tierpact-protocol/#/verify/guide) with the two price proofs, sample role views, a no-sale example and seller costs. The [desktop](screenshots/guide.png) and [mobile](screenshots/mobile-guide.png) screenshots and the [pilot plan](../docs/pilot.md) supplement the original submission. The gallery and demo below record the files actually uploaded.
+
 HackQuest confirmed [TierPact](https://www.hackquest.io/projects/TierPact) as a solo submission to the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) on 18 December 2026 at 21:21 IST. [Public evidence](../evidence/README.md) covers two scripted BSC Testnet rounds and a separate [MetaMask test](../evidence/metamask-round-2.md). The [link file](links.json) lists the URLs used by the submission check.
 
 | Deliverable | Public link or status | Review |

@@ -303,12 +303,25 @@ async function publicShots(browser) {
 async function gallery(browser) {
   const shot = await browser.newPage({ viewport: { width: 1440, height: 1080 }, reducedMotion: 'reduce' })
   shot.setDefaultTimeout(90000)
-  const save = async (file) => {
+  const save = async (file, fullPage = false) => {
     await shot.evaluate(() => document.fonts.ready)
-    await shot.screenshot({ path: dir + '/' + file + '.png' })
+    await shot.screenshot({ path: dir + '/' + file + '.png', fullPage })
   }
   if (publicCut) {
     const entry = read(manifest).rounds.find((r) => r.scenario === 100)
+    await shot.goto(preview + '/verify/guide')
+    await shot.getByRole('button', { name: 'Buyer C', exact: true }).click()
+    await shot.getByText('192 tpUSD', { exact: true }).waitFor()
+    await save('guide', true)
+    await shot.setViewportSize({ width: 390, height: 844 })
+    await shot.getByRole('button', { name: '100 credits', exact: true }).click()
+    await shot.getByRole('button', { name: 'Buyer A', exact: true }).click()
+    await shot.locator('.guide summary').click()
+    await shot.getByRole('slider').press('End')
+    await shot.getByRole('slider').blur()
+    await shot.evaluate(() => window.scrollTo(0, 0))
+    await save('mobile-guide', true)
+    await shot.setViewportSize({ width: 1440, height: 1080 })
     await shot.goto(preview + '/verify')
     await shot.getByText('Verified tier', { exact: true }).first().waitFor()
     await shot.getByText('8 tpUSD', { exact: true }).first().waitFor()

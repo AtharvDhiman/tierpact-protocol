@@ -6,11 +6,13 @@ export type Order = Readonly<{
   actual?: bigint
 }>
 
-export function showcase(requested: 99 | 100): Order[] {
+export type Example = 99 | 100 | 'no-sale'
+
+export function showcase(requested: Example): Order[] {
   return [
     { q: 40n, m: 10n },
-    { q: 35n, m: 10n },
-    { q: requested === 99 ? 24n : 25n, m: 8n },
+    { q: requested === 'no-sale' ? 19n : 35n, m: 10n },
+    { q: requested === 100 ? 25n : 24n, m: 8n },
   ]
 }
 

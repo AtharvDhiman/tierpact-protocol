@@ -1,12 +1,13 @@
 import { LandingNav } from './Landing'
 import { createRoot } from 'react-dom/client'
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { BrowserRouter, HashRouter, NavLink, Link, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, HashRouter, NavLink, Link, Route, Routes, useLocation, useMatch } from 'react-router-dom'
 import { Wallet, ArrowUpRight, LogOut, Sun, Moon } from 'lucide-react'
 import { SessionProvider, local, roles, short, useSession, walletPaused } from './session'
 import './style.css'
 import Explore from './Explore'
 const Desk = lazy(() => import('./Desk'))
+const Guide = lazy(() => import('./Guide'))
 const onProjectSite = import.meta.env.MODE === 'github'
 const Router = onProjectSite ? HashRouter : BrowserRouter
 function readTheme() {
@@ -39,6 +40,7 @@ function ThemeControl() {
 }
 function App() {
   const { pathname } = useLocation()
+  const guide = !!useMatch('/verify/guide')
   const { addr, role, open, loading, wrong, epoch, error } = useSession()
   const account = walletPaused ? (
     <a className="wallet" href={import.meta.env.BASE_URL + 'testing.html'} title="MetaMask flagged this site. Read the test report.">
@@ -72,8 +74,8 @@ function App() {
   )
   useEffect(() => {
     window.scrollTo(0, 0)
-    if (pathname !== '/' && !epoch) void open()
-  }, [pathname, open, epoch])
+    if (pathname !== '/' && !guide && !epoch) void open()
+  }, [pathname, open, epoch, guide])
   return (
     <>
       <a
@@ -122,7 +124,7 @@ function App() {
                 </Link>
               )}
               <ThemeControl />
-              {account}
+              {(!guide || addr || walletPaused) && account}
             </div>
           </div>
         </header>
@@ -131,6 +133,7 @@ function App() {
         <Suspense fallback={<p className="wrap">Opening public records…</p>}>
           <Routes>
             <Route path="/" element={<Explore theme={<ThemeControl />} />} />
+            <Route path="/verify/guide" element={<Guide />} />
             {['/rounds', '/orders', '/verify', '/rounds/:id', '/verify/:id'].map((path) => (
               <Route path={path} key={path} element={<Desk key={epoch + pathname} />} />
             ))}
