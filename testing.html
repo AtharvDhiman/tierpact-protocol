@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TierPact · MetaMask round 2 test report</title>
+<link rel="icon" href="./brand.svg">
+<style>
+@font-face{font-family:InterTight;src:url(./finance/intertight.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:JetBrains;src:url(./finance/jetbrainsmono.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 75% 620px at 90% 0,#5d2c20,transparent),#281513;color:#f7eddf;font:17px/1.55 InterTight,sans-serif}
+main{width:min(1100px,90%);margin:auto;padding:28px 0 60px}
+header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:16px 28px}
+header,footer{justify-content:space-between;font-size:15px}
+header{border-bottom:1px solid #694338;padding-bottom:22px}
+a{color:#ffc18d;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#fff}a:focus-visible{outline:2px solid #ffd499;outline-offset:4px}
+.brand{display:flex;align-items:center;gap:10px;font-size:26px;letter-spacing:-.06em;color:inherit;text-decoration:none}
+.eyebrow,th,dt::before,footer span{font:12px/1.6 JetBrains,monospace;letter-spacing:.08em;text-transform:uppercase;color:#efbc8b}
+.eyebrow{margin-top:clamp(34px,6vw,76px)}
+h1,h2{font-weight:450;letter-spacing:-.055em;line-height:1.08}
+h1{font-size:clamp(40px,7vw,84px);margin:12px 0 20px}
+h2{font-size:clamp(31px,4vw,46px);margin:56px 0 18px}
+p{max-width:78ch;color:#dcc8bb;margin:12px 0}strong{color:#fff0dc;font-weight:600}
+aside{padding:18px 22px;background:#48251d;border-left:3px solid #ffb379;border-radius:0 6px 6px 0;margin:24px 0;color:#f7dfcb}
+aside strong{color:#ffc18d}nav{font-size:16px}
+dl{counter-reset:check;margin:0}
+dl div{display:grid;grid-template-columns:minmax(235px,30%) 1fr;gap:6px 24px;border-top:1px solid #5a3831;padding:18px 0}
+dt{font-weight:600}dt::before{counter-increment:check;content:counter(check,decimal-leading-zero);margin-right:14px}
+dd{margin:0;color:#dcc8bb}
+table{width:100%;border-collapse:collapse;margin:18px 0 26px;text-align:left;font-size:15px}
+th,td{padding:14px 12px;border-bottom:1px solid #5a3831}
+td:first-child,td:last-child{font:14px/1.6 JetBrains,monospace}
+th:last-child,td:last-child{text-align:right}td:nth-child(4){color:#dcc8bb}
+tbody tr:hover{background:#49261e}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid #694338}
+@media(max-width:930px){
+  table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tr{display:block;padding:13px 0;border-top:1px solid #694338}
+  td,td:last-child{display:grid;grid-template-columns:100px 1fr;gap:10px;text-align:left;border:none;padding:3px 0;overflow-wrap:anywhere}
+  td::before{content:attr(data-label);font:12px/1.8 JetBrains,monospace;color:#efbc8b}
+}
+@media(max-width:650px){dl div{grid-template-columns:1fr}aside{padding:14px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="brand" href="./"><img width="36" height="36" src="./brand.svg" alt="">tierpact.</a>
+  <a href="https://github.com/AtharvDhiman/tierpact-protocol/blob/main/evidence/metamask-round-2.md">View report on GitHub ↗</a>
+</header>
+<div class="eyebrow">Test report &nbsp; / &nbsp; 18 December 2026</div>
+<h1>MetaMask round 2</h1>
+<p><strong>Passed on BNB Smart Chain Testnet, chain 97.</strong> On 18 December 2026, two dedicated test accounts used MetaMask in Chrome with a locally served production build. The <a href="https://testnet.bscscan.com/address/0x9A3707f2A5a3Be2017f332A10C8BCA0ac405FAdF">round vault</a> used the original deployed factory, test token and Zama testnet services. The user reviewed the wallet requests. The order deadline was 18:17:40 UTC.</p>
+<aside aria-label="Wallet safety"><strong>Public site warning.</strong> MetaMask flagged the Vercel origin during a connection request. We cancelled that connection. This test covers the local build and live testnet contracts. It does not clear the warning. Keep the Vercel site disconnected pending review.</aside>
+<nav aria-label="Report sections">
+  <a href="#results">7 checks</a>
+  <a href="#receipts">11 confirmed transactions</a>
+  <a href="#scope">Verification scope</a>
+</nav>
+<h2 id="results">Results</h2>
+<dl>
+<div><dt>Order</dt><dd>One encrypted order recorded. The buyer's authorized receipt confirmed full escrow.</dd></div>
+<div><dt>Access</dt><dd>The temporary token operator permission expired. The private receipt locked automatically.</dd></div>
+<div><dt>Settlement</dt><dd>The round reached Ready, with one of one slots allocated. The contract verified a public price of 10 tpUSD per credit.</dd></div>
+<div><dt>Refund and proceeds</dt><dd>Each test account received its expected payout and had zero outstanding in its authorized receipt. The token events pointed to the intended recipients.</dd></div>
+<div><dt>Redemption</dt><dd>The buyer and seller independently read the same successful first spend. The buyer had one fewer usable credit.</dd></div>
+<div><dt>Merchant check-in</dt><dd>Attempt 1 was marked once. The app showed “Already checked in” and no repeat button. The local demonstration counted 9,592 primes through 100,000, matching an independent trial division calculation.</dd></div>
+<div><dt>Public view</dt><dd>A wallet-free browser displayed the public events without private receipt values. The app shows only a recent window for new rounds. The links below preserve the full run.</dd></div>
+</dl>
+<h2 id="receipts">Confirmed transactions</h2>
+<p>Select a block number to inspect the transaction on BscScan Testnet.</p>
+<table aria-labelledby="receipts">
+<thead><tr><th scope="col">Block</th><th scope="col">Sender</th><th scope="col">Method</th><th scope="col">Events</th><th scope="col">Gas in tBNB</th></tr></thead>
+<tbody>
+<tr><td data-label="Block"><a href="https://testnet.bscscan.com/tx/0xba14d9beca02b0c9323c32d34fb7950a475565ab4bf3a463b1754d46f7dea1ee">149236112</a></td><td data-label="Sender">Seller</td><td data-label="Method">createRound</td><td data-label="Events">RoundCreated</td><td data-label="Gas in tBNB">0.0002547901</td></tr>
+<tr><td data-label="Block"><a href="https://testnet.bscscan.com/tx/0xefaf84ec6eaec00bd931f723b65187f6e00abcf25d77f9d1165d714f7edf1e5b">149236992</a></td><td data-label="Sender">Buyer</td><td data-label="Method">claim</td><td data-label="Events">ConfidentialTransfer</td><td data-label="Gas in tBNB">0.0000377924</td></tr>
+<tr><td data-label="Block"><a href="https://testnet.bscscan.com/tx/0x5bd66229d0753069fcad23058e8a6684840b1d06ec3fdc4fa60c537b1e7382cf">149237316</a></td><td data-label="Sender">Buyer</td><td data-label="Method">setOperator</td><td data-label="Events">OperatorSet</td><td data-label="Gas in tBNB">0.0000046324</td></tr>
+<tr><td data-label="Block"><a href="https://testnet.bscscan.com/tx/0x846284989a57d57153d9abb499ba4ffeb5501a3a6cea0e705cecec01aa7ef6b7">149237447</a></td><td data-label="Sender">Buyer</td><td data-label="Method">submitOrder</td><td data-label="Events">OrderRecorded</td><td data-label="Gas in tBNB">0.0001593466</td></tr>
+<tr><td data-label="Block"><a href="https://testnet.bscscan.com/tx/0x1870fd5e387242221977ed920d3e3c58afc12ab9de4c10fa9b7e55fcbfaff8f3">149240331</a></td><td data-label="Sender">Buyer</td><td data-label="Method">advance</td><td data-label="Events">PriceFrozen</td><td data-label="Gas in tBNB">0.0000294171</td></tr>
+<tr><td data-label="Block"><a href="https://testnet.bscscan.com/tx/0xa335df9129a5fd4c4c9f002f6abffde2a09fcc889605901d50f7e3f8b06e3413">149240691</a></td><td data-label="Sender">Buyer</td><td data-label="Method">advance</td><td data-label="Events">Allocated, Ready</td><td data-label="Gas in tBNB">0.0000884742</td></tr>
+<tr><td data-label="Block"><a href="https://testnet.bscscan.com/tx/0xb177e50dc555812c3dbfffa8face26d2ed527e88cf740c3a8b894c6c80584d63">149240984</a></td><td data-label="Sender">Buyer</td><td data-label="Method">publishTier</td><td data-label="Events">PublicDecryptionVerified, TierVerified</td><td data-label="Gas in tBNB">0.0000390849</td></tr>
+<tr><td data-label="Block"><a href="https://testnet.bscscan.com/tx/0xa97f0701e3d689cf8e8206d63a678babe62df9b931eee77b765da12455648781">149241142</a></td><td data-label="Sender">Buyer</td><td data-label="Method">withdrawRefund</td><td data-label="Events">RefundSent</td><td data-label="Gas in tBNB">0.0000480845</td></tr>
+<tr><td data-label="Block"><a href="https://testnet.bscscan.com/tx/0x9710cc0890ae4dc1d8d1d3f9fd937e9e373c8cc1bd880eafb061efc7693d78cd">149241217</a></td><td data-label="Sender">Buyer</td><td data-label="Method">redeemOne</td><td data-label="Events">Redeemed</td><td data-label="Gas in tBNB">0.0000306214</td></tr>
+<tr><td data-label="Block"><a href="https://testnet.bscscan.com/tx/0x99d0f58de76d185be814c02ee274e22d5e1437b16024b86bd6db1e6fedcab51b">149241485</a></td><td data-label="Sender">Seller</td><td data-label="Method">withdrawProceeds</td><td data-label="Events">ProceedsSent</td><td data-label="Gas in tBNB">0.0000502191</td></tr>
+<tr><td data-label="Block"><a href="https://testnet.bscscan.com/tx/0xa8883152f136bfcffb12fbbae3917e842e04a03ce1b5193a4d52d14f05467453">149241672</a></td><td data-label="Sender">Seller</td><td data-label="Method">fulfill</td><td data-label="Events">CheckedIn</td><td data-label="Gas in tBNB">0.0000050472</td></tr>
+</tbody>
+</table>
+<p>The 11 calls cost <strong>0.0007475099 tBNB</strong> in total. Seller gas was 0.0003100564 tBNB and buyer gas was 0.0004374535 tBNB. The initial two testnet funding transfers cost an additional 0.0000042 tBNB. These figures are separate from the 44 transactions in the <a href="https://github.com/AtharvDhiman/tierpact-protocol/blob/main/evidence/bsc-receipts.json">two original showcase rounds</a>.</p>
+<h2 id="scope">Verification scope</h2>
+<p>Each receipt was checked against its canonical block and target contract. Each transaction had zero native transfer value. A second endpoint confirmed the final state at block 149241903, including the checked-in flag, a single redemption attempt and the expired operator permission. The test accounts' remaining balances plus their gas charges matched their original funding.</p>
+<p>Public receipts prove that the calls ran. Private payout amounts and successful spends required separately authorized reads. The report omits decrypted receipt values and signatures. The compute job runs locally in the browser.</p>
+<footer><span>Read only · No wallet required</span><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>
