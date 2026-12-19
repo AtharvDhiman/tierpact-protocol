@@ -46,10 +46,10 @@
     "encrypted-types": "0.0.4",
     "ethers": "6.17.0",
     "lucide-react": "0.577.0",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "react-router-dom": "7.13.1",
-    "viem": "2.47.5"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.8",
+    "viem": "2.58.14"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.4",
@@ -61,11 +61,11 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "5.1.4",
     "chai": "4.5.0",
-    "fflate": "0.8.2",
+    "fflate": "0.8.4",
     "hardhat": "2.29.2",
     "solc": "0.8.30",
-    "tsx": "4.21.0",
+    "tsx": "4.23.16",
     "typescript": "5.9.3",
-    "vite": "7.3.1"
+    "vite": "7.3.8"
   }
 }

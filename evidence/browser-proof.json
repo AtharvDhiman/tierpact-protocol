@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-18T13:15:46.664Z",
+  "checkedAt": "2026-12-19T05:38:09.963Z",
   "browser": "Chromium 145.0.7632.6",
   "worker": "required",
   "success": true,
   "chainId": 97,
-  "block": 149199854,
+  "block": 149330575,
   "handles": 2,
   "proofBytes": 262,
-  "ms": 23313,
+  "ms": 29610,
   "writes": 0
 }

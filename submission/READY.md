@@ -15,6 +15,8 @@ HackQuest confirmed [TierPact](https://www.hackquest.io/projects/TierPact) as a 
 
 The [project page](https://www.hackquest.io/projects/TierPact) was updated before submission. The four URLs above match the final form. The [logo](gallery/logo.png) and four 1280 × 720 gallery images are archived here in upload order.
 
+On 19 December 2026 the saved project page showed **100 Info Complete** and **Submitted to BNB Privacy Hackathon**. HackQuest confirmed the progress and deployment updates synced to the active hackathon. The percentage measures form completion. The organizers decide prizes separately.
+
 ## Updated HackQuest demo
 
 On 18 December 2026 the HackQuest project editor confirmed that the revised **Demo Video** synced to the active hackathon. The public [TierPact project](https://www.hackquest.io/projects/TierPact) now serves the [1080p video with English female narration and captions](https://assets.hackquest.io/hackathons/projects/demoVideo/DjVsP1Q0dgFa5WfxgbTE8.mp4). It runs 2 minutes 45 seconds and uses a synthetic voice. The earlier three-minute GitHub Pages walkthrough remains available at the separate submission link above.
