@@ -32,12 +32,14 @@ export type Round = {
   records: PublicRecord[]
 }
 export type Deployment = { address: string; codeHash: string; block: number; hash: string; url: string }
-export type Campaign = Deployment & {
+export type ReceiptArchive = Deployment & {
   id: number
   deadline: number
   product: string
-  seller: string
   txs: string[]
+}
+export type Campaign = ReceiptArchive & {
+  seller: string
   scenario?: 99 | 100
 }
 export type Manifest = {
@@ -49,6 +51,8 @@ export type Manifest = {
   factory: Deployment
   provenance: string
   rounds: Campaign[]
+  // Independent wallet runs are separate from the two scripted campaigns and their accounting.
+  receiptArchives?: ReceiptArchive[]
 }
 
 export function parseManifest(input: unknown): Manifest {
@@ -56,10 +60,13 @@ export function parseManifest(input: unknown): Manifest {
   const m = input as Manifest
   checkNetwork(m.chainId)
   insist(
-    m.version === 1 && m.abi === 'tierpact-v1' && Array.isArray(m.rounds) && m.rounds.length <= 1000,
+    m.version === 1 && m.abi === 'tierpact-v1' && Array.isArray(m.rounds) &&
+      (m.receiptArchives === undefined || Array.isArray(m.receiptArchives)) &&
+      m.rounds.length + (m.receiptArchives?.length ?? 0) <= 1000,
     'Unsupported deployment manifest.',
   )
-  for (const d of [m.token, m.factory, ...m.rounds]) {
+  const listed = [...m.rounds, ...(m.receiptArchives ?? [])]
+  for (const d of [m.token, m.factory, ...listed]) {
     insist(
       d &&
         isAddress(d.address) &&
@@ -70,16 +77,20 @@ export function parseManifest(input: unknown): Manifest {
       'Invalid contract provenance.',
     )
   }
-  for (const r of m.rounds) {
+  for (const r of listed) {
     insist(
+      Number.isSafeInteger(r.id) && r.id >= 0 &&
+      Number.isSafeInteger(r.deadline) && r.deadline > 0 &&
+      typeof r.product === 'string' &&
       Array.isArray(r.txs) &&
         r.txs.length <= 100 &&
         r.txs.every((h) => isHexString(h, 32)) &&
-        new Set(r.txs).size === r.txs.length,
+      new Set([r.hash, ...r.txs].map((hash) => hash.toLowerCase())).size === r.txs.length + 1,
       'Invalid public receipt list.',
     )
   }
-  insist(new Set(m.rounds.map((r) => r.id)).size === m.rounds.length, 'Duplicate round ID.')
+  insist(new Set(listed.map((r) => r.id)).size === listed.length, 'Duplicate round ID.')
+  insist(m.rounds.every((r) => isAddress(r.seller)), 'Invalid campaign seller.')
   return m
 }
 
@@ -160,8 +171,12 @@ async function recentLogs(rpc: JsonRpcProvider, filter: { address: string; fromB
   }
 }
 
+export function listedRound(m: Manifest, id: number) {
+  return m.rounds.find((r) => r.id === id) ?? m.receiptArchives?.find((r) => r.id === id)
+}
+
 export async function replay(rpc: JsonRpcProvider, m: Manifest, round: Round) {
-  const known = m.rounds.find((r) => r.id === round.id)
+  const known = listedRound(m, round.id)
   if (!known) {
     // Newly launched wallet rounds need no registry file. Query a bounded recent
     // interval to avoid an expensive chain-wide log scan on a public endpoint.
@@ -171,14 +186,15 @@ export async function replay(rpc: JsonRpcProvider, m: Manifest, round: Round) {
   }
   insist(
     same(known.address, round.address) &&
-      same(known.seller, round.seller) &&
+      (!('seller' in known) || (typeof known.seller === 'string' && same(known.seller, round.seller))) &&
       known.product === round.product &&
       known.deadline === round.deadline,
     'Round differs from the recorded terms.',
   )
   const [receipt, block] = await Promise.all([rpc.getTransactionReceipt(known.hash), rpc.getBlock(known.block)])
   insist(
-    receipt?.status === 1 && block && receipt.blockNumber === known.block && receipt.blockHash === block.hash,
+    receipt?.status === 1 && block && receipt.blockNumber === known.block && receipt.blockHash === block.hash &&
+      known.block <= round.block && receipt.hash.toLowerCase() === known.hash.toLowerCase(),
     'Round creation unconfirmed.',
   )
   const event = events(receipt, m.factory.address, factoryInterface).find(
@@ -191,7 +207,7 @@ export async function replay(rpc: JsonRpcProvider, m: Manifest, round: Round) {
       Number(event.args.deadline) === round.deadline,
     'Factory creation event mismatch.',
   )
-  const records = await verifyEvents(rpc, round, known.txs)
+  const records = await verifyEvents(rpc, round, known.txs, known.block)
   return [
     {
       action: 'RoundCreated',
@@ -211,7 +227,8 @@ async function verifyEvents(rpc: JsonRpcProvider, round: Round, hashes: string[]
     hashes.map(async (hash) => {
       const receipt = await rpc.getTransactionReceipt(hash)
       insist(
-        receipt?.status === 1 && receipt.blockNumber >= fromBlock && receipt.blockNumber <= round.block,
+        receipt?.status === 1 && receipt.hash.toLowerCase() === hash.toLowerCase() &&
+          receipt.blockNumber >= fromBlock && receipt.blockNumber <= round.block,
         'Unconfirmed round transaction.',
       )
       const block = await rpc.getBlock(receipt.blockNumber)

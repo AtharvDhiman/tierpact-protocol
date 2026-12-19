@@ -11,13 +11,13 @@
   },
   "cleanInstall": "npm ci --no-audit --no-fund",
   "checks": {
-    "npm run check": "passed locally with the locked dependencies, including the SDK log fallback, wallet pause and static test report",
+    "npm run check": "Passed in a fresh Windows checkout using the locked dependencies. Includes archived receipt replay, RPC fallback, wallet pause and static report.",
     "npm run doctor": "passed",
     "npm run compile": "passed",
     "npm run lint": "passed",
     "npm run typecheck": "passed",
     "npm test": {
-      "passed": 21,
+      "passed": 23,
       "seed": "0x1570aacc",
       "randomCases": 2500,
       "gasAllocationChecks": 5
@@ -40,7 +40,7 @@
     "npm run test:github": "passed separately, mobile calculator, worker, all 11 receipt links and video playback"
   },
   "localTotals": {
-    "passed": 62,
+    "passed": 64,
     "failed": 0,
     "skipped": 0
   },
@@ -57,10 +57,8 @@
   "online": {
     "npm run preflight:bsc": "passed after funding, includes synthetic Zama encryption check",
     "node scripts/browser-proof.mjs": "real input proof obtained without sending a transaction",
-    "npm run verify:bsc": "passed, tiers 10 and 8, 17 public event records each",
-    "npm run check:submission": "passed, repository, website, X thread, video and chain 97. All six posts were also checked in a signed-out browser.",
-    "githubActions": "https://github.com/AtharvDhiman/tierpact-protocol/actions/runs/50328664348",
-    "publishedBuildChecks": "passed for aae1a855ba958bda784a42b6c45eb67b06f2533c",
+    "npm run verify:bsc": "Verified three rounds with 17, 17 and 11 public event records, at 10, 8 and 10 tpUSD.",
+    "npm run check:submission": "Passed on 19 December 2026. The four public links responded and all three rounds passed chain 97 verification.",
     "hackQuest": {
       "project": "https://www.hackquest.io/projects/TierPact",
       "event": "BNB Privacy Hackathon",
@@ -80,13 +78,18 @@
       "receipts": 11,
       "feesTBNB": "0.0007475099",
       "report": "metamask-round-2.md",
-      "scope": "Separate from the 44 original deployment and showcase transactions"
+      "scope": "Separate from the 44 original deployment and showcase transactions",
+      "vaultAndFactoryTransactions": 9,
+      "publicEvents": 11,
+      "tokenTransactions": 2
     },
     "liveVideoSHA256": "c18d8b3f9cb4a24c95727664841012866dc3ed81e338a4753ed565d5b45dd5f4",
     "npm run gas:bsc": "0.1 test BNB received by seller. Three separate 0.005 tBNB allocations confirmed on chain 97.",
     "npm run deploy:bsc -- --write": "tpUSD token and factory deployed",
     "npm run demo:bsc -- --write": "two encrypted showcases settled. Private receipt, payment, redemption and closing balance assertions passed in the Node SDK.",
-    "npm run report:bsc": "passed via https://bsc-testnet.bnbchain.org, 434 current permission checks, 44 project receipts"
+    "npm run report:bsc": "passed via https://bsc-testnet.bnbchain.org, 434 current permission checks, 44 project receipts",
+    "previousPublishedBuildChecks": "passed for aae1a855ba958bda784a42b6c45eb67b06f2533c",
+    "previousGitHubActions": "https://github.com/AtharvDhiman/tierpact-protocol/actions/runs/50328664348"
   },
   "spendINR": 0,
   "publicTransactions": 44,

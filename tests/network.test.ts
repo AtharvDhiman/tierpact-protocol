@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { Interface, JsonRpcProvider, keccak256, type TransactionReceipt } from 'ethers'
-import { RoundVault, runtime } from '../packages/sdk/abi'
+import { RoundFactory, RoundVault, runtime } from '../packages/sdk/abi'
 import { TierPact } from '../packages/sdk/client'
 import { parseManifest, events, checkCode, replay, type Manifest, type Round } from '../packages/sdk/evidence'
 import {
@@ -131,6 +131,93 @@ test('receipt verification binds events to the correct emitter', () => {
   const receipt = { logs: [{ ...log, address: a }] } as unknown as TransactionReceipt
   assert.equal(events(receipt, a, abi)[0].args.price, 8n)
   assert.deepEqual(events(receipt, b, abi), [])
+})
+
+function archiveFixture() {
+  const deployment = (address: string, digit: string) => ({
+    address,
+    url: 'https://testnet.bscscan.com/address/' + address,
+    hash: '0x' + digit.repeat(64),
+    codeHash: '0x' + 'a'.repeat(64),
+    block: 5,
+  })
+  const archive = {
+    ...deployment(a, '3'),
+    id: 2,
+    product: 'Compute',
+    deadline: 1000,
+    txs: ['0x' + '4'.repeat(64)],
+  }
+  const manifest = {
+    version: 1,
+    chainId: 97,
+    abi: 'tierpact-v1',
+    build: 'test',
+    token: deployment('0x' + '3'.repeat(40), '1'),
+    factory: deployment('0x' + '4'.repeat(40), '2'),
+    provenance: 'test',
+    rounds: [],
+    receiptArchives: [archive],
+  }
+  return { archive, manifest }
+}
+
+test('receipt archives reject overlapping round IDs, duplicate receipts and invalid provenance', () => {
+  const { archive, manifest } = archiveFixture()
+  parseManifest(manifest)
+  const campaign = { ...archive, seller: b, address: '0x' + '5'.repeat(40), hash: '0x' + '5'.repeat(64), txs: [] }
+  assert.throws(() => parseManifest({ ...manifest, rounds: [campaign] }), /duplicate round/i)
+  for (const txs of [[...archive.txs, ...archive.txs], [archive.hash]]) {
+    assert.throws(() => parseManifest({ ...manifest, receiptArchives: [{ ...archive, txs }] }), /receipt list/)
+  }
+  const invalid = { ...archive, codeHash: '0x00' }
+  assert.throws(() => parseManifest({ ...manifest, receiptArchives: [invalid] }), /provenance/)
+  assert.throws(() => parseManifest({ ...manifest, receiptArchives: {} }), /manifest/)
+})
+
+test('archived receipts replay beyond the log window and bind the factory, seller, vault and blocks', async () => {
+  const { archive, manifest } = archiveFixture()
+  const m = parseManifest(manifest)
+  const { id, product, deadline, address } = archive
+  const round = { id, product, deadline, address, seller: b, block: 50_000, phase: 'Ready', tier: 10 } as Round
+  const factory = new Interface(RoundFactory)
+  const vault = new Interface(RoundVault)
+  const created = factory.encodeEventLog(factory.getEvent('RoundCreated')!, [2, a, b, 1000])
+  const verified = vault.encodeEventLog(vault.getEvent('TierVerified')!, [10])
+  const creation = {
+    status: 1, hash: archive.hash, blockNumber: 5, blockHash: 'block5',
+    logs: [{ ...created, address: m.factory.address }],
+  }
+  const proof = {
+    status: 1, hash: archive.txs[0], blockNumber: 15, blockHash: 'block15',
+    logs: [{ ...verified, address: a }],
+  }
+  const receipts = new Map([creation, proof].map((r) => [r.hash, r]))
+  const rpc = {
+    getLogs: async () => assert.fail('An archived round should not request recent logs'),
+    getTransactionReceipt: async (hash: string) => receipts.get(hash),
+    getBlock: async (n: number) => ({ hash: 'block' + n, number: n, timestamp: n * 100 }),
+  } as unknown as JsonRpcProvider
+  assert.deepEqual(await replay(rpc, m, round), [
+    { action: 'RoundCreated', address: m.factory.address, hash: creation.hash, block: 5, timestamp: 500 },
+    { action: 'TierVerified', address: a, hash: proof.hash, block: 15, timestamp: 1500 },
+  ])
+  await assert.rejects(replay(rpc, m, { ...round, block: 4 }), /creation unconfirmed/i)
+  creation.hash = proof.hash
+  await assert.rejects(replay(rpc, m, round), /creation unconfirmed/i)
+  creation.hash = archive.hash
+  proof.hash = creation.hash
+  await assert.rejects(replay(rpc, m, round), /unconfirmed round transaction/i)
+  proof.hash = archive.txs[0]
+  await assert.rejects(replay(rpc, m, { ...round, seller: m.token.address }), /creation event/i)
+  creation.logs[0].address = a
+  await assert.rejects(replay(rpc, m, round), /creation event/i)
+  creation.logs[0].address = m.factory.address
+  proof.logs[0].address = m.factory.address
+  await assert.rejects(replay(rpc, m, round), /round event/i)
+  proof.logs[0].address = a
+  proof.blockHash = 'orphan'
+  await assert.rejects(replay(rpc, m, round), /canonical/i)
 })
 
 test('a log limit retries only discovery, then verifies the vault receipt on the original RPC', async (t) => {

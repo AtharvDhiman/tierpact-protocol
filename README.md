@@ -68,7 +68,7 @@ npx playwright install chromium
 npm run check
 ```
 
-The integrated command checks the environment, compiles with locked solc-js, generates ABIs, lints, typechecks, runs pricing and network tests, deploys the local protocol in memory, builds the SPA and tests it in Chromium. **61 local tests passed** on Windows, including 2,500 seeded pricing comparisons and two browser-to-contract paths. See [the full commands](docs/testing.md), [results](evidence/local.json) and [computation measurements](evidence/contracts.json).
+The integrated command checks the environment, compiles with locked solc-js, generates ABIs, lints, typechecks, runs pricing and network tests, deploys the local protocol in memory, builds the SPA and tests it in Chromium. **64 local tests passed** on Windows, including 2,500 seeded pricing comparisons and two browser-to-contract paths. See [the full commands](docs/testing.md), [results](evidence/local.json) and [computation measurements](evidence/contracts.json).
 
 | Component | Responsibility |
 | --- | --- |
@@ -82,7 +82,7 @@ A public order book exposes demand and bidding limits to rivals. TierPact counts
 
 ## Separate testnet path
 
-Run `npm run verify:bsc` to replay both completed rounds against the [public manifest](deployments/97.json). Run `npm run report:bsc` to check transaction fees, contract creation inputs and access permissions. Public verification requires no faucet funds. The app refuses testnet writes without a valid deployment, verified code and chain 97. Use [the Windows and Linux runbook](docs/network.md) for dedicated test identities, operator permissions, gas caps, dry runs, explicit writes and independent replay. The [hosting guide](docs/hosting.md) covers the static site. Never use a real wallet, real funds or sensitive order data.
+Run `npm run verify:bsc` to replay both scripted rounds and the independent [MetaMask round](https://atharvdhiman.github.io/tierpact-protocol/#/verify/2) against the [public manifest](deployments/97.json). Run `npm run report:bsc` to check transaction fees, contract creation inputs and access permissions. Public verification requires no faucet funds. The app refuses testnet writes without a valid deployment, verified code and chain 97. Use [the Windows and Linux runbook](docs/network.md) for dedicated test identities, operator permissions, gas caps, dry runs, explicit writes and independent replay. The [hosting guide](docs/hosting.md) covers the static site. Never use a real wallet, real funds or sensitive order data.
 
 ## Before a real pilot
 

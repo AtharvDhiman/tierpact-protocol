@@ -1,6 +1,6 @@
 # Publication and submission record
 
-HackQuest confirmed [TierPact](https://www.hackquest.io/projects/TierPact) as a solo submission to the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) on 18 December 2026 at 21:21 IST. [Public evidence](../evidence/README.md) covers the two settled BSC Testnet rounds. The [link file](links.json) lists the URLs used by the submission check.
+HackQuest confirmed [TierPact](https://www.hackquest.io/projects/TierPact) as a solo submission to the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) on 18 December 2026 at 21:21 IST. [Public evidence](../evidence/README.md) covers two scripted BSC Testnet rounds and a separate [MetaMask test](../evidence/metamask-round-2.md). The [link file](links.json) lists the URLs used by the submission check.
 
 | Deliverable | Public link or status | Review |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ HackQuest confirmed [TierPact](https://www.hackquest.io/projects/TierPact) as a 
 
 ## Solo entry
 
-**Atharv Dhiman** submitted TierPact under **Zama — Confidential Onchain Finance** with **Zama** selected as the custom track. HackQuest displayed “Project Submitted” and “Successfully Submit Project”. The signed-in [My Hackathon dashboard](https://www.hackquest.io/my-hackathon) then listed TierPact under the BNB Privacy Hackathon with the selected prize track. This confirms receipt. Judging results are separate.
+**Atharv Dhiman** submitted TierPact under **Zama — Confidential Onchain Finance** with **Zama** selected as the custom track. HackQuest displayed “Project Submitted” and “Successfully Submit Project”. The signed-in [My Hackathon dashboard](https://www.hackquest.io/my-hackathon) then listed TierPact under the BNB Privacy Hackathon with the selected prize track. On 19 December the signed-in dashboard still listed the submission. A signed-out browser loaded the 165-second public demo. Judging results are separate.
 
 The [project page](https://www.hackquest.io/projects/TierPact) was updated before submission. The four URLs above match the final form. The [logo](gallery/logo.png) and four 1280 × 720 gallery images are archived here in upload order.
 
@@ -28,6 +28,10 @@ The hosted MP4 was read back from the public project page and matched the approv
 | ![Interactive 3D price tiers](gallery/03-3d.png) | ![Verified BSC Testnet round](gallery/04-testnet.png) |
 
 The [entry notes](HACKQUEST.md) and [pitch](PITCH.md) explain the demo. Run `npm run check:submission` to check anonymous access to the four links and replay the chain 97 proofs. This command only reads public data and updates the local evidence file.
+
+## Review without a wallet
+
+MetaMask flagged the Vercel origin. Wallet access there is paused. The [static test report](https://atharvdhiman.github.io/tierpact-protocol/testing.html) lists all 11 transactions. [Verify round 2](https://atharvdhiman.github.io/tierpact-protocol/#/verify/2) checks the factory and vault receipts against BSC Testnet. The [Zama deadline](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) is 15 January 2027 at 23:59 UTC, which is 16 January at 05:29 IST.
 
 ## What can be shared for review
 

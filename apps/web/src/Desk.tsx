@@ -977,7 +977,7 @@ function Evidence({ r }: { r: Round }) {
           : 'The vault checks a signed decryption proof before publishing the final price.'}
       </p>
       {r.records.length === 0 ? (
-        <p>No events found in the checked history.</p>
+        <p>{local ? 'No events found in the checked history.' : 'No vault events in the latest 991 blocks.'}</p>
       ) : (
         <>
           {groups.length > 1 && (
@@ -1006,13 +1006,17 @@ function Evidence({ r }: { r: Round }) {
               </li>
             ))}
           </ul>
-          {!local && (
-            <p className="desk-scope">
-              This view checks listed receipts for showcase rounds. Other rounds show up to 50 transactions
-              from the latest 991 blocks. Open the vault on BscScan for the full history.
-            </p>
-          )}
         </>
+      )}
+      {!local && (
+        <p className="desk-scope">
+          {r.records.some((x) => x.action === 'RoundCreated')
+            ? 'This timeline checks the factory and vault receipts listed for this round. '
+            : 'Recent activity covers up to 50 transactions from the latest 991 blocks. '}
+          <a href={explorer + '/address/' + r.address} target="_blank" rel="noreferrer">
+            Full vault history on BscScan ↗
+          </a>
+        </p>
       )}
     </section>
   )

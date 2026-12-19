@@ -5,6 +5,7 @@ import {
   checkCode,
   events,
   factoryInterface,
+  listedRound,
   parseManifest,
   replay,
   validateDeployment,
@@ -68,7 +69,7 @@ export class TierPact {
     insist(Number.isSafeInteger(id) && id >= 0, 'Invalid round ID.')
     const address: string = await this.contracts.factory.rounds(id)
     const v = new Contract(address, RoundVault, this.rpc)
-    const entry = this.manifest.rounds.find((row) => row.id === id)
+    const entry = listedRound(this.manifest, id)
     if (entry) insist(same(address, entry.address), 'Registry address mismatch.')
     const [, token, protocol] = await Promise.all([
       checkCode(this.rpc, address, 'RoundVault', entry?.codeHash),

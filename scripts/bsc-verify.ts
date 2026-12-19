@@ -93,11 +93,24 @@ export async function verify(rpc: JsonRpcProvider, m: Manifest) {
       )
     rounds.push(r)
   }
+  // Wallet runs have different participants and are outside the scripted gas ledger.
+  // Keep the on-chain checks, but only export public vault events and the published tier.
+  const receiptArchives = []
+  for (const entry of m.receiptArchives ?? []) {
+    const { id, address, phase, tier, slots, records } = await client.verify(entry.id)
+    insist(phase === 'Ready' && tier !== null, 'Archived round has no verified tier.')
+    for (const action of ['RoundCreated', 'OrderRecorded', 'PriceFrozen', 'Allocated', 'Ready',
+      'TierVerified', 'RefundSent', 'ProceedsSent', 'Redeemed', 'CheckedIn']) {
+      insist(records.some((record) => record.action === action), 'Missing archived event ' + action)
+    }
+    receiptArchives.push({ id, address, phase, tier, slots, records })
+  }
   return {
     checkedAt: new Date().toISOString(),
     chainId: 97,
     verified: true,
     rounds,
+    receiptArchives,
     scope:
       'Public code, fixed terms, membership, event and transfer attempts, on-chain tier proofs. Synthetic inputs are declared independently. No private amounts or redemption outcomes are verified here.',
   }

@@ -32,7 +32,7 @@ On a minimal Linux runner use `npx playwright install --with-deps chromium` for 
 | `npm run report:bsc` | Replay verified public receipts, check constructor inputs, sum actual fees and sample persistent ACL permissions |
 | `npm run capture` | Real local walkthrough and caption encoding. Requires fresh rehearsal and preview servers. |
 | `npm run package:submission` | Source, Pages and verification archives with SHA-256 digests. Build first. |
-| `npm run check:submission` | Independent release check for the four anonymous URLs plus chain 97 |
+| `npm run check:submission` | Check the four public submission URLs and replay all three BSC Testnet rounds |
 
 The calculator and live client have separate entries. The [randomized comparisons](../tests/core.test.ts) use seed 0x1570aacc and 1,250 samples at each of two scales. They check independent enumeration, conservation, individual bounds and order permutations. Reproduce with `node --import tsx --test tests/core.test.ts`. The contracts have their own [seeded differential test](../tests/contracts/04-economics.js), receipt ACL checks and an explicit partial transfer double. The [network tests](../tests/network.test.ts) check malformed configuration, network mismatch, stale data, account changes, gas caps, runtime hashes and log provenance.
 

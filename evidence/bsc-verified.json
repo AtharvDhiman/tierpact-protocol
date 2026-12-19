@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-18T15:52:07.007Z",
+  "checkedAt": "2026-12-19T05:17:27.466Z",
   "chainId": 97,
   "verified": true,
   "rounds": [
     {
       "id": 0,
-      "block": 149220685,
-      "timestamp": 1797609120,
+      "block": 149327854,
+      "timestamp": 1797657438,
       "seller": "0x30e9B90C34d34d8C2AE4B1a11568E284C3a31152",
       "product": "TierPact • synthetic compute credits • 99",
       "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
@@ -149,8 +149,8 @@
     },
     {
       "id": 1,
-      "block": 149220696,
-      "timestamp": 1797609125,
+      "block": 149327865,
+      "timestamp": 1797657443,
       "seller": "0x30e9B90C34d34d8C2AE4B1a11568E284C3a31152",
       "product": "TierPact • synthetic compute credits • 100",
       "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
@@ -288,6 +288,94 @@
           "hash": "0x94c70440b649811f3e9f7bffddcefec48667ae646f1e12f10b1a349a4814b827",
           "block": 148960046,
           "timestamp": 1797491395
+        }
+      ]
+    }
+  ],
+  "receiptArchives": [
+    {
+      "id": 2,
+      "address": "0x9A3707f2A5a3Be2017f332A10C8BCA0ac405FAdF",
+      "phase": "Ready",
+      "tier": 10,
+      "slots": 1,
+      "records": [
+        {
+          "action": "RoundCreated",
+          "address": "0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2",
+          "hash": "0xba14d9beca02b0c9323c32d34fb7950a475565ab4bf3a463b1754d46f7dea1ee",
+          "block": 149236112,
+          "timestamp": 1797616080
+        },
+        {
+          "action": "OrderRecorded",
+          "address": "0x9A3707f2A5a3Be2017f332A10C8BCA0ac405FAdF",
+          "hash": "0x846284989a57d57153d9abb499ba4ffeb5501a3a6cea0e705cecec01aa7ef6b7",
+          "block": 149237447,
+          "timestamp": 1797616682
+        },
+        {
+          "action": "PriceFrozen",
+          "address": "0x9A3707f2A5a3Be2017f332A10C8BCA0ac405FAdF",
+          "hash": "0x1870fd5e387242221977ed920d3e3c58afc12ab9de4c10fa9b7e55fcbfaff8f3",
+          "block": 149240331,
+          "timestamp": 1797617984
+        },
+        {
+          "action": "Allocated",
+          "address": "0x9A3707f2A5a3Be2017f332A10C8BCA0ac405FAdF",
+          "hash": "0xa335df9129a5fd4c4c9f002f6abffde2a09fcc889605901d50f7e3f8b06e3413",
+          "block": 149240691,
+          "timestamp": 1797618147
+        },
+        {
+          "action": "Ready",
+          "address": "0x9A3707f2A5a3Be2017f332A10C8BCA0ac405FAdF",
+          "hash": "0xa335df9129a5fd4c4c9f002f6abffde2a09fcc889605901d50f7e3f8b06e3413",
+          "block": 149240691,
+          "timestamp": 1797618147
+        },
+        {
+          "action": "PublicDecryptionVerified",
+          "address": "0x9A3707f2A5a3Be2017f332A10C8BCA0ac405FAdF",
+          "hash": "0xb177e50dc555812c3dbfffa8face26d2ed527e88cf740c3a8b894c6c80584d63",
+          "block": 149240984,
+          "timestamp": 1797618279
+        },
+        {
+          "action": "TierVerified",
+          "address": "0x9A3707f2A5a3Be2017f332A10C8BCA0ac405FAdF",
+          "hash": "0xb177e50dc555812c3dbfffa8face26d2ed527e88cf740c3a8b894c6c80584d63",
+          "block": 149240984,
+          "timestamp": 1797618279
+        },
+        {
+          "action": "RefundSent",
+          "address": "0x9A3707f2A5a3Be2017f332A10C8BCA0ac405FAdF",
+          "hash": "0xa97f0701e3d689cf8e8206d63a678babe62df9b931eee77b765da12455648781",
+          "block": 149241142,
+          "timestamp": 1797618350
+        },
+        {
+          "action": "Redeemed",
+          "address": "0x9A3707f2A5a3Be2017f332A10C8BCA0ac405FAdF",
+          "hash": "0x9710cc0890ae4dc1d8d1d3f9fd937e9e373c8cc1bd880eafb061efc7693d78cd",
+          "block": 149241217,
+          "timestamp": 1797618384
+        },
+        {
+          "action": "ProceedsSent",
+          "address": "0x9A3707f2A5a3Be2017f332A10C8BCA0ac405FAdF",
+          "hash": "0x99d0f58de76d185be814c02ee274e22d5e1437b16024b86bd6db1e6fedcab51b",
+          "block": 149241485,
+          "timestamp": 1797618505
+        },
+        {
+          "action": "CheckedIn",
+          "address": "0x9A3707f2A5a3Be2017f332A10C8BCA0ac405FAdF",
+          "hash": "0xa8883152f136bfcffb12fbbae3917e842e04a03ce1b5193a4d52d14f05467453",
+          "block": 149241672,
+          "timestamp": 1797618590
         }
       ]
     }

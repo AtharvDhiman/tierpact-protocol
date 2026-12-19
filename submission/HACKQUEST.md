@@ -1,6 +1,6 @@
 # TierPact on HackQuest
 
-HackQuest confirmed [TierPact](https://www.hackquest.io/projects/TierPact) for the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) on 18 December 2026 at 21:21 IST. The [submission record](READY.md) includes the confirmation, final links and gallery. Both public testnet rounds have settled. The [Zama track](https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain) focuses on confidential onchain finance.
+HackQuest confirmed [TierPact](https://www.hackquest.io/projects/TierPact) for the [BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) on 18 December 2026 at 21:21 IST. The [submission record](READY.md) includes the confirmation, final links and gallery. Both scripted rounds and the separate MetaMask round have settled on BSC Testnet. The [Zama track](https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain) focuses on confidential onchain finance.
 
 | Field | Entry and supporting notes |
 | --- | --- |
@@ -40,7 +40,7 @@ The original implementation includes a factory, round vaults, capped test token,
 
 ## Prototype limitations
 
-The simulated credits do not provide real compute. Independent security review, commercial validation and delivery guarantees remain open.
+MetaMask flagged the Vercel domain at connection time. Wallet requests are paused there. The [report](https://atharvdhiman.github.io/tierpact-protocol/testing.html) requires no wallet. The simulated credits do not provide real compute. Independent security review, commercial validation and delivery guarantees remain open.
 
 ## Submission links
 
@@ -51,6 +51,6 @@ The simulated credits do not provide real compute. Independent security review, 
 | URL of your X post introducing the product | [First post of the full thread](https://x.com/zordan_gam28004/status/2133920708283785502) |
 | Video pitch URL | [Watch the captioned video](https://atharvdhiman.github.io/tierpact-protocol/watch/) |
 
-**Separate network evidence.** The [deployment manifest](../deployments/97.json) identifies the contracts and the [testnet factory](https://testnet.bscscan.com/address/0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2). The [verification report](../evidence/bsc-verified.json) records the public proofs for both rounds.
+**Separate network evidence.** The [deployment manifest](../deployments/97.json) identifies the contracts and the [testnet factory](https://testnet.bscscan.com/address/0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2). The [verification report](../evidence/bsc-verified.json) records the public proofs for all three rounds.
 
-The published deadline is 15 January 2027 at 23:59 UTC, equivalent to 16 January 2027 at 05:29 IST. Checked on 18 December 2026.
+The published deadline is 15 January 2027 at 23:59 UTC, equivalent to 16 January 2027 at 05:29 IST. Checked on 19 December 2026.
