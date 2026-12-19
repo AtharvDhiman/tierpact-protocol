@@ -124,9 +124,24 @@ test('hand turns toward the pointer, pauses and switches to the keyed still', as
   await p.mouse.move(30, 600)
   await p.waitForTimeout(250)
   expect(await pose()).toBe(paused)
+  // Switching to reduced motion must also work after losing connectivity.
+  let posterReloads = 0
+  await p.route('**/finance/hand.webp', (route) => {
+    posterReloads++
+    return route.abort('internetdisconnected')
+  })
   await btn(p, 'Resume page motion').click()
   await p.emulateMedia({ reducedMotion: 'reduce' })
   await expect(canvas).toHaveAttribute('data-pose', 'still')
+  await expect(p.locator('.fh-node')).toBeDisabled()
+  const still = await canvas.evaluate((el) => (el as HTMLCanvasElement).toDataURL())
+  expect(still).not.toEqual(left)
+  await p.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect(btn(p, 'Pause page motion')).toBeEnabled()
+  await p.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(p.locator('.fh-node')).toBeDisabled()
+  expect(await canvas.evaluate((el) => (el as HTMLCanvasElement).toDataURL())).toEqual(still)
+  expect(posterReloads).toBe(0)
 })
 test('keyboard tier inspection, thresholds, theme preference and reset', async ({ page: p }) => {
   const issues = monitor(p)

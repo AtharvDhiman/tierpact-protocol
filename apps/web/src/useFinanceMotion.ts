@@ -14,7 +14,8 @@ export function useFinanceMotion() {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     const hero = page.querySelector<HTMLElement>('.fh-hero')!
     const cards = Array.from(hero.querySelectorAll<HTMLElement>('.fh-card'))
-    let hand = prepareHand(surface, reduced.matches)
+    let stillOnly = reduced.matches
+    let hand = prepareHand(surface, stillOnly)
     let px = 0.5,
       py = 0.5,
       x = 0.5,
@@ -52,7 +53,9 @@ export function useFinanceMotion() {
 
     function animate(now: number) {
       raf = 0
-      if (!visible || reduced.matches || document.hidden || page.dataset.paused === 'true') return
+      // A frame can observe the new preference before the change event arrives.
+      if (reduced.matches !== stillOnly) syncMotion()
+      if (!visible || stillOnly || document.hidden || page.dataset.paused === 'true') return
       const dt = Math.min((now - lastTime) * 0.001, 0.08)
       lastTime = now
       const idle = now - lastInput > 4000
@@ -81,19 +84,25 @@ export function useFinanceMotion() {
     const wake = () => {
       if (!raf) raf = requestAnimationFrame(animate)
     }
-    const reset = () => {
-      hand.dispose()
+    function syncMotion() {
+      if (stillOnly === reduced.matches) return
+      stillOnly = reduced.matches
+      hand.setStillOnly(stillOnly)
       toggleMotionControl()
       page.style.removeProperty('--pointer-x')
       hero.style.removeProperty('--pointer-y')
       for (const card of cards) card.removeAttribute('style')
-      hand = prepareHand(surface, reduced.matches)
+      if (!stillOnly) wake()
+    }
+    const restoreContext = () => {
+      hand.dispose()
+      hand = prepareHand(surface, stillOnly)
       wake()
     }
     function toggleMotionControl() {
       const button = hero.querySelector<HTMLButtonElement>('.fh-node')!
-      button.disabled = reduced.matches
-      button.setAttribute('aria-hidden', String(reduced.matches))
+      button.disabled = stillOnly
+      button.setAttribute('aria-hidden', String(stillOnly))
     }
     toggleMotionControl()
     const visibility = new IntersectionObserver(([entry]) => {
@@ -107,8 +116,8 @@ export function useFinanceMotion() {
     window.addEventListener('pointerdown', setPointer, { passive: true })
     document.documentElement.addEventListener('pointerleave', leave)
     document.addEventListener('visibilitychange', wake)
-    surface.addEventListener('webglcontextrestored', reset)
-    reduced.addEventListener('change', reset)
+    surface.addEventListener('webglcontextrestored', restoreContext)
+    reduced.addEventListener('change', syncMotion)
     wake()
     return () => {
       cancelAnimationFrame(raf)
@@ -119,8 +128,8 @@ export function useFinanceMotion() {
       window.removeEventListener('pointerdown', setPointer)
       document.documentElement.removeEventListener('pointerleave', leave)
       document.removeEventListener('visibilitychange', wake)
-      surface.removeEventListener('webglcontextrestored', reset)
-      reduced.removeEventListener('change', reset)
+      surface.removeEventListener('webglcontextrestored', restoreContext)
+      reduced.removeEventListener('change', syncMotion)
       hand.dispose()
     }
   }, [])

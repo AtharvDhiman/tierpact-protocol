@@ -129,11 +129,15 @@ export function prepareHand(canvas: HTMLCanvasElement, stillOnly: boolean) {
   let raf = 0
   let videoCallback = 0
   const root = import.meta.env.BASE_URL + 'finance/'
-  still.onload = () => {
-    if (disposed || ready) return
-    poster = gpu.cache(still)
+  function drawPoster() {
+    if (!poster) return
     poster.draw()
     canvas.dataset.pose = 'still'
+  }
+  still.onload = () => {
+    if (disposed) return
+    poster = gpu.cache(still)
+    if (!ready) drawPoster()
   }
   still.src = root + 'hand.webp'
 
@@ -150,12 +154,12 @@ export function prepareHand(canvas: HTMLCanvasElement, stillOnly: boolean) {
     canvas.dataset.pose = String(index)
   }
   const sample = (time: number) => {
-    if (disposed || ready || clip.readyState < 2) return
+    if (disposed || stillOnly || ready || clip.readyState < 2) return
     if (!poses.length || time - poses[poses.length - 1].time >= 0.068)
       poses.push({ time, frame: gpu.cache(clip) })
   }
   function schedule() {
-    if (disposed || ready || clip.ended || clip.error) return
+    if (disposed || stillOnly || ready || clip.ended || clip.error) return
     if (typeof clip.requestVideoFrameCallback === 'function') {
       videoCallback = clip.requestVideoFrameCallback((_, meta) => {
         sample(meta.mediaTime)
@@ -173,37 +177,51 @@ export function prepareHand(canvas: HTMLCanvasElement, stillOnly: boolean) {
       .play()
       .then(schedule)
       .catch((e) => {
-        if (!disposed && e.name === 'NotAllowedError')
+        if (!disposed && !stillOnly && e.name === 'NotAllowedError')
           window.addEventListener('pointerdown', start, { once: true })
       })
   }
-  if (!stillOnly) {
+  function loadTurn() {
     clip.muted = true
     clip.playsInline = true
     clip.onended = () => {
       sample(clip.duration)
       ready = poses.length > 1
-      // The next visible, unpaused render switches directly to the requested pose.
-      poster?.release()
-      poster = undefined
+      // Keep the keyed poster available even when the browser goes offline.
       clip.removeAttribute('src')
       clip.load()
     }
     clip.src = root + 'turn.mp4'
     start()
   }
+  function stopTurn() {
+    window.removeEventListener('pointerdown', start)
+    cancelAnimationFrame(raf)
+    if (videoCallback) clip.cancelVideoFrameCallback(videoCallback)
+    clip.onended = null
+    clip.pause()
+    clip.removeAttribute('src')
+    clip.load()
+    for (const pose of poses) pose.frame.release()
+    poses.length = 0
+    current = -1
+    ready = false
+  }
+  if (!stillOnly) loadTurn()
   return {
     show,
+    setStillOnly(value: boolean) {
+      if (value === stillOnly) return
+      stillOnly = value
+      if (value) {
+        drawPoster()
+        stopTurn()
+      } else loadTurn()
+    },
     dispose() {
       disposed = true
-      window.removeEventListener('pointerdown', start)
-      cancelAnimationFrame(raf)
-      if (videoCallback) clip.cancelVideoFrameCallback(videoCallback)
-      clip.onended = still.onload = null
-      clip.pause()
-      clip.removeAttribute('src')
-      clip.load()
-      for (const pose of poses) pose.frame.release()
+      still.onload = null
+      stopTurn()
       poster?.release()
       gpu.close()
     },
