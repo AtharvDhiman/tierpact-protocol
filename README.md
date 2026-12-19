@@ -10,6 +10,10 @@
 
 **Testnet results** · [99 requested, tier 10](https://testnet.bscscan.com/tx/0xa44c44952737e03e399b45f69dd382ea45e5bda75c4d2b37b55eacbefa2690e4) · [100 requested, tier 8](https://testnet.bscscan.com/tx/0x94c70440b649811f3e9f7bffddcefec48667ae646f1e12f10b1a349a4814b827) · [Receipt replay](evidence/bsc-verified.json) · [Gas and permissions](evidence/bsc-receipts.json)
 
+BscScan shows an **Exact Match** for the token, factory and both original showcase vaults. [Inspect the four verified contracts](docs/network.md#verified-contracts-on-bscscan).
+
+**Wallet testing.** [MetaMask round 2](evidence/metamask-round-2.md) passed on a locally served production build connected to BSC Testnet. MetaMask flagged the Vercel origin as unsafe. TierPact pauses wallet access there while the warning remains unresolved. The [read-only report](https://tierpact-protocol.vercel.app/testing.html) and its [GitHub Pages copy](https://atharvdhiman.github.io/tierpact-protocol/testing.html) link all 11 transactions.
+
 The two tiers are public. The order sizes below are disclosed synthetic inputs. Only the authorized accounts checked their private results. The recording separates public BSC stills from the local Hardhat receipt walkthrough.
 
 ## Why one unit matters
@@ -64,7 +68,7 @@ npx playwright install chromium
 npm run check
 ```
 
-The integrated command checks the environment, compiles with locked solc-js, generates ABIs, lints, typechecks, runs pricing and network tests, deploys the local protocol in memory, builds the SPA and tests it in Chromium. **60 local tests passed** on Windows, including 2,500 seeded pricing comparisons and two browser-to-contract paths. See [the full commands](docs/testing.md), [results](evidence/local.json) and [computation measurements](evidence/contracts.json).
+The integrated command checks the environment, compiles with locked solc-js, generates ABIs, lints, typechecks, runs pricing and network tests, deploys the local protocol in memory, builds the SPA and tests it in Chromium. **61 local tests passed** on Windows, including 2,500 seeded pricing comparisons and two browser-to-contract paths. See [the full commands](docs/testing.md), [results](evidence/local.json) and [computation measurements](evidence/contracts.json).
 
 | Component | Responsibility |
 | --- | --- |

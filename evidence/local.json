@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "platform": "Windows x64",
   "node": "22.19.0",
   "npm": "11.6.2",
@@ -11,13 +11,13 @@
   },
   "cleanInstall": "npm ci --no-audit --no-fund",
   "checks": {
-    "npm run check": "passed locally for the updated interactive landing page and application",
+    "npm run check": "passed locally with the locked dependencies, including the SDK log fallback, wallet pause and static test report",
     "npm run doctor": "passed",
     "npm run compile": "passed",
     "npm run lint": "passed",
     "npm run typecheck": "passed",
     "npm test": {
-      "passed": 20,
+      "passed": 21,
       "seed": "0x1570aacc",
       "randomCases": 2500,
       "gasAllocationChecks": 5
@@ -27,7 +27,7 @@
     },
     "npm run build": "passed",
     "npm run test:e2e": {
-      "passed": 19,
+      "passed": 20,
       "widths": [
         360,
         390,
@@ -37,10 +37,10 @@
     },
     "additionalLayoutChecks": "Chromium checks cover the interactive hand, reduced-motion still, menu, both pricing cards, public routes, 3D tiers, and light and dark lab controls.",
     "npm run build:github": "passed, loopback project site",
-    "npm run test:github": "passed separately, mobile calculator, worker and video playback"
+    "npm run test:github": "passed separately, mobile calculator, worker, all 11 receipt links and video playback"
   },
   "localTotals": {
-    "passed": 60,
+    "passed": 62,
     "failed": 0,
     "skipped": 0
   },
@@ -73,7 +73,15 @@
       "links": "submission/links.json"
     },
     "liveWebsite": "https://tierpact-protocol.vercel.app/",
-    "vercelChecks": "13 anonymous requests matched production files byte for byte, including the homepage, both verification routes, manifest, hand media and encryption worker.",
+    "vercelChecks": "19 December 2026. All 38 published files and 8 app routes matched the staged bytes and 5 response security headers. The static test report has 11 transaction links and no scripts. The production hostname pauses wallet access while the URL warning remains unresolved.",
+    "metaMaskRound2": {
+      "network": "BNB Smart Chain Testnet 97",
+      "client": "Locally served production build with two test accounts",
+      "receipts": 11,
+      "feesTBNB": "0.0007475099",
+      "report": "metamask-round-2.md",
+      "scope": "Separate from the 44 original deployment and showcase transactions"
+    },
     "liveVideoSHA256": "c18d8b3f9cb4a24c95727664841012866dc3ed81e338a4753ed565d5b45dd5f4",
     "npm run gas:bsc": "0.1 test BNB received by seller. Three separate 0.005 tBNB allocations confirmed on chain 97.",
     "npm run deploy:bsc -- --write": "tpUSD token and factory deployed",

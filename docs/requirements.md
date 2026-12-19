@@ -7,7 +7,7 @@ On 18 December 2026 the public HackQuest registration page and Zama track instru
 | Review question | Where to look | Unresolved evidence |
 | --- | --- | --- |
 | Why confidentiality matters | [Pilot](differentiation.md), 99 and 100 interactive examples | Customer research |
-| Who can read which result | [Boundaries](privacy.md), ACL and proof tests | Independent review, injected browser-wallet signing |
+| Who can read which result | [Boundaries](privacy.md), ACL and proof tests, [MetaMask round 2](../evidence/metamask-round-2.md) | Independent review |
 | Can the entire payment clear | [Local measurements](../evidence/contracts.json), [chain 97 replay](../evidence/bsc-verified.json) | Independent pilot |
 | Can a buyer understand the trade | [Live app](https://atharvdhiman.github.io/tierpact-protocol/), [screenshots](../submission/screenshots/), keyboard and narrow layouts | User research |
 | What would production take | [Protocol](protocol.md), limits and [gaps](privacy.md) | Audit, service and operational validation |

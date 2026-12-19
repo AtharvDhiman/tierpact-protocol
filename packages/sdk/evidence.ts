@@ -8,7 +8,7 @@ import {
   type TransactionReceipt,
 } from 'ethers'
 import { RoundFactory, RoundVault, TierPactUSD, runtime } from './abi'
-import { checkNetwork, insist, latest, normalizedHash, same } from './safety'
+import { checkNetwork, endpoints, insist, latest, normalizedHash, openRpc, same } from './safety'
 
 export type PublicRecord = { action: string; address: string; hash: string; block: number; timestamp: number }
 export type Round = {
@@ -141,17 +141,33 @@ export function events(receipt: TransactionReceipt, issuer: string, abi: Interfa
   })
 }
 
+async function recentLogs(rpc: JsonRpcProvider, filter: { address: string; fromBlock: number; toBlock: number }) {
+  try {
+    return await rpc.getLogs(filter)
+  } catch (error) {
+    // The first two BSC public endpoints can reject even single-block eth_getLogs.
+    // Retry discovery once. All receipt and canonical block checks stay on the original RPC.
+    const e = error as { code?: number; error?: { code?: number } }
+    const fallback = endpoints[2]
+    if ((e?.error?.code ?? e?.code) !== -32005 || rpc._getConnection().url === fallback) throw error
+    await latest(rpc)
+    const reader = await openRpc(fallback)
+    try {
+      return await reader.getLogs(filter)
+    } finally {
+      reader.destroy()
+    }
+  }
+}
+
 export async function replay(rpc: JsonRpcProvider, m: Manifest, round: Round) {
   const known = m.rounds.find((r) => r.id === round.id)
   if (!known) {
     // Newly launched wallet rounds need no registry file. Query a bounded recent
     // interval to avoid an expensive chain-wide log scan on a public endpoint.
-    const logs = await rpc.getLogs({
-      address: round.address,
-      fromBlock: Math.max(0, round.block - 990),
-      toBlock: round.block,
-    })
-    return verifyEvents(rpc, round, [...new Set(logs.map((log) => log.transactionHash))].slice(-50))
+    const fromBlock = Math.max(0, round.block - 990)
+    const logs = await recentLogs(rpc, { address: round.address, fromBlock, toBlock: round.block })
+    return verifyEvents(rpc, round, [...new Set(logs.map((log) => log.transactionHash))].slice(-50), fromBlock)
   }
   insist(
     same(known.address, round.address) &&
@@ -188,13 +204,16 @@ export async function replay(rpc: JsonRpcProvider, m: Manifest, round: Round) {
   ]
 }
 
-async function verifyEvents(rpc: JsonRpcProvider, round: Round, hashes: string[]) {
+async function verifyEvents(rpc: JsonRpcProvider, round: Round, hashes: string[], fromBlock = 0) {
   const records: PublicRecord[] = []
   // Public reads are batched by ethers. Every log must come from the exact vault.
   const rows = await Promise.all(
     hashes.map(async (hash) => {
       const receipt = await rpc.getTransactionReceipt(hash)
-      insist(receipt?.status === 1 && receipt.blockNumber <= round.block, 'Unconfirmed round transaction.')
+      insist(
+        receipt?.status === 1 && receipt.blockNumber >= fromBlock && receipt.blockNumber <= round.block,
+        'Unconfirmed round transaction.',
+      )
       const block = await rpc.getBlock(receipt.blockNumber)
       insist(block && block.hash === receipt.blockHash, 'Transaction missing from canonical block.')
       return { receipt, block }

@@ -21,7 +21,7 @@ import {
   UsersRound,
   Wallet,
 } from 'lucide-react'
-import { local, short, explorer, useSession, money, type Client } from './session'
+import { local, short, explorer, useSession, money, walletPaused, type Client } from './session'
 import {
   estimateMaximum,
   explainError,
@@ -199,7 +199,9 @@ function Banner({ verify, orders, round }: { verify: boolean; orders: boolean; r
         </h1>
         {!round && !expanded && (
           <p className="intro">
-            {verify
+            {walletPaused
+              ? 'MetaMask flagged this site. Wallet connections are paused. You can still check rounds and public receipts.'
+              : verify
               ? 'Check vault code, public transactions and the final price without connecting a wallet.'
               : orders
                 ? 'Find your orders, unlock receipts and claim any refunds from settled rounds.'
@@ -1268,6 +1270,12 @@ export default function Desk() {
   return (
     <div className="wrap desk" data-pending={loading || !!busy}>
       <Banner verify={verify} orders={orders} round={id !== undefined ? r : undefined} />
+      {walletPaused && (
+        <p className="note">
+          <LockKeyhole size={15} /> Read only · Do not connect or sign.{' '}
+          <a href={import.meta.env.BASE_URL + 'testing.html'}>View the MetaMask test report ↗</a>
+        </p>
+      )}
       <Setup />
       {client && (
         <>
@@ -1334,18 +1342,19 @@ export default function Desk() {
           <fieldset disabled={!!busy || !!error} className="controls">
             {id === undefined ? (
               <div className="list">
-                {!verify && !orders && <Launch client={client} run={run} />}
+                {!verify && !orders && !walletPaused && <Launch client={client} run={run} />}
                 {orders && !client.account ? (
                   <section className="panel setup desk-wallet-prompt">
                     <LockedOrders />
                     <div>
-                      <h2>Connect a wallet to find your orders.</h2>
+                      <h2>{walletPaused ? 'Private orders are paused.' : 'Connect a wallet to find your orders.'}</h2>
                       <p>
-                        Use the test wallet you ordered with. Opening a private receipt requires a separate
-                        signature.
+                        {walletPaused
+                          ? 'Private receipts need a wallet signature. Public round records remain available.'
+                          : 'Use the test wallet you ordered with. Opening a private receipt requires a separate signature.'}
                       </p>
                       <div className="actions">
-                        <button onClick={() => open('connect')}>Connect buyer wallet</button>
+                        {!walletPaused && <button onClick={() => open('connect')}>Connect buyer wallet</button>}
                         <Link className="btn secondary" to="/rounds">
                           Browse rounds <ArrowRight size={16} />
                         </Link>
@@ -1399,7 +1408,7 @@ export default function Desk() {
                         <Advance {...{ r, client, run }} />
                       </>
                     )}
-                    {!verify && !client.account && (
+                    {!verify && !client.account && !walletPaused && (
                       <section className="panel">
                         <h2>Participate</h2>
                         <p>Connect a test wallet on chain 97. Actions require tBNB for gas.</p>

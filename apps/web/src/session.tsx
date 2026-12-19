@@ -9,7 +9,9 @@ export type Wallet = Provider & {
 export const short = (s: string) => s.slice(0, 6) + '…' + s.slice(-4)
 export const explorer = 'https://testnet.bscscan.com'
 export const roles = ['Seller', 'Buyer A', 'Buyer B', 'Buyer C', 'Visitor']
-export const wallet = () => (window as Window & { ethereum?: Wallet }).ethereum
+// Pause wallet access on the reported site until the URL classification is resolved.
+export const walletPaused = window.location.hostname.replace(/\.$/, '') === 'tierpact-protocol.vercel.app'
+const wallet = () => walletPaused ? undefined : (window as Window & { ethereum?: Wallet }).ethereum
 export const money = (n: bigint, d: number) => {
   const scale = 10n ** BigInt(d)
   const tail = (n % scale).toString().padStart(d, '0').replace(/0+$/, '')
@@ -61,7 +63,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         const w = wallet()
         if (action === 'connect' || action === 'switch') {
           if (!w) {
-            patch({ error: 'No injected wallet detected. Install a test wallet or use Explore without one.' })
+            patch({
+              error: walletPaused
+                ? 'Wallet access is paused. MetaMask flagged this site.'
+                : 'No injected wallet detected. Install a test wallet or use Explore without one.',
+            })
             return
           }
           authorizing.current = true

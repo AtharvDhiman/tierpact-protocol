@@ -2,6 +2,19 @@
 
 **Deployed on BSC Testnet.** The [tpUSD token](https://testnet.bscscan.com/address/0x81F5c8Eb4A2cdE26047d54A465bf86fAD5eB32a7) and [factory](https://testnet.bscscan.com/address/0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2) are recorded in the [chain 97 manifest](../deployments/97.json). For read-only checks, install dependencies and run `npm run verify:bsc` once both showcase rounds are complete. To inspect fees, constructor arguments and output permissions, run `npm run report:bsc`. These commands require internet access and no test funds or private keys. You can also open **Verify** in the web app.
 
+## Verified contracts on BscScan
+
+BscScan accepted the bytecode and ABI for all four deployments. We opened each **Code** tab and confirmed the contract name, **Exact Match** status and compiler `v0.8.30+commit.73712a01`.
+
+| Contract | Testnet source and ABI | BscScan result |
+| --- | --- | --- |
+| TierPactUSD | [0x81F5c8Eb4A2cdE26047d54A465bf86fAD5eB32a7](https://testnet.bscscan.com/address/0x81F5c8Eb4A2cdE26047d54A465bf86fAD5eB32a7#code) | Exact Match |
+| RoundFactory | [0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2](https://testnet.bscscan.com/address/0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2#code) | Exact Match |
+| RoundVault · 99 credits | [0x957C11638b8e642169Eabc163Cc923D6663bA949](https://testnet.bscscan.com/address/0x957C11638b8e642169Eabc163Cc923D6663bA949#code) | Exact Match |
+| RoundVault · 100 credits | [0x78bf60d0aC337d691c543e9CAf4b7e23296F139E](https://testnet.bscscan.com/address/0x78bf60d0aC337d691c543e9CAf4b7e23296F139E#code) | Exact Match |
+
+The submissions used Solidity Standard JSON input with Cancun, `viaIR` and 200 optimizer runs. Compare the [recorded input and runtime hashes](../evidence/bsc-source.json) with the [compiler metadata](../evidence/compiler.json) and [deployment manifest](../deployments/97.json). The command `npm run verify:bsc` checks chain data independently of this manual explorer review.
+
 ## What has been checked
 
 On 17 December 2026 the [Season 6 announcement](https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain) linked the [registry](https://testnet.bscscan.com/address/0x84c5B9669b1BA109D31096c64AFEF1473Ac4Db43), [confidential wrapper](https://testnet.bscscan.com/address/0xbD875FBC6048461f703691793049Da082CeF9e78) and [USDCMock](https://testnet.bscscan.com/address/0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc). RPC reads confirmed the registry pair, underlying, six decimals on both assets, 1:1 rate, ERC-7984 support and confidential protocol ID 10001. A simulated mint call did not revert. It could not establish actual faucet availability, limits or receipt of tokens. Explorer source was unavailable to automated reads and the underlying source was missing from Sourcify. The [wrapper implementation](https://sourcify.dev/server/v2/contract/97/0xc2200ccdb8900a7678f0223528536332c2496795?fields=abi) has administrative observer and upgrade functions. No observers were registered at the check.
@@ -78,7 +91,7 @@ A hosted static build cannot sign deployments. After a confirmed deployment, an 
 
 ## Independent evidence and SDK example
 
-`npm run verify:bsc` is read-only. It requires [manifest format version 1](../deployments/97.example.json), compares normalized runtime bytecode against the local compiler output, checks the full runtime hashes and immutable settings, replays canonical receipts at the correct addresses, and checks the published tier against the independently declared synthetic scenario. It verifies payout and redemption attempts, never private values or delivery. The proof is accepted by the vault's KMS signature check. Code and state history explain how the encrypted handle was derived. The optional [BscScan verification](https://testnet.bscscan.com/verifyContract) step uses the standard JSON inputs under `.local/verification` and actual ABI-encoded constructor parameters. See [compiler metadata](../evidence/compiler.json). Runtime matching and explorer publication are distinct. The [explorer API](https://docs.etherscan.io/api-reference/endpoint/verifysourcecode) needs an account API key. No source was submitted to the explorer. The independent report checks creation input for the two direct deployments and the original factory calls for vaults. The constructor values are ABI encoded with a 0x prefix.
+`npm run verify:bsc` is read-only. It requires [manifest format version 1](../deployments/97.example.json), compares normalized runtime bytecode against the local compiler output, checks the full runtime hashes and immutable settings, replays canonical receipts at the correct addresses, and checks the published tier against the independently declared synthetic scenario. It verifies payout and redemption attempts, never private values or delivery. The proof is accepted by the vault's KMS signature check. Code and state history explain how the encrypted handle was derived. The independent report checks the creation input for the two direct deployments and the original factory calls for both vaults. The [constructor values](../evidence/bsc-receipts.json) are ABI encoded with a `0x` prefix.
 
 ```ts
 import { browserClient, estimateMaximum } from '../packages/sdk'
@@ -96,3 +109,5 @@ const privateReceipt = await buyer.receipt(id)
 ```
 
 Read-only verification replays manifest-listed showcase receipts. Newly launched app rounds use a bounded recent window of 991 blocks and 50 transaction hashes. Use BscScan for older activity and the immutable vault getters for the current state. API integrations should discard pending private results and client references on account, chain, timeout or lock changes. Do not log the example's private variables.
+
+If the primary RPC rejects a new round's event query with `-32005`, the SDK retries that query once at `https://bsc-prebsc-dataseed.bnbchain.org`. It checks the chain and recent block time before using that endpoint. The original RPC still verifies each transaction receipt, block hash, block range and vault event. The retry does not send transactions or open a wallet.

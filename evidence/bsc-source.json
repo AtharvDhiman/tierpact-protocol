@@ -1,0 +1,38 @@
+{
+  "chainId": 97,
+  "method": "Manual review of the Code tab on BscScan Testnet for each address",
+  "contracts": [
+    {
+      "contract": "contracts/TierPactUSD.sol:TierPactUSD",
+      "address": "0x81F5c8Eb4A2cdE26047d54A465bf86fAD5eB32a7",
+      "codeUrl": "https://testnet.bscscan.com/address/0x81F5c8Eb4A2cdE26047d54A465bf86fAD5eB32a7#code",
+      "standardInputSha256": "4f481cd69b977499ed041723586838113436543f82f94d7ecfa973c40126c2b4",
+      "runtimeKeccak256": "0xb5379b4a16d2507a5837759906d74489b8b723faf1ad528ad49d10c0e15b4ce9",
+      "result": "Exact Match"
+    },
+    {
+      "contract": "contracts/RoundFactory.sol:RoundFactory",
+      "address": "0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2",
+      "codeUrl": "https://testnet.bscscan.com/address/0xB8Afee8fc4155401B77f543c8a5FC04A5B389cC2#code",
+      "standardInputSha256": "9f5b0e18603f9da36d4a5121b596f606caca98ff9e1aa1ce2bf6c858bc2de145",
+      "runtimeKeccak256": "0x308096399571ddd8e786b86bacaecd0c22632235f0848e1cf0b6ad03a45fa44a",
+      "result": "Exact Match"
+    },
+    {
+      "contract": "contracts/RoundVault.sol:RoundVault",
+      "address": "0x957C11638b8e642169Eabc163Cc923D6663bA949",
+      "codeUrl": "https://testnet.bscscan.com/address/0x957C11638b8e642169Eabc163Cc923D6663bA949#code",
+      "standardInputSha256": "9f5b0e18603f9da36d4a5121b596f606caca98ff9e1aa1ce2bf6c858bc2de145",
+      "runtimeKeccak256": "0x05ca834ca5d6fb2d6bb06f4c1faa128fa3f27e00f37c263496ac07f37555a519",
+      "result": "Exact Match"
+    },
+    {
+      "contract": "contracts/RoundVault.sol:RoundVault",
+      "address": "0x78bf60d0aC337d691c543e9CAf4b7e23296F139E",
+      "codeUrl": "https://testnet.bscscan.com/address/0x78bf60d0aC337d691c543e9CAf4b7e23296F139E#code",
+      "standardInputSha256": "9f5b0e18603f9da36d4a5121b596f606caca98ff9e1aa1ce2bf6c858bc2de145",
+      "runtimeKeccak256": "0xf1d332972bb07b6d04739e7c099357b42a511c47fc9c0f85703db845eab1dda2",
+      "result": "Exact Match"
+    }
+  ]
+}

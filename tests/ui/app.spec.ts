@@ -34,6 +34,41 @@ test('production assets match the current deployment manifest or omit it for loc
 async function layout(p: Page) {
   expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 }
+test('flagged origin stays wallet-free and links to the complete static report', async ({
+  page: p, baseURL,
+}) => {
+  // Serve only the local build under the affected hostname. Never contact the live site or a wallet.
+  const site = 'https://tierpact-protocol.vercel.app'
+  await p.route(site + '/**', async (route) => {
+    const path = new URL(route.request().url()).pathname
+    if (path === '/deployments/97.json') return route.fulfill({ json: null })
+    await route.fulfill({ response: await p.request.get(baseURL + path, { maxRedirects: 0 }) })
+  })
+  await p.addInitScript(() => {
+    Object.defineProperty(window, 'ethereum', {
+      get() {
+        sessionStorage.setItem('wallet-access', 'unexpected')
+        return undefined
+      },
+    })
+  })
+  await p.setViewportSize({ width: 360, height: 800 })
+  await p.goto(site + '/')
+  await expect(p.getByRole('link', { name: 'Wallet paused' })).toBeVisible()
+  await layout(p)
+  await p.goto(site + '/rounds')
+  await expect(p.getByText(/MetaMask flagged this site/)).toBeVisible()
+  await expect(p.getByRole('button', { name: /connect.*wallet/i })).toHaveCount(0)
+  await expect(p.getByText(/No BSC testnet manifest/)).toBeVisible()
+  await layout(p)
+  await p.getByRole('link', { name: 'Test report', exact: true }).click()
+  await expect(p.getByRole('heading', { name: 'MetaMask round 2' })).toBeVisible()
+  await expect(p.locator('script')).toHaveCount(0)
+  await expect(p.locator('a[href^="https://testnet.bscscan.com/tx/"]')).toHaveCount(11)
+  await expect(p.getByText('0.0007475099 tBNB')).toBeVisible()
+  expect(await p.evaluate(() => sessionStorage.getItem('wallet-access'))).toBeNull()
+  await layout(p)
+})
 function monitor(p: Page) {
   const issues: string[] = []
   p.on('console', (m) => {

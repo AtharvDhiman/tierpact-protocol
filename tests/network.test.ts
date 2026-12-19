@@ -1,14 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { Interface, keccak256, type JsonRpcProvider, type TransactionReceipt } from 'ethers'
+import { Interface, JsonRpcProvider, keccak256, type TransactionReceipt } from 'ethers'
 import { RoundVault, runtime } from '../packages/sdk/abi'
 import { TierPact } from '../packages/sdk/client'
-import { parseManifest, events, checkCode } from '../packages/sdk/evidence'
+import { parseManifest, events, checkCode, replay, type Manifest, type Round } from '../packages/sdk/evidence'
 import {
   checkFresh,
   checkNetwork,
   checkWallet,
+  endpoints,
   estimateMaximum,
   explainError,
   guardedWrite,
@@ -130,4 +131,46 @@ test('receipt verification binds events to the correct emitter', () => {
   const receipt = { logs: [{ ...log, address: a }] } as unknown as TransactionReceipt
   assert.equal(events(receipt, a, abi)[0].args.price, 8n)
   assert.deepEqual(events(receipt, b, abi), [])
+})
+
+test('a log limit retries only discovery, then verifies the vault receipt on the original RPC', async (t) => {
+  const rpc = new JsonRpcProvider(endpoints[0], 97, { staticNetwork: true })
+  t.after(() => rpc.destroy())
+  const round = { id: 2, block: 1000, address: a, phase: 'Ready', tier: 10 } as Round
+  const m = { rounds: [] } as unknown as Manifest
+  const abi = new Interface(RoundVault)
+  const event = abi.encodeEventLog(abi.getEvent('TierVerified')!, [10])
+  const hash = '0x' + '3'.repeat(64)
+  const receipt = { status: 1, blockNumber: 990, blockHash: 'canonical', hash, logs: [{ ...event, address: a }] }
+  t.mock.method(rpc, 'getTransactionReceipt', async (tx: string) => {
+    assert.equal(tx, hash)
+    return receipt
+  })
+  t.mock.method(rpc, 'getBlock', async () => ({ hash: 'canonical', number: 990, timestamp: 1234 }))
+  let chain = 97
+  let fail = false
+  let attempts = 0
+  t.mock.method(JsonRpcProvider.prototype, 'send', async function (this: JsonRpcProvider, method: string) {
+    if (method === 'eth_chainId') return this === rpc ? 97 : chain
+    assert.equal(method, 'eth_getBlockByNumber')
+    return { number: 1000, timestamp: Math.floor(Date.now() / 1000) }
+  })
+  t.mock.method(JsonRpcProvider.prototype, 'getLogs', async function (this: JsonRpcProvider, filter: unknown) {
+    assert.deepEqual(filter, { address: a, fromBlock: 10, toBlock: 1000 })
+    if (this === rpc) throw { error: { code: -32005 } }
+    attempts++
+    assert.equal(this._getConnection().url, endpoints[2])
+    if (fail) throw Error('log reader unavailable')
+    return [{ transactionHash: hash }, { transactionHash: hash }]
+  })
+  assert.deepEqual(await replay(rpc, m, round), [
+    { action: 'TierVerified', address: a, hash, block: 990, timestamp: 1234 },
+  ])
+  receipt.blockHash = 'orphan'
+  await assert.rejects(replay(rpc, m, round), /canonical/)
+  fail = true
+  await assert.rejects(replay(rpc, m, round), /log reader unavailable/)
+  chain = 56
+  await assert.rejects(replay(rpc, m, round), /Switch/)
+  assert.equal(attempts, 3)
 })

@@ -4,6 +4,8 @@
 
 Production releases use a staged static build. The repository and the Pages mirror disable automatic Vercel builds in `vercel.json` so a documentation push or a GitHub Pages update leaves the verified deployment in place.
 
+The production hostname currently serves a read-only interface while the MetaMask connection warning is unresolved. [Session handling](../apps/web/src/session.tsx) skips the injected provider on that hostname. The [report](https://tierpact-protocol.vercel.app/testing.html) is generated from [public evidence](../evidence/metamask-round-2.md) and runs without JavaScript. Keep wallet protections enabled. After a confirmed classification update, review the provider guard, user notices and regression test together before restoring wallet access.
+
 The [primary app](https://tierpact-protocol.vercel.app/) serves the static build at the domain root. After installing the locked dependencies, prepare the public files from the repository root.
 
 ```sh

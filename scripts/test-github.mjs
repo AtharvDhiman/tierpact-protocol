@@ -59,6 +59,12 @@ try {
   await p.getByText(/No BSC testnet manifest/).waitFor()
   await p.getByText('Check browser encryption').click()
   await p.getByText(/worker and WASM available/).waitFor()
+  await p.getByRole('link', { name: 'Test report', exact: true }).click()
+  assert.equal(p.url(), url + 'testing.html')
+  await p.getByRole('heading', { name: 'MetaMask round 2' }).waitFor()
+  assert.equal(await p.locator('a[href^="https://testnet.bscscan.com/tx/"]').count(), 11)
+  assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await p.goto(url)
   if (existsSync('release/github/watch/index.html')) {
     await p.getByText('Watch walkthrough').click()
     await p.waitForFunction(() => document.querySelector('video')?.duration === 180)

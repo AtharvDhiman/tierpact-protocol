@@ -19,7 +19,7 @@ for (const path of readdirSync(out, { recursive: true })) {
 }
 for (const file of files) {
   assert(
-    /^(?:(?:assets|zama|finance|deployments)\/[\w.-]+|brand\.svg|index\.html|LICENSE|third-party\.txt)$/.test(
+    /^(?:(?:assets|zama|finance|deployments)\/[\w.-]+|brand\.svg|index\.html|testing\.html|LICENSE|third-party\.txt)$/.test(
       file,
     ),
   )

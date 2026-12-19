@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, HashRouter, NavLink, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { Wallet, ArrowUpRight, LogOut, Sun, Moon } from 'lucide-react'
-import { SessionProvider, local, roles, short, useSession } from './session'
+import { SessionProvider, local, roles, short, useSession, walletPaused } from './session'
 import './style.css'
 import Explore from './Explore'
 const Desk = lazy(() => import('./Desk'))
@@ -40,7 +40,11 @@ function ThemeControl() {
 function App() {
   const { pathname } = useLocation()
   const { addr, role, open, loading, wrong, epoch, error } = useSession()
-  const account = local ? (
+  const account = walletPaused ? (
+    <a className="wallet" href={import.meta.env.BASE_URL + 'testing.html'} title="MetaMask flagged this site. Read the test report.">
+      <Wallet size={17} /> Wallet paused
+    </a>
+  ) : local ? (
     <label className="role">
       Act as
       <select
@@ -149,6 +153,9 @@ function App() {
             tierpact.
           </strong>
           <span>Buy together. Keep budgets private.</span>
+          {import.meta.env.PROD && !local && (
+            <a href={import.meta.env.BASE_URL + 'testing.html'}>Test report <ArrowUpRight size={14} /></a>
+          )}
           {onProjectSite && import.meta.env.PROJECT_VIDEO && (
             <a href={import.meta.env.BASE_URL + 'watch/'}>Watch walkthrough</a>
           )}
