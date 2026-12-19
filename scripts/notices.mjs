@@ -2,7 +2,9 @@ import { copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync } fr
 const notices = ['TierPact · bundled dependency licenses', 'Original project terms are in LICENSE.']
 const { packages } = JSON.parse(readFileSync('package-lock.json'))
 for (const [dir, entry] of Object.entries(packages)) {
-  if (!dir || entry.dev || !existsSync(dir)) continue
+  // npm records the dev flag on a local package, not on its node_modules link.
+  const dev = entry.link ? packages[entry.resolved].dev : entry.dev
+  if (!dir || dev || !existsSync(dir)) continue
   const name = dir.split('node_modules/').at(-1)
   const file = readdirSync(dir).find((n) => /^licen[cs]e(\.|$)/i.test(n))
   let license
